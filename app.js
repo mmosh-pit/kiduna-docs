@@ -4,7 +4,7 @@ const pages = {
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP chat', headings: ['Request', 'Response', 'Chat with a selected existing agent'] },
   'websocket-chat': { title: 'WebSocket chat', headings: ['Authenticate first', 'Send a message', 'Receive a response'] },
-  'skills-reference': { title: 'Skills API', headings: ['List your Skills', 'Get one Skill', 'Skill response fields'] },
+  'skills-reference': { title: 'Skills API', headings: ['Read an agent’s Skills', 'Get one Skill', 'Skill response fields'] },
   tools: { title: 'MCP Tools', headings: ['Browse MCP tools', 'How a custom MCP client discovers tools', 'Expected tool-list response', 'Call one listed tool'] },
   'codex-plugin': { title: 'Connect Codex', headings: ['Create a Kiduna API key', 'Add the MCP server', 'Codex configuration', 'Simple test prompts'] },
   'claude-plugin': { title: 'Connect Claude', headings: ['Create a Kiduna API key', 'Add the remote MCP server', 'Set the Authorization header', 'Test prompts'] },

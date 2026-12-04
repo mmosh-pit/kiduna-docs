@@ -14,12 +14,11 @@
         <img class="brand-wordmark" src="kiduna-logo-linear-skyblue.svg" alt="Kiduna" />
       </a>
       <nav class="product-nav" aria-label="Product navigation">
-        <a href="#overview">Docs</a>
-        <a href="#http-chat">API docs</a>
-        <a href="#security">Security</a>
+        <a href="#overview" data-section="docs">Docs</a>
+        <a href="#http-chat" data-section="api">API docs</a>
+        <a href="#security-guide" data-section="security">Security</a>
       </nav>
       <div class="top-actions">
-        <span class="api-status"><i></i>v1 public API</span>
         <a class="shared-link" href="https://kiduna.ai" target="_blank" rel="noreferrer">Open Kiduna app</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
       </div>
@@ -31,7 +30,6 @@
           <p class="eyebrow">DOCUMENTATION</p>
           <h1>Developer docs</h1>
           <p>API keys, LLM chat, Skills, and MCP tools.</p>
-          <span class="version">v1</span>
         </div>
         <label class="search-box" for="doc-search">
           <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span>
@@ -81,44 +79,58 @@
     </div>
 
     <template id="page-overview">
-      <div class="article-head home-hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span>KIDUNA DEVELOPER PLATFORM</p>
-          <h2>Build with Kiduna’s secure AI access.</h2>
-          <p class="lead">Use a Kiduna integration key to add safe AI chat to your app, inspect your available Skills, or connect an MCP client to your live Kiduna MCP tools.</p>
-          <div class="hero-actions"><a class="primary-action" href="#quickstart-guide">Build your first integration</a><a class="secondary-action" href="#http-chat">Read API docs</a></div>
-          <div class="trust-row"><span><i>✓</i> API-key secured</span><span><i>✓</i> Permissions checked per request</span><span><i>✓</i> Protected actions stay protected</span></div>
-        </div>
-        <div class="hero-console" aria-label="Kiduna integration flow preview">
-          <div class="console-top"><span class="console-orb"></span><span>kiduna / integration</span><span class="console-live">LIVE</span></div>
-          <div class="console-body">
-            <div class="console-line"><span class="console-label">AUTH</span><code>kiduna_ik_••••••••</code><b>verified</b></div>
-            <div class="console-route"><span>Client app</span><i></i><span>Kiduna</span><i></i><span>Safe result</span></div>
-            <div class="console-options"><div><small>HTTP / WSS</small><strong>Answer-only LLM</strong><em>chat.send</em></div><div><small>HTTP</small><strong>Read visible Skills</strong><em>skills.read</em></div></div>
+      <div class="overview-page">
+        <div class="article-head home-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">KIDUNA INTEGRATIONS</p>
+            <h2>Use Kiduna in your app or AI assistant.</h2>
+            <p class="lead">Get AI answers in your own application, read the Skills attached to an agent through the API, or connect assistants such as Codex and Claude to your Kiduna tools.</p>
+            <p class="overview-intro">An API key is the private credential that connects your app or assistant to your Kiduna account.</p>
+            <div class="hero-actions"><a class="primary-action" href="#quickstart-guide">Follow the setup guide</a><a class="secondary-action" href="#keys-guide">Create or manage a key</a></div>
           </div>
-          <div class="console-foot"><span><i></i> All systems ready</span><span>v1.0</span></div>
+          <aside class="overview-start" aria-labelledby="overview-start-title">
+            <h3 id="overview-start-title">Where should I start?</h3>
+            <div><h4>I want to use Kiduna directly</h4><p>Open the Kiduna app. You do not need an API integration to use the app.</p><a href="https://kiduna.ai" target="_blank" rel="noreferrer">Open Kiduna app <span aria-hidden="true">↗</span></a></div>
+            <div><h4>I want to connect my AI assistant</h4><p>Follow the connection instructions for your assistant.</p><div class="overview-links"><a href="#codex-plugin">Connect Codex →</a><a href="#claude-plugin">Connect Claude →</a></div></div>
+            <div><h4>I am building an application</h4><p>Start with the setup guide, then choose an API below.</p><a href="#quickstart-guide">Developer quickstart →</a></div>
+          </aside>
         </div>
+
+        <section class="section-block" aria-labelledby="overview-options-title">
+          <p class="eyebrow">WHAT YOU CAN DO</p>
+          <h3 id="overview-options-title">Choose what you want to connect.</h3>
+          <div class="overview-options">
+            <section><h4>Get AI answers</h4><p>Send a question or a piece of text and receive an AI response.</p><p class="overview-example"><strong>For example:</strong> explain a concept or summarize text you provide.</p><p>Chat returns answers. It does not run tools or read your connected accounts.</p><a href="#http-chat">Explore the chat API →</a></section>
+            <section><h4>Read an agent’s Skills</h4><p>Select an agent to read the Skills attached to it, including their instructions, triggers, and schedule settings.</p><p class="overview-example"><strong>For example:</strong> show the tasks configured for your selected agent.</p><p>The API key verifies access; the agent determines which Skills are returned. Reading a Skill does not run it.</p><a href="#skills-reference">Explore the Skills API →</a></section>
+            <section><h4>Use tools from an AI assistant</h4><p>MCP (Model Context Protocol) lets an assistant discover and call the Kiduna tools available to your account.</p><p class="overview-example"><strong>For example:</strong> ask your assistant which connected services you can use.</p><p>Your current permissions and required confirmations still apply.</p><a href="#tools">Browse MCP tools →</a></section>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="overview-setup-title">
+          <p class="eyebrow">GET CONNECTED</p>
+          <h3 id="overview-setup-title">Set up your integration.</h3>
+          <ol class="overview-steps">
+            <li><h4>Create your API key</h4><p>Sign in to Kiduna and open <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer">Settings → Global API access</a>. Create a key and copy the secret when it is shown.</p></li>
+            <li><h4>Add it to your app or assistant</h4><p>For your own app, store the key on your server. For Codex or Claude, follow the connection guide to configure the credential.</p></li>
+            <li><h4>Confirm your access</h4><p>Developers can call <code>GET /v1/capabilities</code> to check API access. In an MCP assistant, ask it to list the tools available to you.</p></li>
+          </ol>
+          <p class="overview-help">New to Kiduna? The <a href="#quickstart-guide">setup guide</a> covers your account and access requirements. See <a href="#usage">usage and cost</a> and <a href="#rate-simple">request limits</a> before integrating.</p>
+        </section>
+
+        <section id="choose-path" class="section-block" aria-labelledby="overview-api-title">
+          <p class="eyebrow">FOR DEVELOPERS</p>
+          <h3 id="overview-api-title">Choose an API for your application.</h3>
+          <p>Use the agent-service URL supplied for your deployment. Each interface authenticates with your Kiduna integration key; available operations depend on the key and your account’s access.</p>
+          <div class="overview-endpoints">
+            <div><div><h4>Send a question</h4><p>One request returns one AI answer.</p></div><code>POST /v1/chat</code><a href="#http-chat">HTTP chat guide →</a></div>
+            <div><div><h4>Keep a chat connection open</h4><p>Send messages over a WebSocket connection. An open connection does not retain conversation history.</p></div><code>WSS /v1/ws/chat</code><a href="#websocket-chat">WebSocket guide →</a></div>
+            <div><div><h4>Read an agent’s Skills</h4><p>Provide an agent ID to read only the Skills attached to that agent. Your API key must allow access. This endpoint does not run Skills.</p></div><code>GET /v1/skills?agent_id={agent_id}</code><a href="#skills-reference">Skills API guide →</a></div>
+            <div><div><h4>Connect a tool client</h4><p>Use an MCP client to discover and call allowed tools over Streamable HTTP.</p></div><code>MCP /mcp/</code><a href="#tools">MCP tools guide →</a></div>
+            <div><div><h4>Check API access</h4><p>See which API capabilities and permissions your key currently has.</p></div><code>GET /v1/capabilities</code><a href="#keys-guide">API key guide →</a></div>
+          </div>
+        </section>
+        <div class="notice"><strong>Treat your API key like a password.</strong><span>Keep it out of browser code, public repositories, and chat messages. Use a server-side secret store or your assistant’s credential configuration. Read the <a href="#security-guide">security guide</a> for details.</span></div>
       </div>
-      <section class="integration-grid" aria-label="Integration options">
-        <a href="#http-chat" class="integration-card"><span class="card-icon blue">⌁</span><strong>HTTP &amp; WebSocket</strong><p>Answer-only LLM chat for your application.</p><span>Explore chat</span></a>
-        <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer" class="integration-card"><span class="card-icon gold">◇</span><strong>API keys</strong><p>Create and manage your global credential in Kiduna Settings.</p><span>Open Kiduna Settings</span></a>
-      </section>
-      <section id="choose-path" class="section-block">
-        <div class="section-kicker"><p class="eyebrow">CHOOSE THE RIGHT INTERFACE</p><span>01 — START HERE</span></div>
-        <h3>Choose the interface that matches what you need.</h3>
-        <div class="path-table">
-          <div><span class="method post">POST</span><code>/v1/chat</code><p>One answer-only LLM response.</p></div>
-          <div><span class="method ws">WSS</span><code>/v1/ws/chat</code><p>Persistent answer-only chat.</p></div>
-          <div><span class="method get">GET</span><code>/v1/skills</code><p>Read the Skills visible to the key owner.</p></div>
-          <div><span class="method mcp">MCP</span><code>/mcp/</code><p>Discover and use the live, permission-aware MCP tools.</p></div>
-        </div>
-      </section>
-      <section class="section-block">
-        <div class="section-kicker"><p class="eyebrow">THE SIMPLEST START</p><span>02 — 5 MINUTES</span></div>
-        <h3>Before you write code</h3>
-        <div class="tools-flow"><div><span>1</span><strong>Create a key</strong><p>In Kiduna Settings, create a global integration key and copy it immediately.</p></div><div><span>2</span><strong>Save it safely</strong><p>Put it in a server-side environment variable or secret manager—never a browser app.</p></div><div><span>3</span><strong>Check access</strong><p>Call <code>/v1/capabilities</code> to see which public interfaces this key can use.</p></div></div>
-      </section>
-      <div class="notice"><strong>Keep your key private.</strong><span>Create it in Kiduna Settings, copy it once, and store it only in a server-side secret manager.</span></div>
     </template>
 
     <template id="page-quickstart">
@@ -182,8 +194,8 @@ Idempotency-Key: research-turn-001
     </template>
 
     <template id="page-skills">
-      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Read your Skills</h2><p class="lead">Inspect Skill definitions visible to the API-key owner. This is a read-only HTTP API; Skills are never run automatically by chat.</p><div class="endpoint"><span class="method get">GET</span><code>/v1/skills</code><span class="scope">skills.read</span></div></div>
-      <section><h3>List Skills</h3><p><code>GET /v1/skills?page=1&amp;page_size=20</code>. Include the same <code>Authorization: Bearer …</code> header used for chat. The endpoint returns only library Skills owned by the authenticated wallet; background template instances are not included.</p><div class="path-table compact"><div><span>page</span><code>integer</code><p>Optional. Page number, starting at <code>1</code>. Values below <code>1</code> return <code>422</code>.</p></div><div><span>page_size</span><code>integer</code><p>Optional. Number of Skills per page. Allowed range: <code>1</code>–<code>100</code>; default: <code>20</code>.</p></div></div><pre class="code-panel response-code">{
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Read an agent’s Skills</h2><p class="lead">Read the Skill definitions attached to a selected agent you can access. Supply its agent_id; the API key authenticates the request, while the agent determines the results. Skills are never run automatically by chat.</p><div class="endpoint"><span class="method get">GET</span><code>/v1/skills</code><span class="scope">skills.read</span></div></div>
+      <section><h3>List Skills</h3><p><code>GET /v1/skills?agent_id=research-assistant&amp;page=1&amp;page_size=20</code>. Include the same <code>Authorization: Bearer …</code> header used for chat. The required agent_id selects an accessible agent. Results include only its attached Skills, including attached template instances. Use GET /v1/agents with the agents.read scope to discover agent IDs.</p><div class="path-table compact"><div><span>page</span><code>integer</code><p>Optional. Page number, starting at <code>1</code>. Values below <code>1</code> return <code>422</code>.</p></div><div><span>page_size</span><code>integer</code><p>Optional. Number of Skills per page. Allowed range: <code>1</code>–<code>100</code>; default: <code>20</code>.</p></div></div><pre class="code-panel response-code">{
   "skills": [{
     "id": "skill_…", "name": "Weekly review", "trigger_type": "scheduled",
     "when_text": "Every Monday", "then_text": "Prepare a review",
@@ -194,9 +206,9 @@ Idempotency-Key: research-turn-001
   }],
   "total": 1, "page": 1, "page_size": 20
 }</pre></section>
-      <section><h3>Skill object fields</h3><div class="error-table"><div><b>id</b><span>Stable Skill identifier. Use this value in <code>GET /v1/skills/{skill_id}</code>.</span></div><div><b>name</b><span>Human-readable name shown in Kiduna.</span></div><div><b>trigger_type</b><span>How the Skill is triggered, in lowercase form.</span></div><div><b>when_text / then_text</b><span>The human-readable trigger and intended behavior.</span></div><div><b>tools</b><span>Tool references saved on the Skill. This is metadata; reading a Skill never runs its tools.</span></div><div><b>skill_content</b><span>The stored Skill definition text.</span></div><div><b>status</b><span>Current Skill status, in lowercase form.</span></div><div><b>cron_expression / poll_interval_sec</b><span>Schedule metadata when the Skill uses scheduling or polling; otherwise these may be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill requires approval under its Kiduna configuration.</span></div><div><b>realm_id</b><span>Associated Realm identifier, when one exists; otherwise <code>null</code>.</span></div><div><b>created_at / updated_at</b><span>Server timestamps for creation and the most recent update.</span></div></div></section>
-      <section><h3>Read one Skill</h3><p><code>GET /v1/skills/{skill_id}</code>. Replace <code>skill_id</code> with an ID returned by the list endpoint. There are no query parameters. The response is one Skill object with the fields above. An unknown, unavailable, or non-owned ID returns <code>404</code> with <code>{ "error": "skill_not_found" }</code>.</p></section>
-      <div class="notice"><strong>Owner-scoped and read-only.</strong><span>The API returns only the key owner’s visible Skills. It cannot create, update, execute, or report which Skill an HTTP or WebSocket chat used.</span></div>
+      <section><h3>Skill object fields</h3><div class="error-table"><div><b>id</b><span>Stable Skill identifier. Use this value in <code>GET /v1/skills/{skill_id}?agent_id={agent_id}</code>.</span></div><div><b>name</b><span>Human-readable name shown in Kiduna.</span></div><div><b>trigger_type</b><span>How the Skill is triggered, in lowercase form.</span></div><div><b>when_text / then_text</b><span>The human-readable trigger and intended behavior.</span></div><div><b>tools</b><span>Tool references saved on the Skill. This is metadata; reading a Skill never runs its tools.</span></div><div><b>skill_content</b><span>The stored Skill definition text.</span></div><div><b>status</b><span>Current Skill status, in lowercase form.</span></div><div><b>cron_expression / poll_interval_sec</b><span>Schedule metadata when the Skill uses scheduling or polling; otherwise these may be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill requires approval under its Kiduna configuration.</span></div><div><b>realm_id</b><span>Associated Realm identifier, when one exists; otherwise <code>null</code>.</span></div><div><b>created_at / updated_at</b><span>Server timestamps for creation and the most recent update.</span></div></div></section>
+      <section><h3>Read one Skill</h3><p><code>GET /v1/skills/{skill_id}?agent_id={agent_id}</code>. Replace <code>skill_id</code> with an ID returned for the selected agent, and pass the same required <code>agent_id</code> query parameter. The response is one Skill object with the fields above. An unavailable agent or a Skill not attached to it returns <code>404</code> with <code>{ "error": "skill_not_found" }</code>.</p></section>
+      <div class="notice"><strong>Agent-specific and read-only.</strong><span>The API returns only Skills attached to the selected accessible agent. It cannot create, update, execute, or report which Skill an HTTP or WebSocket chat used.</span></div>
     </template>
 
     <template id="page-tools">
@@ -279,9 +291,9 @@ MCP:       tool-level error; inspect the current MCP tools and retry only when s
     </template>
 
     <template id="page-skills-reference">
-      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Skills API</h2><p class="lead">Read the Skills owned by the account behind your API key. This API lists and retrieves Skills; it does not create, edit, approve, or run them.</p></div>
-      <section><h3>List your Skills</h3><p><span class="method get">GET</span> <code>/v1/skills?page=1&amp;page_size=20</code></p><p><code>page</code> starts at 1. <code>page_size</code> is optional and accepts 1–100. Send your integration key in the Bearer header.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills?page=1&amp;page_size=20" \
-  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>Expected <code>200</code> response:</p><pre class="code-panel response-code">{
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Skills API</h2><p class="lead">Read the Skills attached to a selected agent: task instructions, triggers, schedule settings, and status. The API key verifies your permission to access the agent; it does not select Skills by their owner. This API does not create, edit, approve, or run Skills.</p></div>
+      <section><h3>Read an agent’s Skills</h3><p>Choose an active or published Presence agent you can access. Discover IDs with <code>GET /v1/agents</code> using the <code>agents.read</code> scope, or use a known agent ID. Pass that ID as <code>agent_id</code> with a key that has <code>skills.read</code>. Replace <code>research-assistant</code> in the examples with your selected agent’s actual ID.</p><p>The API returns only Skills attached to that agent, including attached template instances. It excludes unattached Skills even if you own them. If the agent has none, the response contains an empty <code>skills</code> array and <code>total: 0</code>. This documentation page does not load account data.</p><p><span class="method get">GET</span> <code>/v1/skills?agent_id=research-assistant&amp;page=1&amp;page_size=20</code></p><p><code>agent_id</code> is required on both list and single-Skill requests. <code>page</code> starts at 1. <code>page_size</code> is optional and accepts 1–100. Send your integration key in the Bearer header. Requests without an agent ID return <code>422</code>; there is no fallback to an account-wide list.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills?agent_id=research-assistant&amp;page=1&amp;page_size=20" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>Example <code>200</code> response when a matching record exists:</p><pre class="code-panel response-code">{
   "skills": [{
     "id": "skill_01H...",
     "name": "Daily summary",
@@ -302,9 +314,9 @@ MCP:       tool-level error; inspect the current MCP tools and retry only when s
   "page": 1,
   "page_size": 20
 }</pre></section>
-      <section><h3>Get one Skill</h3><p><span class="method get">GET</span> <code>/v1/skills/{skill_id}</code>. Use an <code>id</code> returned by the list request.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills/skill_01H..." \
+      <section><h3>Get one Skill</h3><p><span class="method get">GET</span> <code>/v1/skills/{skill_id}?agent_id={agent_id}</code>. Use a Skill <code>id</code> returned for the selected agent, and include the same <code>agent_id</code>. A Skill attached only to another agent is not returned.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills/skill_01H...?agent_id=research-assistant" \
   -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>Expected <code>200</code> response: the single Skill object shown inside the <code>skills</code> array above, without the pagination fields.</p></section>
-      <section><h3>Skill response fields</h3><div class="error-table"><div><b>id, name</b><span>The Skill identifier and its display name.</span></div><div><b>trigger_type</b><span>How the Skill begins, such as <code>cron</code> or a polling trigger.</span></div><div><b>when_text, then_text</b><span>Human-readable trigger and outcome instructions.</span></div><div><b>tools</b><span>The tool names recorded for this Skill; an empty list means none are recorded.</span></div><div><b>skill_content</b><span>The saved Skill content.</span></div><div><b>status</b><span>The current lifecycle state, such as <code>active</code>.</span></div><div><b>cron_expression, poll_interval_sec</b><span>Schedule values when that trigger type uses them; otherwise they can be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill needs approval before acting.</span></div><div><b>realm_id</b><span>The associated realm, or <code>null</code> when none is assigned.</span></div><div><b>created_at, updated_at</b><span>Creation and most-recent update timestamps.</span></div></div><p><strong>Common results:</strong> <code>401</code> means the key is missing or invalid; <code>403</code> means it lacks <code>skills.read</code>; <code>404</code> means that Skill is not visible to this account; and <code>422</code> means the page values or Skill ID are invalid.</p></section>
+      <section><h3>Skill response fields</h3><div class="error-table"><div><b>id, name</b><span>The Skill identifier and its display name.</span></div><div><b>trigger_type</b><span>How the Skill begins, such as <code>cron</code> or a polling trigger.</span></div><div><b>when_text, then_text</b><span>Human-readable trigger and outcome instructions.</span></div><div><b>tools</b><span>The tool names recorded for this Skill; an empty list means none are recorded.</span></div><div><b>skill_content</b><span>The saved Skill content.</span></div><div><b>status</b><span>The current lifecycle state, such as <code>active</code>.</span></div><div><b>cron_expression, poll_interval_sec</b><span>Schedule values when that trigger type uses them; otherwise they can be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill needs approval before acting.</span></div><div><b>realm_id</b><span>The associated realm, or <code>null</code> when none is assigned.</span></div><div><b>created_at, updated_at</b><span>Creation and most-recent update timestamps.</span></div></div><p><strong>Common results:</strong> <code>401</code> means the key is missing or invalid; <code>403</code> means it lacks <code>skills.read</code>; <code>404</code> means the agent is unavailable or the Skill is not attached to it; and <code>422</code> means a required agent ID is missing or a query value is invalid.</p></section>
     </template>
 
     <template id="page-rate-simple">

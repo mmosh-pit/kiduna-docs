@@ -4,7 +4,7 @@ const pages = {
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP chat', headings: ['Request', 'Response', 'Chat with a selected existing agent'] },
   'websocket-chat': { title: 'WebSocket chat', headings: ['Authenticate first', 'Send a message', 'Receive a response'] },
-  'skills-reference': { title: 'Skills API', headings: ['List your Skills', 'Get one Skill', 'Skill response fields'] },
+  'skills-reference': { title: 'Skills API', headings: ['Read an agent’s Skills', 'Get one Skill', 'Skill response fields'] },
   tools: { title: 'MCP Tools', headings: ['Browse MCP tools', 'How a custom MCP client discovers tools', 'Expected tool-list response', 'Call one listed tool'] },
   'codex-plugin': { title: 'Connect Codex', headings: ['Create a Kiduna API key', 'Add the MCP server', 'Codex configuration', 'Simple test prompts'] },
   'claude-plugin': { title: 'Connect Claude', headings: ['Create a Kiduna API key', 'Add the remote MCP server', 'Set the Authorization header', 'Test prompts'] },
@@ -53,6 +53,8 @@ print(response.json())`,
 
 const article = document.querySelector('#doc-page');
 const navLinks = [...document.querySelectorAll('[data-page]')];
+const productNavLinks = [...document.querySelectorAll('.product-nav a')];
+const apiPages = new Set(['http-chat', 'websocket-chat', 'skills-reference', 'tools', 'rate-limits', 'rate-simple', 'error-details', 'error-friendly', 'usage']);
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('.menu-button');
 const search = document.querySelector('#doc-search');
@@ -123,6 +125,11 @@ function renderPage(pageName) {
   article.replaceChildren(template.content.cloneNode(true));
   document.title = `${current.title} — Kiduna Developers`;
   navLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === pageName));
+  const section = pageName === 'security-guide' ? 'security' : apiPages.has(pageName) ? 'api' : 'docs';
+  productNavLinks.forEach((link) => {
+    if (link.dataset.section === section) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
   bindCodeTabs();
   article.querySelectorAll('.key-screenshot-grid img').forEach((image) => {
     image.tabIndex = 0;

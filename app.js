@@ -53,6 +53,8 @@ print(response.json())`,
 
 const article = document.querySelector('#doc-page');
 const navLinks = [...document.querySelectorAll('[data-page]')];
+const productNavLinks = [...document.querySelectorAll('.product-nav a')];
+const apiPages = new Set(['http-chat', 'websocket-chat', 'skills-reference', 'tools', 'rate-limits', 'rate-simple', 'error-details', 'error-friendly', 'usage']);
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('.menu-button');
 const search = document.querySelector('#doc-search');
@@ -63,6 +65,11 @@ function renderPage(pageName) {
   article.replaceChildren(template.content.cloneNode(true));
   document.title = `${current.title} — Kiduna Developers`;
   navLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === pageName));
+  const section = pageName === 'security-guide' ? 'security' : apiPages.has(pageName) ? 'api' : 'docs';
+  productNavLinks.forEach((link) => {
+    if (link.dataset.section === section) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
   bindCodeTabs();
   if (pageName === 'tools') bindToolCatalog();
   sidebar.classList.remove('open');

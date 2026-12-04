@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Developer documentation for Kiduna integrations." />
     <title>Kiduna Developers</title>
-    <link rel="stylesheet" href="styles.css?v=20261204a" />
+    <link rel="stylesheet" href="styles.css?v=20261204b" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -14,12 +14,11 @@
         <img class="brand-wordmark" src="kiduna-logo-linear-skyblue.svg" alt="Kiduna" />
       </a>
       <nav class="product-nav" aria-label="Product navigation">
-        <a href="#overview">Docs</a>
-        <a href="#http-chat">API docs</a>
-        <a href="#security">Security</a>
+        <a href="#overview" data-section="docs">Docs</a>
+        <a href="#http-chat" data-section="api">API docs</a>
+        <a href="#security-guide" data-section="security">Security</a>
       </nav>
       <div class="top-actions">
-        <span class="api-status"><i></i>v1 public API</span>
         <a class="shared-link" href="https://kiduna.ai" target="_blank" rel="noreferrer">Open Kiduna app</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
       </div>
@@ -31,7 +30,6 @@
           <p class="eyebrow">DOCUMENTATION</p>
           <h1>Developer docs</h1>
           <p>API keys, LLM chat, Skills, and MCP tools.</p>
-          <span class="version">v1</span>
         </div>
         <label class="search-box" for="doc-search">
           <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span>
@@ -334,6 +332,6 @@ MCP:       tool-level error; inspect the current MCP tools and retry only when s
       <section><h3>Keep requests and logs safe</h3><div class="security-grid"><div><h3>Never log credentials</h3><p>Redact the Authorization header, API key, payment-provider client secret, and any wallet/session tokens before saving request logs or error reports.</p></div><div><h3>Use idempotency for chat</h3><p>Generate one idempotency key per logical chat action. Reuse it only to safely retry the same request; do not reuse it for a different message.</p></div><div><h3>Minimize personal data</h3><p>Send only information needed for the task. Treat chat text, tool arguments, and external-service results as potentially sensitive operational data.</p></div><div><h3>Validate tool inputs</h3><p>For MCP, read the current <code>inputSchema</code> from <code>tools/list</code> and validate data in your service before calling a tool. Do not trust tool names or arguments supplied by untrusted users.</p></div></div></section>
       <section><h3>Purchase and account safety</h3><p>Only make a purchase from the signed-in Kiduna flow. Before confirming payment, check the displayed USDC amount, KC allocation, Kinship Code, unlock and vesting terms, and the payment destination shown by the app. Stripe controls its own identity checks, payment methods, fee quote, and payment screen; do not share your API key with Stripe or use it as a payment credential.</p><div class="notice"><strong>If something looks wrong.</strong><span>Close the payment step before approving it, then contact the account or deployment administrator through the official support route. For a suspected API-key leak, recreate the key immediately; for a payment question, retain only the purchase reference—not secret credentials.</span></div></section>
     </template>
-  <script src="app.js?v=20261204a"></script>
+  <script src="app.js?v=20261204b"></script>
   </body>
 </html>

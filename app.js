@@ -132,6 +132,10 @@ function renderPage(pageName) {
   });
   bindCodeTabs();
   article.querySelectorAll('.key-screenshot-grid img').forEach((image) => {
+    // The screenshots were replaced with tightly cropped UI-only images. Version
+    // the request so returning readers do not see a cached browser-chrome image.
+    const source = image.getAttribute('src');
+    if (source) image.src = `${source}?v=20261204-cropped`;
     image.tabIndex = 0;
     image.setAttribute('role', 'button');
     image.setAttribute('aria-label', `Open full-size screenshot: ${image.alt}`);

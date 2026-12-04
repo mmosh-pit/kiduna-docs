@@ -2,8 +2,8 @@ const pages = {
   overview: { title: 'Overview', headings: ['Choose the right interface'] },
   'quickstart-guide': { title: 'Quickstart', headings: ['Before you begin', 'Create your account and sign in', 'Purchase access', 'Create an API key', 'Send your first chat'] },
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
-  'http-chat': { title: 'HTTP chat', headings: ['Request', 'Response', 'Chat with a selected existing agent', 'Retries and idempotency'] },
-  'websocket-chat': { title: 'WebSocket chat', headings: ['Authenticate first', 'Send a message', 'Receive a response', 'Connection flow', 'Request status and errors'] },
+  'http-chat': { title: 'HTTP chat', headings: ['Request and response at a glance.', 'Before you send a message', 'Request', 'Response', 'Complete HTTP example: input to expected output', 'Choose an available agent', 'Ki, Guide, and Scout examples', 'Chat with a selected existing agent', 'Selected-agent example: Ki', 'Switch agents with HTTP', 'When a request does not succeed'] },
+  'websocket-chat': { title: 'WebSocket chat', headings: ['Connection, frames, and response events.', 'Choose how to chat', 'Authenticate first', 'Send a message', 'Receive a response', 'Complete WebSocket example: input to expected output', 'Ki, Guide, and Scout example flow', 'Switch agents', 'Connection flow', 'Errors and what to do'] },
   'skills-reference': { title: 'Skills API', headings: ['Read an agent’s Skills', 'Get one Skill', 'Skill response fields'] },
   tools: { title: 'MCP Tools', headings: ['Browse MCP tools', 'How a custom MCP client discovers tools', 'Expected tool-list response', 'Call one listed tool'] },
   'codex-plugin': { title: 'Connect Codex', headings: ['Create a Kiduna API key', 'Add the MCP server', 'Codex configuration', 'Simple test prompts'] },
@@ -24,7 +24,6 @@ export KIDUNA_BASE_URL="https://<agent-host>"
 curl -X POST "$KIDUNA_BASE_URL/v1/chat" \\
   -H "Authorization: Bearer $KIDUNA_API_KEY" \\
   -H "Content-Type: application/json" \\
-  -H "Idempotency-Key: example-chat-001" \\
   -d '{ "message": "Explain API keys simply." }'`,
     JavaScript: `const baseUrl = process.env.KIDUNA_BASE_URL;
 const response = await fetch(\`\${baseUrl}/v1/chat\`, {
@@ -32,7 +31,6 @@ const response = await fetch(\`\${baseUrl}/v1/chat\`, {
   headers: {
     Authorization: \`Bearer \${process.env.KIDUNA_API_KEY}\`,
     "Content-Type": "application/json",
-    "Idempotency-Key": "example-chat-001",
   },
   body: JSON.stringify({ message: "Explain API keys simply." }),
 });
@@ -123,6 +121,7 @@ function renderPage(pageName) {
   const current = pages[pageName] || pages.overview;
   const template = document.querySelector(`#page-${pageName}`) || document.querySelector('#page-overview');
   article.replaceChildren(template.content.cloneNode(true));
+  article.dataset.page = pageName;
   document.title = `${current.title} — Kiduna Developers`;
   navLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === pageName));
   const section = pageName === 'security-guide' ? 'security' : apiPages.has(pageName) ? 'api' : 'docs';

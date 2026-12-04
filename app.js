@@ -1,6 +1,6 @@
 const pages = {
   overview: { title: 'Overview', headings: ['Choose the right interface'] },
-  'quickstart-guide': { title: 'Quickstart', headings: ['Before you begin', 'Create your account and sign in', 'Purchase access', 'Create an API key', 'Send your first chat'] },
+  'quickstart-guide': { title: 'Quickstart', headings: ['Sign in to Kiduna', 'Create and save your API key', 'Choose your connection', 'Send your first API request', 'If the request does not work', 'What would you like to do next?'] },
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP chat', headings: ['Request', 'Response', 'Chat with a selected existing agent'] },
   'websocket-chat': { title: 'WebSocket chat', headings: ['Authenticate first', 'Send a message', 'Receive a response'] },
@@ -18,8 +18,8 @@ const pages = {
 
 const codeExamples = {
   chat: {
-    cURL: `# Set this to the agent-service URL provided with your deployment.
-export KIDUNA_BASE_URL="https://<agent-host>"
+    cURL: `# Kiduna API base URL.
+export KIDUNA_BASE_URL="https://api.agent.kiduna.ai"
 
 curl -X POST "$KIDUNA_BASE_URL/v1/chat" \\
   -H "Authorization: Bearer $KIDUNA_API_KEY" \\

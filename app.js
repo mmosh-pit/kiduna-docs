@@ -56,6 +56,66 @@ const navLinks = [...document.querySelectorAll('[data-page]')];
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('.menu-button');
 const search = document.querySelector('#doc-search');
+const screenshotDialog = document.createElement('dialog');
+screenshotDialog.className = 'screenshot-lightbox';
+screenshotDialog.innerHTML = '<button class="screenshot-lightbox-close" type="button" aria-label="Close full-size screenshot">×</button><img alt="" /><p>Click outside, press Escape, or select × to return to the guide.</p>';
+document.body.append(screenshotDialog);
+
+function openScreenshot(image) {
+  const fullSize = screenshotDialog.querySelector('img');
+  fullSize.src = image.currentSrc || image.src;
+  fullSize.alt = image.alt;
+  screenshotDialog.showModal();
+}
+
+function addKeyGuideJourney() {
+  const testSection = [...article.querySelectorAll('section')].find((section) =>
+    section.querySelector('h3')?.textContent === 'Test your key'
+  );
+  if (!testSection) return;
+  const journey = document.createElement('section');
+  journey.className = 'key-guide-journey';
+  journey.innerHTML = `<p class="eyebrow">CREATE AND SAVE FIRST</p><h3>Create your integration key</h3><p>Use a Kiduna integration key only from a server, a secure MCP client, or a secret manager. It is not a sign-in password and it must never be added to browser code, a mobile app, a repository, or a chat message.</p><div class="key-guide-steps"><div><span>1</span><h4>Open Settings</h4><p>Sign in to Kiduna. Open <strong>Settings</strong>, then find <strong>Global API access</strong>.</p></div><div><span>2</span><h4>Create the key</h4><p>Select <strong>Create integration API key</strong>. The current Settings flow requests a global key with a 30-day expiry and 30 requests per minute.</p></div><div><span>3</span><h4>Save it once</h4><p>Copy the secret immediately into a server-side secret manager or environment variable. Kiduna cannot show that same secret again.</p></div><div><span>4</span><h4>Test before release</h4><p>Call <code>GET /v1/me</code> from your server. A <code>200</code> response confirms the key is accepted.</p></div></div><div class="key-guide-facts"><div><strong>Global by design</strong><span>The Settings page creates one global integration key. It does not offer per-key scope or DUNA-restriction controls.</span></div><div><strong>Access is still checked</strong><span>API chat is answer-only. MCP tools still use the member’s current permissions, confirmations, and audit controls.</span></div><div><strong>One current key</strong><span>The current product flow supports one active or disabled key. Delete it before creating a separate replacement.</span></div></div><p class="key-guide-note"><strong>Important:</strong> If you lose the secret, select <strong>Recreate</strong>. If it may have been exposed, recreate it immediately rather than enabling or reusing it.</p>`;
+  testSection.before(journey);
+}
+
+function addKeyManagementRules() {
+  const section = [...article.querySelectorAll('section')].find((item) =>
+    item.querySelector('h3')?.textContent === 'Manage an existing key'
+  );
+  const intro = section?.querySelector('p');
+  if (!section || !intro) return;
+  const rules = document.createElement('div');
+  rules.className = 'key-guide-facts key-management-rules';
+  rules.innerHTML = `<div><strong>Disable</strong><span>Stops use immediately but keeps the same secret. Choose <strong>Enable</strong> only when the secret is still safe and the key has not expired.</span></div><div><strong>Recreate</strong><span>Replaces the secret, renews its 30-day expiry, and makes the key active again. Update every server, job, and MCP client.</span></div><div><strong>Delete</strong><span>Permanently revokes the key. The old secret cannot return; create a new key only when you need access again.</span></div>`;
+  intro.after(rules);
+}
+
+function correctScopeGuidance() {
+  const scopeHeading = [...article.querySelectorAll('h3')].find((heading) =>
+    heading.textContent === 'Use the minimum scopes'
+  );
+  if (!scopeHeading) return;
+  scopeHeading.textContent = 'Understand the current key permissions';
+  const text = scopeHeading.nextElementSibling;
+  if (text) text.textContent = 'The current Kiduna Settings page creates a fixed global integration key; it does not let members choose individual scopes or DUNA restrictions. The backend still checks your current account access, tool permissions, confirmations, and audit controls for each operation.';
+}
+
+article.addEventListener('click', (event) => {
+  const image = event.target.closest('.key-screenshot-grid img');
+  if (!image) return;
+  openScreenshot(image);
+});
+article.addEventListener('keydown', (event) => {
+  if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('.key-screenshot-grid img')) {
+    event.preventDefault();
+    openScreenshot(event.target);
+  }
+});
+screenshotDialog.querySelector('.screenshot-lightbox-close').addEventListener('click', () => screenshotDialog.close());
+screenshotDialog.addEventListener('click', (event) => {
+  if (event.target === screenshotDialog) screenshotDialog.close();
+});
 
 function renderPage(pageName) {
   const current = pages[pageName] || pages.overview;
@@ -64,6 +124,18 @@ function renderPage(pageName) {
   document.title = `${current.title} — Kiduna Developers`;
   navLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === pageName));
   bindCodeTabs();
+  article.querySelectorAll('.key-screenshot-grid img').forEach((image) => {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', `Open full-size screenshot: ${image.alt}`);
+  });
+  const walkthrough = article.querySelector('.key-screenshot-grid');
+  if (walkthrough && pageName === 'keys-guide') article.querySelector('.article-head')?.after(walkthrough);
+  if (pageName === 'keys-guide') {
+    addKeyGuideJourney();
+    addKeyManagementRules();
+  }
+  if (pageName === 'security-guide') correctScopeGuidance();
   if (pageName === 'tools') bindToolCatalog();
   sidebar.classList.remove('open');
   menuButton.setAttribute('aria-expanded', 'false');

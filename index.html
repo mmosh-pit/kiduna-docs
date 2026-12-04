@@ -120,7 +120,7 @@
         <section id="choose-path" class="section-block" aria-labelledby="overview-api-title">
           <p class="eyebrow">FOR DEVELOPERS</p>
           <h3 id="overview-api-title">Choose an API for your application.</h3>
-          <p>Use the agent-service URL supplied for your deployment. Each interface authenticates with your Kiduna integration key; available operations depend on the key and your account’s access.</p>
+          <p>Use <code>https://api.agent.kiduna.ai</code> as the API base URL. Each interface authenticates with your Kiduna integration key; available operations depend on the key and your account’s access.</p>
           <div class="overview-endpoints">
             <div><div><h4>Send a question</h4><p>One request returns one AI answer.</p></div><code>POST /v1/chat</code><a href="#http-chat">HTTP chat guide →</a></div>
             <div><div><h4>Keep a chat connection open</h4><p>Send messages over a WebSocket connection. An open connection does not retain conversation history.</p></div><code>WSS /v1/ws/chat</code><a href="#websocket-chat">WebSocket guide →</a></div>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Developer documentation for Kiduna integrations." />
+    <title>Kiduna Developers</title>
+    <link rel="stylesheet" href="styles.css?v=20261204a" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="Kiduna Developers home">
+        <img class="brand-wordmark" src="kiduna-logo-linear-skyblue.svg" alt="Kiduna" />
+      </a>
+      <nav class="product-nav" aria-label="Product navigation">
+        <a href="#overview">Docs</a>
+        <a href="#http-chat">API docs</a>
+        <a href="#security">Security</a>
+      </nav>
+      <div class="top-actions">
+        <span class="api-status"><i></i>v1 public API</span>
+        <a class="shared-link" href="https://kiduna.ai" target="_blank" rel="noreferrer">Open Kiduna app</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      </div>
+    </header>
+
+    <div class="page-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-intro">
+          <p class="eyebrow">DOCUMENTATION</p>
+          <h1>Developer docs</h1>
+          <p>API keys, LLM chat, Skills, and MCP tools.</p>
+          <span class="version">v1</span>
+        </div>
+        <label class="search-box" for="doc-search">
+          <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span>
+          <input id="doc-search" type="search" placeholder="Search docs…" autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <nav class="docs-nav" aria-label="Documentation">
+          <section>
+            <p>GETTING STARTED</p>
+            <a class="active" href="#overview" data-page="overview">Overview</a>
+            <a href="#quickstart-guide" data-page="quickstart-guide">Quickstart</a>
+          </section>
+          <section>
+            <p>API KEYS</p>
+            <a href="#keys-guide" data-page="keys-guide">Create and manage keys</a>
+          </section>
+          <section>
+            <p>LLM API</p>
+            <a href="#http-chat" data-page="http-chat">HTTP chat</a>
+            <a href="#websocket-chat" data-page="websocket-chat">WebSocket chat</a>
+            <a href="#skills-reference" data-page="skills-reference">Skills API</a>
+            <a href="#tools" data-page="tools">MCP Tools</a>
+          </section>
+          <section>
+            <p>PLUGINS</p>
+            <a href="#codex-plugin" data-page="codex-plugin">Connect Codex</a>
+            <a href="#claude-plugin" data-page="claude-plugin">Connect Claude</a>
+          </section>
+          <section id="reference">
+            <p>REFERENCE</p>
+            <a href="#rate-simple" data-page="rate-simple">Rate limits</a>
+            <a href="#error-friendly" data-page="error-friendly">Errors</a>
+            <a href="#security-guide" data-page="security-guide">Security</a>
+            <a href="#usage" data-page="usage">Usage and cost</a>
+          </section>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          Secure integration docs
+        </div>
+      </aside>
+
+      <main id="content" class="content">
+        <article id="doc-page" tabindex="-1"></article>
+      </main>
+
+    </div>
+
+    <template id="page-overview">
+      <div class="article-head home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>KIDUNA DEVELOPER PLATFORM</p>
+          <h2>Build with Kiduna’s secure AI access.</h2>
+          <p class="lead">Use a Kiduna integration key to add safe AI chat to your app, inspect your available Skills, or connect an MCP client to your live Kiduna MCP tools.</p>
+          <div class="hero-actions"><a class="primary-action" href="#quickstart-guide">Build your first integration</a><a class="secondary-action" href="#http-chat">Read API docs</a></div>
+          <div class="trust-row"><span><i>✓</i> API-key secured</span><span><i>✓</i> Permissions checked per request</span><span><i>✓</i> Protected actions stay protected</span></div>
+        </div>
+        <div class="hero-console" aria-label="Kiduna integration flow preview">
+          <div class="console-top"><span class="console-orb"></span><span>kiduna / integration</span><span class="console-live">LIVE</span></div>
+          <div class="console-body">
+            <div class="console-line"><span class="console-label">AUTH</span><code>kiduna_ik_••••••••</code><b>verified</b></div>
+            <div class="console-route"><span>Client app</span><i></i><span>Kiduna</span><i></i><span>Safe result</span></div>
+            <div class="console-options"><div><small>HTTP / WSS</small><strong>Answer-only LLM</strong><em>chat.send</em></div><div><small>HTTP</small><strong>Read visible Skills</strong><em>skills.read</em></div></div>
+          </div>
+          <div class="console-foot"><span><i></i> All systems ready</span><span>v1.0</span></div>
+        </div>
+      </div>
+      <section class="integration-grid" aria-label="Integration options">
+        <a href="#http-chat" class="integration-card"><span class="card-icon blue">⌁</span><strong>HTTP &amp; WebSocket</strong><p>Answer-only LLM chat for your application.</p><span>Explore chat</span></a>
+        <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer" class="integration-card"><span class="card-icon gold">◇</span><strong>API keys</strong><p>Create and manage your global credential in Kiduna Settings.</p><span>Open Kiduna Settings</span></a>
+      </section>
+      <section id="choose-path" class="section-block">
+        <div class="section-kicker"><p class="eyebrow">CHOOSE THE RIGHT INTERFACE</p><span>01 — START HERE</span></div>
+        <h3>Choose the interface that matches what you need.</h3>
+        <div class="path-table">
+          <div><span class="method post">POST</span><code>/v1/chat</code><p>One answer-only LLM response.</p></div>
+          <div><span class="method ws">WSS</span><code>/v1/ws/chat</code><p>Persistent answer-only chat.</p></div>
+          <div><span class="method get">GET</span><code>/v1/skills</code><p>Read the Skills visible to the key owner.</p></div>
+          <div><span class="method mcp">MCP</span><code>/mcp/</code><p>Discover and use the live, permission-aware MCP tools.</p></div>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-kicker"><p class="eyebrow">THE SIMPLEST START</p><span>02 — 5 MINUTES</span></div>
+        <h3>Before you write code</h3>
+        <div class="tools-flow"><div><span>1</span><strong>Create a key</strong><p>In Kiduna Settings, create a global integration key and copy it immediately.</p></div><div><span>2</span><strong>Save it safely</strong><p>Put it in a server-side environment variable or secret manager—never a browser app.</p></div><div><span>3</span><strong>Check access</strong><p>Call <code>/v1/capabilities</code> to see which public interfaces this key can use.</p></div></div>
+      </section>
+      <div class="notice"><strong>Keep your key private.</strong><span>Create it in Kiduna Settings, copy it once, and store it only in a server-side secret manager.</span></div>
+    </template>
+
+    <template id="page-quickstart">
+      <div class="article-head"><p class="eyebrow">GETTING STARTED</p><h2>Make your first Kiduna request.</h2><p class="lead">This guide sends one answer-only chat message. You need a Kiduna account, an active integration key, and the public agent-service address for your deployment.</p></div>
+      <ol class="steps"><li><b>1</b><div><h3>Create an API key</h3><p>Open <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer">Kiduna Settings</a>, find <strong>Global API access</strong>, create a key, and copy the secret. The secret is shown once, so save it in your password manager or secret manager before closing the dialog.</p></div></li><li><b>2</b><div><h3>Set two environment variables</h3><p>Set <code>KIDUNA_BASE_URL</code> to the HTTPS address of your Kiduna agent service and <code>KIDUNA_API_KEY</code> to the key. Keep both values on your server; do not expose the key in browser code, a mobile app, or a public repository.</p></div></li><li><b>3</b><div><h3>Confirm the key works</h3><p>Call <code>GET /v1/capabilities</code>. A successful response tells you whether generic chat, selected-agent chat, and Skills access are available. If it returns <code>401</code>, check that you sent <code>Authorization: Bearer …</code>.</p></div></li><li><b>4</b><div><h3>Call chat</h3><p>Send a non-empty <code>message</code> to <code>POST /v1/chat</code>. Use an idempotency key if your application might retry a request after a timeout.</p></div></li></ol>
+      <section><div class="section-title"><h3>Your first request</h3><span class="scope">chat.send</span></div><div class="code-tabs" data-code="chat"><button class="selected" type="button">cURL</button><button type="button">JavaScript</button><button type="button">Python</button></div><pre class="code-panel" id="chat-code"></pre><p>Save the returned <code>request_id</code> in your own logs. It identifies this request when you need to troubleshoot a result or a retry.</p></section>
+    </template>
+
+    <template id="page-authentication">
+      <div class="article-head"><p class="eyebrow">AUTHENTICATION</p><h2>Authenticate once. Check access before you build.</h2><p class="lead">Every public HTTP, WebSocket, and MCP request uses a Kiduna integration key. The server verifies the key, its lifecycle state, scopes, and the owner’s current access each time it is used.</p></div>
+      <section><h3>Required header</h3><p>Send the key only in the standard Bearer header. Do not use a query parameter, <code>X-API-Key</code>, or a plain Authorization value.</p><pre class="code-panel response-code">Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre></section>
+      <section><h3>Verify identity and capabilities</h3><div class="path-table compact"><div><span class="method get">GET</span><code>/v1/me</code><p>Returns the authenticated wallet. Use this to confirm which Kiduna account your service key represents.</p></div><div><span class="method get">GET</span><code>/v1/capabilities</code><p>Returns whether chat and Skills reads are currently available, plus the integration’s current permission details.</p></div></div><pre class="code-panel response-code">{
+  "chat": true,
+  "skills_read": true,
+  "agents_read": true,
+  "agents_chat": true,
+  "integration": { "scopes": ["chat.send", "skills.read", "agents.read", "agents.chat"] },
+  "scope": "authenticated_person"
+}</pre><p>The exact integration object can include additional account-specific fields. Treat it as an access result, not as a permanent grant—permissions may change later.</p></section>
+      <section><h3>What changes take effect immediately?</h3><div class="security-grid"><div><h3>Key disabled or deleted</h3><p>The next request fails authentication, including a message sent over an already-open WebSocket.</p></div><div><h3>Key recreated</h3><p>The old secret stops working. Update your secret manager before sending another request.</p></div><div><h3>Permissions or connections change</h3><p>The next MCP discovery or tool call sees the current account state and Tool Book.</p></div><div><h3>Scoped key restriction</h3><p>A key without the required scope receives <code>403</code>; do not retry until its access is changed.</p></div></div></section>
+      <div class="notice"><strong>Use a server boundary.</strong><span>If a browser or mobile app needs Kiduna, have it call your backend. Your backend should hold the integration key and call Kiduna on the user’s behalf.</span></div>
+    </template>
+
+    <template id="page-http-chat">
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>HTTP chat</h2><p class="lead">Send a message and receive one answer-only LLM response. The chat endpoint does not access tools, account data, DUNAs, or connected services.</p><div class="endpoint"><span class="method post">POST</span><code>/v1/chat</code><span class="scope">chat.send</span></div></div>
+      <section><h3>Request</h3><p>Pass the integration key in the Authorization header. The JSON body has one required field: <code>message</code>, a non-empty string up to 6,000 characters. The entire HTTP request body is limited to 24 KB. <code>Idempotency-Key</code> is optional, must be 8–128 characters when supplied, and lets a retry receive the original result rather than beginning another LLM call.</p><div class="code-tabs" data-code="chat"><button class="selected" type="button">cURL</button><button type="button">JavaScript</button><button type="button">Python</button></div><pre class="code-panel" id="chat-code"></pre></section>
+      <section><h3>Response</h3><pre class="code-panel response-code">{
+  "response": "An API key is a secret credential…",
+  "mode": "read_only",
+  "request_id": "req_…"
+}</pre></section>
+      <section><h3>Chat with a selected existing agent</h3><p>Use this flow when you want a specific existing Kiduna agent rather than the generic assistant. First discover the active agents available to the key owner with <code>GET /v1/agents</code> and the <code>agents.read</code> scope. The response contains only accessible Presence agents; it does not expose private agents belonging to others, Workers, or inactive agents.</p><pre class="code-panel response-code">GET /v1/agents
+Authorization: Bearer kiduna_ik_…
+
+{ "agents": [{ "id": "research-assistant", "name": "Research Assistant",
+  "mode": "answer_only", "transports": ["http", "wss"] }] }</pre><p>Then use the returned ID with <code>agents.chat</code>:</p><pre class="code-panel response-code">POST /v1/agents/research-assistant/chat
+Authorization: Bearer kiduna_ik_…
+Content-Type: application/json
+Idempotency-Key: research-turn-001
+
+{ "message": "Summarise the approved research." }</pre><pre class="code-panel response-code">{
+  "agent": { "id": "research-assistant", "name": "Research Assistant" },
+  "response": "The approved research identifies three main findings…",
+  "mode": "answer_only",
+  "request_id": "req_…"
+}</pre></section>
+      <section><h3>Retries and idempotency</h3><p>Use one unique idempotency key for one logical user action. If the network fails after you send a request, resend the <em>same message</em> with the <em>same key</em>. Reusing a key with a different message returns <code>409</code>. A request whose final status is not yet known can return <code>202</code> or <code>409</code> with its <code>request_id</code>; do not create a new request just because a response was delayed.</p></section>
+      <div class="notice"><strong>Answer-only by design.</strong><span>Both generic and selected-agent HTTP chat do not access tools, account data, DUNAs, or connected services. Use MCP when your application needs permission-aware account operations or connected tools.</span></div>
+    </template>
+
+    <template id="page-websocket-chat">
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>WebSocket chat</h2><p class="lead">Keep an answer-only chat connection open for interactive applications.</p><div class="endpoint"><span class="method ws">WSS</span><code>/v1/ws/chat</code><span class="scope">chat.send</span></div></div>
+      <section><h3>Authenticate first</h3><p>Connect to <code>wss://&lt;agent-host&gt;/v1/ws/chat</code>. A server-side WebSocket client may send <code>Authorization: Bearer …</code> during the handshake. Browser WebSocket APIs cannot set that header, so send the authentication frame within 20 seconds of connecting. Never put an API key in a URL.</p><pre class="code-panel response-code">{ "type": "authenticate", "apiKey": "kiduna_ik_…" }</pre></section>
+      <section><h3>Send a message</h3><p>For generic chat, send a message only:</p><pre class="code-panel response-code">{ "type": "chat", "message": "Explain rate limiting.", "idempotencyKey": "chat-001" }</pre><p>For a selected existing agent, first use <code>GET /v1/agents</code> over HTTP with <code>agents.read</code>. Then include one returned <code>agentId</code> on each chat frame. This requires <code>agents.chat</code>.</p><pre class="code-panel response-code">{
+  "type": "chat",
+  "agentId": "research-assistant",
+  "message": "What are the three main findings?",
+  "idempotencyKey": "research-turn-002"
+}</pre></section>
+      <section><h3>Receive a response</h3><p>Generic chat returns:</p><pre class="code-panel response-code">{ "type": "response", "response": "Rate limiting controls…", "mode": "read_only", "request_id": "req_…" }</pre><p>Selected-agent chat identifies the actual agent:</p><pre class="code-panel response-code">{ "type": "response", "agent": { "id": "research-assistant", "name": "Research Assistant" }, "response": "…", "mode": "answer_only", "request_id": "req_…" }</pre></section><section><h3>Connection flow</h3><p>First send one <code>authenticate</code> frame. Wait for the <code>authenticated</code> response, then send one or more <code>chat</code> frames. For a selected agent, provide its ID on each frame. <code>ping</code> returns <code>pong</code>. Invalid frames return an <code>error</code> event. The API rechecks the key, scope, and selected agent access for every chat message, so disable, delete, recreate, or access removal takes effect without waiting for the socket to close.</p></section>
+    </template>
+
+    <template id="page-skills">
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Read your Skills</h2><p class="lead">Inspect Skill definitions visible to the API-key owner. This is a read-only HTTP API; Skills are never run automatically by chat.</p><div class="endpoint"><span class="method get">GET</span><code>/v1/skills</code><span class="scope">skills.read</span></div></div>
+      <section><h3>List Skills</h3><p><code>GET /v1/skills?page=1&amp;page_size=20</code>. Include the same <code>Authorization: Bearer …</code> header used for chat. The endpoint returns only library Skills owned by the authenticated wallet; background template instances are not included.</p><div class="path-table compact"><div><span>page</span><code>integer</code><p>Optional. Page number, starting at <code>1</code>. Values below <code>1</code> return <code>422</code>.</p></div><div><span>page_size</span><code>integer</code><p>Optional. Number of Skills per page. Allowed range: <code>1</code>–<code>100</code>; default: <code>20</code>.</p></div></div><pre class="code-panel response-code">{
+  "skills": [{
+    "id": "skill_…", "name": "Weekly review", "trigger_type": "scheduled",
+    "when_text": "Every Monday", "then_text": "Prepare a review",
+    "tools": [], "skill_content": "…", "status": "active",
+    "cron_expression": "0 9 * * 1", "poll_interval_sec": null,
+    "requires_approval": true, "realm_id": null,
+    "created_at": "…", "updated_at": "…"
+  }],
+  "total": 1, "page": 1, "page_size": 20
+}</pre></section>
+      <section><h3>Skill object fields</h3><div class="error-table"><div><b>id</b><span>Stable Skill identifier. Use this value in <code>GET /v1/skills/{skill_id}</code>.</span></div><div><b>name</b><span>Human-readable name shown in Kiduna.</span></div><div><b>trigger_type</b><span>How the Skill is triggered, in lowercase form.</span></div><div><b>when_text / then_text</b><span>The human-readable trigger and intended behavior.</span></div><div><b>tools</b><span>Tool references saved on the Skill. This is metadata; reading a Skill never runs its tools.</span></div><div><b>skill_content</b><span>The stored Skill definition text.</span></div><div><b>status</b><span>Current Skill status, in lowercase form.</span></div><div><b>cron_expression / poll_interval_sec</b><span>Schedule metadata when the Skill uses scheduling or polling; otherwise these may be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill requires approval under its Kiduna configuration.</span></div><div><b>realm_id</b><span>Associated Realm identifier, when one exists; otherwise <code>null</code>.</span></div><div><b>created_at / updated_at</b><span>Server timestamps for creation and the most recent update.</span></div></div></section>
+      <section><h3>Read one Skill</h3><p><code>GET /v1/skills/{skill_id}</code>. Replace <code>skill_id</code> with an ID returned by the list endpoint. There are no query parameters. The response is one Skill object with the fields above. An unknown, unavailable, or non-owned ID returns <code>404</code> with <code>{ "error": "skill_not_found" }</code>.</p></section>
+      <div class="notice"><strong>Owner-scoped and read-only.</strong><span>The API returns only the key owner’s visible Skills. It cannot create, update, execute, or report which Skill an HTTP or WebSocket chat used.</span></div>
+    </template>
+
+    <template id="page-tools">
+      <div class="article-head"><p class="eyebrow">MCP</p><h2>MCP Tools</h2><p class="lead">Find the right Kiduna tool, see what it is for, and open it for the required inputs. Your connected account and API-key access decide what can be used in a live session.</p></div>
+      <section><h3>Browse MCP tools</h3><p>Search by tool name, service, purpose, or input. Use the filters to narrow the list. Open a tool to read its full description and parameters.</p><div id="tool-catalog" class="tool-catalog" aria-live="polite"><p class="tool-catalog-loading">Loading MCP tools…</p></div></section>
+      <section><p class="eyebrow">FOR MCP DEVELOPERS</p><h3>How a custom MCP client discovers tools.</h3><p>This section is only for developers building their own MCP client. Configure Streamable HTTP at <code>https://&lt;agent-host&gt;/mcp/</code> and use <code>Authorization: Bearer &lt;your-api-key&gt;</code>. A compliant MCP SDK performs initialization, then uses <code>tools/list</code> to discover the tools allowed for that key. Codex already does this for you.</p><p><strong>JSON-RPC reference:</strong></p><pre class="code-panel response-code">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}</pre><p>Send this through an MCP client after it has completed its normal MCP initialization. Most MCP clients, including Codex, do this automatically and present the tools to you; application developers should use their MCP SDK rather than hand-crafting protocol traffic.</p></section>
+      <section><h3>Expected tool-list response</h3><p>Each tool includes its name, a user-facing description, and an <code>inputSchema</code>. The schema is the exact parameter reference for that tool, including required fields, types, allowed values, and nested objects.</p><pre class="code-panel response-code">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [{
+      "name": "kiduna__example_tool",
+      "description": "What this tool does and when to use it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "example_parameter": { "type": "string" } },
+        "required": ["example_parameter"]
+      }
+    }]
+  }
+}</pre><p>Names can be namespaced when two connected services expose the same tool name. Do not hard-code tool names or parameter shapes from an old list: request the live list again when starting a session and use the schema returned with it.</p></section>
+      <section><h3>Call one listed tool</h3><p>Only call a name that appeared in your current <code>tools/list</code> response. Pass an object that validates against that tool’s <code>inputSchema</code>. The result format is tool-specific and is described by the tool’s own schema and response content.</p><pre class="code-panel response-code">{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "kiduna__example_tool",
+    "arguments": { "example_parameter": "value" }
+  }
+}</pre></section>
+      <div class="notice"><strong>Live access can differ.</strong><span>The catalog is a reference. In a live MCP session, Kiduna exposes only tools allowed by your API key and connected accounts.</span></div>
+    </template>
+
+    <template id="page-codex-plugin">
+      <div class="article-head"><p class="eyebrow">CODEX PLUGIN</p><h2>Connect Kiduna to Codex.</h2><p class="lead">Add Kiduna as a Streamable HTTP MCP server. Codex then discovers only the tools that your Kiduna account may use.</p></div>
+      <ol class="steps"><li><b>1</b><div><h3>Create a Kiduna API key</h3><p>In <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer">Kiduna Settings → Global API access</a>, create your key and copy it once. Keep it out of source code and chat messages.</p></div></li><li><b>2</b><div><h3>Store the key in your environment</h3><p>Set <code>KIDUNA_API_KEY</code> in the same local environment that starts Codex.</p></div></li><li><b>3</b><div><h3>Add the MCP server</h3><p>Open Codex Settings → Plugins / MCP servers, choose <strong>Add server</strong>, select <strong>Streamable HTTP</strong>, then use the endpoint and authentication below.</p></div></li><li><b>4</b><div><h3>Restart and test</h3><p>Restart the Codex extension or start a new Codex session so it loads the server and its current tool list.</p></div></li></ol>
+      <section><h3>Codex configuration</h3><p>Add this to <code>~/.codex/config.toml</code>, or enter the same values in Codex’s MCP server form. Replace <code>&lt;agent-host&gt;</code> with your deployed Kiduna agent host. <code>bearer_token_env_var</code> reads the local secret and sends the exact header Kiduna requires: <code>Authorization: Bearer &lt;KIDUNA_API_KEY&gt;</code>.</p><pre class="code-panel response-code">[mcp_servers.kiduna]
+url = "https://&lt;agent-host&gt;/mcp/"
+bearer_token_env_var = "KIDUNA_API_KEY"</pre></section>
+      <section><h3>Set the local secret</h3><pre class="code-panel response-code">export KIDUNA_API_KEY='kiduna_ik_&lt;your-secret&gt;'
+
+# Codex sends this automatically to /mcp/:
+Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Codex from that same terminal/session. Never commit this value to a repository or paste it into a prompt. A plain <code>Authorization: &lt;key&gt;</code> or an <code>X-API-Key</code> header will not authenticate to this MCP server.</p></section>
+      <section><h3>Simple test prompts</h3><div class="prompt-list"><div><strong>1</strong><p>List the tools available to me.</p></div><div><strong>2</strong><p>Show the DUNAs I can access.</p></div><div><strong>3</strong><p>List my connected services.</p></div></div></section>
+      <div class="notice"><strong>Expected result.</strong><span>Codex receives only tools currently permitted for your Kiduna account. Tool calls continue to use Kiduna’s normal permission, confirmation, connected-account, and audit controls.</span></div>
+    </template>
+
+    <template id="page-claude-plugin"><div class="article-head"><p class="eyebrow">PLUGIN</p><h2>Connect Kiduna to Claude.</h2><p class="lead">Add the same Kiduna Streamable HTTP MCP server in Claude’s MCP connection settings.</p></div><ol class="steps"><li><b>1</b><div><h3>Create a Kiduna API key</h3><p>In Kiduna Settings → Global API access, create a key and copy it once.</p></div></li><li><b>2</b><div><h3>Add the remote MCP server</h3><p>In Claude’s MCP connection settings, create a Streamable HTTP connection to <code>https://&lt;agent-host&gt;/mcp/</code>.</p></div></li><li><b>3</b><div><h3>Set the Authorization header</h3><p>Use <code>Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</code>. Store the secret with Claude’s secure connection settings; never put it in a prompt.</p></div></li></ol><section><h3>Test prompts</h3><div class="prompt-list"><div><strong>1</strong><p>List the tools available to me.</p></div><div><strong>2</strong><p>Show the DUNAs I can access.</p></div><div><strong>3</strong><p>What connected services are available to me?</p></div></div></section><div class="notice"><strong>Same controls.</strong><span>Claude receives the same current, account-eligible MCP tools and all normal Kiduna confirmation and audit controls continue to apply.</span></div></template>
+
+    <template id="page-keys"><div class="article-head"><p class="eyebrow">API KEYS</p><h2>Create and manage API keys.</h2><p class="lead">Create the global external-integration credential in <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer">Kiduna Settings</a>. It can authenticate LLM chat, Skills reads, and MCP clients; it is not a DUNA-only key.</p></div><section class="lifecycle"><div><span>01</span><h3>Create</h3><p>Sign in to Kiduna, open Settings → Global API access, then copy the new secret. The raw secret is shown once.</p></div><div><span>02</span><h3>Disable / enable</h3><p>Pause all use of the key immediately, then enable the same key when you are ready.</p></div><div><span>03</span><h3>Recreate</h3><p>Rotate the secret. Update your secret manager; the old value stops working immediately.</p></div><div><span>04</span><h3>Delete</h3><p>Permanently revoke the credential and create a replacement if you still need an integration.</p></div></section><div class="notice"><strong>Kiduna default key.</strong><span>Kiduna currently issues one unrestricted global key with a 30-day expiry and 30 requests per minute. These are product defaults, not values external clients can change.</span></div></template>
+    <template id="page-rate-limits"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Rate limits</h2><p class="lead">Two limits protect a Kiduna integration: the allowance on its API key and a rolling-minute allowance shared by the account.</p></div><section class="metrics"><div><strong>30</strong><span>Current default API-key requests per minute</span></div><div><strong>1–60</strong><span>Allowed per-key range when a key is issued</span></div><div><strong>30</strong><span>Default shared account requests per minute</span></div></section><section><p class="eyebrow">WHAT COUNTS</p><h3>Every authenticated operation uses the allowance.</h3><div class="rate-counts"><div><span class="method post">HTTP</span><p>Each chat request and Skills read.</p></div><div><span class="method ws">WSS</span><p>The connection authentication and each chat message.</p></div><div><span class="method mcp">MCP</span><p>Tool discovery and each tool call.</p></div></div><p>The account guard is configured by the service between 1 and 120 requests per minute. It is shared across the account’s current API keys and all three interfaces, so creating another key does not create another account quota.</p></section><section><p class="eyebrow">EXAMPLE</p><h3>A 30-request minute</h3><p>With the current default limits, this activity fills the allowance during one 60-second period:</p><div class="rate-example"><div><strong>24</strong><span>HTTP chat requests</span></div><i>+</i><div><strong>4</strong><span>Skills reads</span></div><i>+</i><div><strong>2</strong><span>MCP operations</span></div><i>=</i><div class="rate-total"><strong>30</strong><span>requests used</span></div></div><p>The next authenticated request in that window receives <code>429</code>. The allowance becomes available again as the minute window passes; it is not a daily quota or a billing charge.</p></section><section><p class="eyebrow">HANDLE 429</p><h3>Wait before retrying.</h3><p>When a response includes <code>Retry-After</code>, wait that many seconds. If it is absent, use a 60-second delay before retrying. Do not send a burst of automatic retries.</p><pre class="code-panel response-code">if (response.status === 429) {
+  const seconds = Number(response.headers.get("Retry-After") || 60);
+  await wait(seconds * 1000);
+  // Retry once only when the original operation is safe to retry.
+}</pre></section><div class="notice"><strong>Important.</strong><span>Rate limits apply independently of billing. A retry after the window opens still counts as a new request.</span></div></template>
+    <template id="page-errors"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Errors</h2><p class="lead">Errors are concise by design: they help a client recover without revealing account or credential details.</p></div><section class="error-table"><div><b>401</b><span><strong>Authentication failed.</strong> Missing, malformed, expired, disabled, recreated, or deleted API key. Check the Bearer header and create a replacement key if necessary.</span></div><div><b>403</b><span><strong>Not allowed.</strong> The key does not permit this operation, chat is disabled, or a requested item is outside the owner’s access. Do not retry until access changes.</span></div><div><b>404</b><span><strong>Not found.</strong> The endpoint is disabled, or a requested visible Skill does not exist. Check the URL and identifier.</span></div><div><b>409</b><span><strong>Idempotency conflict.</strong> The same idempotency key was sent with a different request body. Generate a new key for a new request.</span></div><div><b>413</b><span><strong>Request too large.</strong> Reduce the request payload before retrying.</span></div><div><b>422</b><span><strong>Invalid input.</strong> Correct the request JSON, required fields, field types, or WebSocket event type.</span></div><div><b>429</b><span><strong>Rate limited.</strong> Wait for <code>Retry-After</code> when present, otherwise wait 60 seconds. Retry once only when safe.</span></div><div><b>5xx</b><span><strong>Temporary service failure.</strong> Retry with bounded exponential backoff; retain the idempotency key for a retried chat request.</span></div></section><section><h3>HTTP error shape</h3><pre class="code-panel response-code">{ "error": "invalid_request", "fields": [["body", "message"]] }</pre><p>WebSocket failures use an event instead: <code>{ "type": "error", "status": 422, "error": "invalid_request" }</code>.</p></section></template>
+    <template id="page-security"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Keep credentials and data safe.</h2><p class="lead">The safest integration keeps API keys server-side and uses the narrowest interface required for the job.</p></div><section class="security-grid"><div><h3>Keep secrets server-side</h3><p>Use a server environment variable or a secret manager. Never include a key in browser JavaScript.</p></div><div><h3>Rotate on exposure</h3><p>Recreate the key immediately if it appears in a screenshot, chat, source code, or public repository.</p></div><div><h3>Use HTTPS in production</h3><p>Use HTTPS for HTTP requests and WSS for WebSocket connections.</p></div><div><h3>Use MCP for tools</h3><p>Do not use answer-only chat to access tools, account data, or connected services.</p></div></section></template>
+    <template id="page-error-details"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Errors and recovery</h2><p class="lead">Public API errors intentionally avoid exposing account or credential details. Use the status code and the stable <code>error</code> field to decide what your client should do next.</p></div><section class="error-table"><div><b>401</b><span><strong>Authentication failed.</strong> The Bearer header is missing or the key is invalid, expired, disabled, recreated, or deleted. Check the header format, then rotate the key if necessary. This response includes <code>WWW-Authenticate: Bearer</code>.</span></div><div><b>403</b><span><strong>Access is not allowed.</strong> The key lacks a scope, chat is disabled, the key has an incompatible restriction, or the operation is not public. Do not retry until an account administrator changes the access.</span></div><div><b>404</b><span><strong>Resource unavailable.</strong> The external API is disabled or the requested visible Skill does not exist. Check the URL and Skill ID.</span></div><div><b>409</b><span><strong>Request conflict.</strong> An idempotency key was reused with different input, or an earlier request with that key is still held or delivered. Reuse the original key only with the original message.</span></div><div><b>413</b><span><strong>Request too large.</strong> Reduce the HTTP payload below the service limit before retrying.</span></div><div><b>422</b><span><strong>Invalid input.</strong> Correct the JSON shape, required message, field type, idempotency-key length, or WebSocket event type.</span></div><div><b>429</b><span><strong>Rate limited.</strong> Respect <code>Retry-After</code> when supplied. Otherwise wait 60 seconds and retry once only if the operation is safe to retry.</span></div><div><b>5xx</b><span><strong>Temporary service problem.</strong> The LLM, account service, or external request storage may be unavailable. Retry with bounded exponential backoff and retain the same idempotency key for the same chat action.</span></div></section><section><h3>Error response formats</h3><pre class="code-panel response-code">HTTP:      { "error": "invalid_request", "fields": [["body", "message"]] }
+WebSocket: { "type": "error", "status": 422, "error": "invalid_request" }
+MCP:       tool-level error; inspect the current MCP tools and retry only when safe</pre><p><code>401</code> includes <code>WWW-Authenticate: Bearer</code>. A rate-limited response may include <code>Retry-After</code>.</p></section></template>
+    <template id="page-usage"><div class="article-head"><p class="eyebrow">LLM USAGE</p><h2>Understand LLM usage and cost.</h2><p class="lead">Every answer has input tokens, output tokens, and a request. Together, they describe the LLM work performed for a chat call.</p></div><section class="usage-summary" aria-label="Usage terms"><div><span class="usage-icon cyan">↓</span><strong>Input tokens</strong><p>The instructions and message sent to the LLM.</p></div><div><span class="usage-icon purple">↑</span><strong>Output tokens</strong><p>The answer generated by the LLM.</p></div><div><span class="usage-icon gold">Σ</span><strong>Total tokens</strong><p>Input tokens plus output tokens.</p></div><div><span class="usage-icon green">#</span><strong>Requests</strong><p>Completed answer-only chat calls.</p></div></section><section><p class="eyebrow">HOW COST WORKS</p><h3>Cost depends on the model and tokens used.</h3><p>The provider sets separate prices for input and output tokens. Output tokens are often priced differently from input tokens. If a product applies a multiplier, that is applied after the provider cost is calculated.</p><div class="formula-card"><code>provider cost = (input tokens × input rate) + (output tokens × output rate)</code><code>charged cost = provider cost × configured multiplier</code></div><p class="formula-note">Rates are normally expressed per one million tokens. The model and its current price determine the actual amount.</p></section><section><p class="eyebrow">ILLUSTRATIVE EXAMPLE</p><h3>One chat request</h3><p>This example explains the calculation only. It is not a live Kiduna price quote or an account charge.</p><div class="usage-example"><div><span>Input</span><strong>1,250 tokens</strong><small>your message and system instructions</small></div><div><span>Output</span><strong>450 tokens</strong><small>the generated answer</small></div><div><span>Total</span><strong>1,700 tokens</strong><small>1,250 + 450</small></div><div><span>Cost</span><strong>Model-rate based</strong><small>input/output rates determine it</small></div></div></section><section class="usage-card"><span class="planned">CURRENT API BEHAVIOR</span><h3>What you receive today</h3><p>A successful HTTP or WebSocket chat response contains the generated answer, its read-only mode, and a <code>request_id</code>. It does not currently include token counts, selected model, unit rates, provider cost, charged cost, balance, invoice, or billing status.</p></section><section><p class="eyebrow">GOOD INTEGRATION PRACTICE</p><h3>Keep your own request record.</h3><p>For each request, store the <code>request_id</code>, timestamp, endpoint, your application user or tenant, and any business context you need. Treat <code>429</code> as a rate-limit response, not a cost or usage value.</p></section></template>
+    <template id="page-rate-reference"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Rate limits</h2><p class="lead">The public integration service uses a rolling 60-second rate limit. It protects the service; it is not a billing quota and it does not measure token usage.</p></div><section class="metrics"><div><strong>30</strong><span>Default authenticated requests per minute</span></div><div><strong>1–120</strong><span>Supported configured range</span></div><div><strong>60 s</strong><span>Rolling time window</span></div></section><section><h3>What counts</h3><div class="rate-counts"><div><span class="method post">HTTP</span><p>Each authenticated chat request and Skills read.</p></div><div><span class="method ws">WSS</span><p>Authentication and every chat message sent after connection.</p></div><div><span class="method mcp">MCP</span><p>Tool discovery and every attempted tool call.</p></div></div><p>The authenticated account’s allowance is shared across its integration keys and all public interfaces. Creating a second key does not create a separate quota. A small process-level guard also protects against excessive traffic from one client address.</p></section><section><h3>What happens at the limit</h3><p>The next authenticated operation returns <code>429</code> with <code>rate_limited</code>. Honor <code>Retry-After</code> when it is present.</p><pre class="code-panel response-code">HTTP 429 &#10;Retry-After: 60&#10;{ "detail": "rate_limited" }</pre></section><section><h3>How to retry safely</h3><ol class="steps"><li><b>1</b><div><h3>Stop the burst</h3><p>Do not retry every request immediately. Queue or shed work in your application.</p></div></li><li><b>2</b><div><h3>Wait</h3><p>Wait the response’s <code>Retry-After</code> value. If the header is absent, wait 60 seconds.</p></div></li><li><b>3</b><div><h3>Retry once</h3><p>Retry only a safe operation. For chat, preserve the original idempotency key when retrying the same logical message.</p></div></li></ol></section><div class="notice"><strong>Important.</strong><span>Even rejected authenticated operations can use rate-limit allowance. Build client-side queuing and exponential backoff rather than treating <code>429</code> as an error to hammer through.</span></div></template>
+    <template id="page-error-reference"><div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Every public API outcome</h2><p class="lead">Use the HTTP status, the stable <code>error</code> value, and the recovery action below. Error responses deliberately avoid exposing account, credential, or service internals.</p></div><section class="error-table"><div><b>200</b><span><strong>Success.</strong> Chat returns <code>response</code>, <code>mode: "read_only"</code>, and <code>request_id</code>; Skills returns a Skill or paginated Skill list.</span></div><div><b>202</b><span><strong>Request status unknown.</strong> A chat request with an idempotency key has not reached a final answer. Keep the same key; do not create a duplicate request.</span></div><div><b>401</b><span><strong>Authentication failed.</strong> The Bearer header is missing, malformed, expired, disabled, recreated, or deleted. Includes <code>WWW-Authenticate: Bearer</code>.</span></div><div><b>403</b><span><strong>Not permitted.</strong> The key lacks the required scope, chat is disabled, the operation is not public, or a key restriction blocks it. Do not retry until access changes.</span></div><div><b>404</b><span><strong>Not found or unavailable.</strong> The external API is disabled or the requested Skill is not visible to this owner.</span></div><div><b>409</b><span><strong>Idempotency conflict or pending request.</strong> The same key was reused with different input, or its prior request is held or delivered.</span></div><div><b>413</b><span><strong>Body too large.</strong> The public HTTP route accepts a maximum 24 KB request body.</span></div><div><b>422</b><span><strong>Validation failed.</strong> Fix the JSON body, required message, field type, page range, idempotency-key length, or WebSocket event shape.</span></div><div><b>429</b><span><strong>Rate limited.</strong> Honor <code>Retry-After</code>; otherwise wait 60 seconds and retry once only when safe.</span></div><div><b>500</b><span><strong>Unexpected service failure.</strong> Retry with bounded exponential backoff, retaining the idempotency key for the same chat action.</span></div><div><b>502</b><span><strong>Upstream answer or account service unavailable.</strong> Retry later with bounded backoff.</span></div><div><b>503</b><span><strong>Temporarily unavailable.</strong> Required backend configuration or request storage is unavailable. Retry later.</span></div></section><section><h3>Response formats</h3><pre class="code-panel response-code">HTTP validation: { "error": "invalid_request", "fields": [["body", "message"]] }&#10;HTTP failure: { "error": "external_answer_unavailable" }&#10;WebSocket: { "type": "error", "status": 422, "error": "invalid_request" }&#10;MCP: tool-level error in the MCP client protocol</pre><p>For MCP, authentication failures, permission failures, unavailable tools, and execution problems arrive as MCP tool errors rather than an HTTP API response. Refresh <code>tools/list</code>, then call only a current tool with arguments that match its <code>inputSchema</code>.</p></section></template>
+    <template id="page-quickstart-guide">
+      <div class="article-head"><p class="eyebrow">GET STARTED</p><h2>From a new account to your first chat</h2><p class="lead">Follow this once, in order. At the end you will have a signed-in account, the access needed to chat, an API key, and a working request.</p></div>
+      <section><h3>Before you begin</h3><p>You need a Kiduna account, a place to keep a secret safely (an environment variable or secret manager), and the public agent-service URL for your Kiduna deployment. Do not put an API key in browser code, a Git repository, or a chat prompt.</p><div class="notice"><strong>What an API key is for.</strong><span>It lets your own server call the public Chat, Skills, and MCP APIs. It is separate from the normal sign-in session you use in the Kiduna app.</span></div></section>
+      <section><h3>1. Create your account and sign in</h3><ol class="steps"><li><b>1</b><div><h3>Create an account</h3><p>Open Kiduna and choose <strong>Create an account</strong>. Complete the onboarding prompts until the app opens your Kiduna home.</p></div></li><li><b>2</b><div><h3>Return later</h3><p>Choose <strong>Sign in</strong> and use the same normal account. An integration/API key cannot be used to sign in to the app or to create another key.</p></div></li></ol></section>
+      <section><h3>2. Purchase access</h3><p>Purchase <strong>100 million KC</strong> to unlock Kiduna network membership while you hold it and receive <strong>30 calendar days of free compute</strong>. An API key is free to create; a purchase does not change API-key scopes.</p><ol class="steps"><li><b>1</b><div><h3>Open Purchase</h3><p>While signed in, open the Kiduna purchase screen. Enter the amount you want to spend in USDC. The service checks current availability and prepares a quote; do not treat a typed amount as a completed order.</p></div></li><li><b>2</b><div><h3>Enter a Kinship Code when required</h3><p>If the app asks for a Kinship Code, enter it before creating the quote. The code is attached to the purchase and shown again in the review screen.</p></div></li><li><b>3</b><div><h3>Choose how to pay</h3><p>For card funding, the app opens a Stripe USDC-on-Solana funding step. Stripe supplies the available payment methods, identity checks, fees, and payment quote; USDC is sent to the displayed treasury destination. A wallet payment uses the connected wallet instead.</p></div></li><li><b>4</b><div><h3>Review the allocation before payment</h3><p>Confirm all of these fields: USDC you pay, KC you receive, Kinship Code, phase allocation, percentage available at DEX opening, cliff, linear vesting duration, and the fully vested month. The review also shows your membership stake after the purchase.</p></div></li><li><b>5</b><div><h3>Acknowledge the terms and pay</h3><p>Before the payment button becomes available, acknowledge that KC is allocated and staked, is subject to vesting, and that no DEX opening date or market value is guaranteed. Continue to the payment provider or approve the wallet payment.</p></div></li><li><b>6</b><div><h3>Wait for verification</h3><p>After payment, do not start a duplicate purchase. The app verifies payment, allocates and stakes KC, then shows completion. If a quote expires or a payment fails, start again and review the new quote; prices and availability can change.</p></div></li></ol><div class="notice"><strong>Important.</strong><span>Availability, inventory, payment-method fees, and the final amount are live values. The review screen is the authoritative record before payment; do not rely on an old screenshot or estimate.</span></div></section>
+      <section><h3>3. Create the key your integration will use</h3><ol class="steps"><li><b>1</b><div><h3>Open API settings</h3><p>While signed in, open <a href="https://kiduna.ai/app/settings" target="_blank" rel="noreferrer">Settings → Global API access</a> and choose <strong>Create key</strong>.</p></div></li><li><b>2</b><div><h3>Choose only the access you need</h3><p>Select <code>chat.send</code> for generic chat, <code>agents.read</code> and <code>agents.chat</code> for selected existing agents, and <code>skills.read</code> to read Skills. Choose MCP scopes only when your MCP integration needs them. For generic or selected-agent chat, leave DUNA restrictions off: restricted keys cannot use either chat interface.</p></div></li><li><b>3</b><div><h3>Copy and store the secret</h3><p>Copy the value beginning <code>kiduna_ik_</code> immediately. Store it as <code>KIDUNA_API_KEY</code> on your server. Treat it like a password; the app may not show the full secret again.</p></div></li></ol></section>
+      <section><h3>4. Send your first chat</h3><p>Set the two values below in your terminal. Replace the agent URL with the URL supplied for your deployment.</p><pre class="code-panel response-code">export KIDUNA_BASE_URL="https://&lt;agent-host&gt;"&#10;export KIDUNA_API_KEY="kiduna_ik_…"&#10;&#10;curl -X POST "$KIDUNA_BASE_URL/v1/chat" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: first-chat-20261203-0001" \
+  -d '{"message":"Hello — what can you help me with?"}'</pre><p>A successful response contains a <code>response</code> string and a <code>request_id</code>. If you see <code>403</code>, confirm the key has <code>chat.send</code>, is not restricted, and that public chat is enabled by your deployment administrator. See <a href="#error-friendly">Errors</a> for the exact recovery steps.</p></section>
+    </template>
+
+    <template id="page-skills-reference">
+      <div class="article-head"><p class="eyebrow">LLM API</p><h2>Skills API</h2><p class="lead">Read the Skills owned by the account behind your API key. This API lists and retrieves Skills; it does not create, edit, approve, or run them.</p></div>
+      <section><h3>List your Skills</h3><p><span class="method get">GET</span> <code>/v1/skills?page=1&amp;page_size=20</code></p><p><code>page</code> starts at 1. <code>page_size</code> is optional and accepts 1–100. Send your integration key in the Bearer header.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills?page=1&amp;page_size=20" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>Expected <code>200</code> response:</p><pre class="code-panel response-code">{
+  "skills": [{
+    "id": "skill_01H...",
+    "name": "Daily summary",
+    "trigger_type": "cron",
+    "when_text": "Every weekday at 09:00",
+    "then_text": "Summarize my open work",
+    "tools": ["search_tasks"],
+    "skill_content": "…",
+    "status": "active",
+    "cron_expression": "0 9 * * 1-5",
+    "poll_interval_sec": null,
+    "requires_approval": false,
+    "realm_id": null,
+    "created_at": "2026-12-03T09:00:00Z",
+    "updated_at": "2026-12-03T09:00:00Z"
+  }],
+  "total": 1,
+  "page": 1,
+  "page_size": 20
+}</pre></section>
+      <section><h3>Get one Skill</h3><p><span class="method get">GET</span> <code>/v1/skills/{skill_id}</code>. Use an <code>id</code> returned by the list request.</p><pre class="code-panel response-code">curl "$KIDUNA_BASE_URL/v1/skills/skill_01H..." \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>Expected <code>200</code> response: the single Skill object shown inside the <code>skills</code> array above, without the pagination fields.</p></section>
+      <section><h3>Skill response fields</h3><div class="error-table"><div><b>id, name</b><span>The Skill identifier and its display name.</span></div><div><b>trigger_type</b><span>How the Skill begins, such as <code>cron</code> or a polling trigger.</span></div><div><b>when_text, then_text</b><span>Human-readable trigger and outcome instructions.</span></div><div><b>tools</b><span>The tool names recorded for this Skill; an empty list means none are recorded.</span></div><div><b>skill_content</b><span>The saved Skill content.</span></div><div><b>status</b><span>The current lifecycle state, such as <code>active</code>.</span></div><div><b>cron_expression, poll_interval_sec</b><span>Schedule values when that trigger type uses them; otherwise they can be <code>null</code>.</span></div><div><b>requires_approval</b><span>Whether the Skill needs approval before acting.</span></div><div><b>realm_id</b><span>The associated realm, or <code>null</code> when none is assigned.</span></div><div><b>created_at, updated_at</b><span>Creation and most-recent update timestamps.</span></div></div><p><strong>Common results:</strong> <code>401</code> means the key is missing or invalid; <code>403</code> means it lacks <code>skills.read</code>; <code>404</code> means that Skill is not visible to this account; and <code>422</code> means the page values or Skill ID are invalid.</p></section>
+    </template>
+
+    <template id="page-rate-simple">
+      <div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Rate limits</h2><p class="lead">Rate limiting protects the public API from bursts. It is separate from your chat-token balance, membership, and billing.</p></div>
+      <section class="metrics"><div><strong>30</strong><span>Default requests per minute for a new API key</span></div></section>
+      <section><h3>The default limit is 30 requests per minute</h3><p>A newly created integration key is issued with a default limit of <strong>30 authenticated requests per minute</strong>. This is the API request limit, not a “30 chats” limit: a chat request, Skills read, MCP discovery, and MCP tool call each count as one request. Your account shares this allowance across its public API keys.</p></section>
+      <section><h3>What counts</h3><div class="rate-counts"><div><span class="method post">HTTP</span><p>Each authenticated chat request and Skills read.</p></div><div><span class="method ws">WSS</span><p>Connection authentication and each chat message.</p></div><div><span class="method mcp">MCP</span><p>Tool discovery and each attempted tool call.</p></div></div><p>Your account’s requests are counted across its keys and public interfaces. Creating another key does not create a new allowance.</p></section>
+      <section><h3>What happens at the limit</h3><p>The service returns <code>429</code> with <code>rate_limited</code>. When the response includes <code>Retry-After</code>, wait exactly as instructed before trying again.</p><pre class="code-panel response-code">HTTP 429&#10;Retry-After: &lt;seconds&gt;&#10;{ "detail": "rate_limited" }</pre></section>
+      <section><h3>How to retry safely</h3><ol class="steps"><li><b>1</b><div><h3>Stop sending new work</h3><p>Queue messages instead of retrying all of them at once.</p></div></li><li><b>2</b><div><h3>Honor the server’s delay</h3><p>Use <code>Retry-After</code> when it is present. If it is absent, use bounded exponential backoff.</p></div></li><li><b>3</b><div><h3>Retry safely</h3><p>Retry one request only. For the same chat action, reuse its original idempotency key so it cannot create a duplicate message.</p></div></li></ol></section>
+    </template>
+    <template id="page-error-friendly">
+      <div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Errors and recovery</h2><p class="lead">Start with the HTTP status, then use the response’s <code>error</code> value and the action below. Never log or share the API key that produced an error.</p></div>
+      <section class="error-table"><div><b>200</b><span><strong>Success.</strong> Chat returns <code>response</code> and <code>request_id</code>. Skills returns one Skill or a paginated list.</span></div><div><b>202</b><span><strong>Chat status is still being determined.</strong> Keep the same idempotency key; do not send the logical message again with a new key.</span></div><div><b>401</b><span><strong>Authentication failed.</strong> The Bearer key is missing, malformed, expired, disabled, recreated, or deleted. Replace it from your secret store.</span></div><div><b>403</b><span><strong>Not allowed.</strong> Add the required scope, remove a chat key restriction, or ask the deployment administrator to enable the public feature. Retrying alone will not help.</span></div><div><b>404</b><span><strong>Not found or unavailable.</strong> Check the URL and Skill ID. The public API may also be disabled for this deployment.</span></div><div><b>409</b><span><strong>Idempotency conflict or pending request.</strong> Reuse a key only with the exact same request. Wait for the earlier request instead of creating a duplicate.</span></div><div><b>413</b><span><strong>Request body too large.</strong> The public HTTP request body limit is 24 KB. Send a smaller message.</span></div><div><b>422</b><span><strong>Validation failed.</strong> Correct the JSON, required message, page value, Skill ID, idempotency-key length, or WebSocket event shape.</span></div><div><b>429</b><span><strong>Rate limited.</strong> Follow <code>Retry-After</code> when present; otherwise use bounded backoff and retry only when it is safe.</span></div><div><b>500</b><span><strong>Unexpected service failure.</strong> Retry with bounded exponential backoff. Keep the idempotency key for the same chat action.</span></div><div><b>502</b><span><strong>An upstream service is unavailable.</strong> Retry later with bounded backoff.</span></div><div><b>503</b><span><strong>Temporarily unavailable.</strong> A required service or configuration is unavailable. Retry later or contact the deployment administrator.</span></div></section>
+      <section><h3>Response formats</h3><pre class="code-panel response-code">Validation: { "error": "invalid_request", "fields": [["body", "message"]] }&#10;Service error: { "error": "external_answer_unavailable" }&#10;WebSocket: { "type": "error", "status": 422, "error": "invalid_request" }&#10;MCP: an MCP protocol or tool-level error</pre><p>For MCP errors, refresh <code>tools/list</code>, then call a currently available tool with arguments that match its <code>inputSchema</code>.</p></section>
+    </template>
+    <template id="page-keys-guide">
+      <div class="article-head"><p class="eyebrow">API KEYS</p><h2>Create and manage API keys</h2><p class="lead">Use this page after your key already exists: test it, recreate it safely, or stop it. For account and first-key setup, start with Quickstart.</p></div>
+      <section><h3>Start with Quickstart</h3><p>New to Kiduna or creating a key for the first time? Quickstart covers account creation, sign-in, the full purchase flow, first-key setup, scopes, and your first chat request.</p><div class="hero-actions"><a class="primary-action" href="#quickstart-guide">Open Quickstart</a><a class="secondary-action" href="#error-friendly">Troubleshoot an error</a></div></section>
+      <section><h3>Test your key</h3><p>Set the key in a terminal that has access to your deployment’s agent-service URL. This read-only request confirms that the Bearer key is accepted before you connect your application.</p><pre class="code-panel response-code">export KIDUNA_BASE_URL="https://&lt;agent-host&gt;"&#10;export KIDUNA_API_KEY="kiduna_ik_…"&#10;&#10;curl "$KIDUNA_BASE_URL/v1/me" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre><p>A <code>200</code> response means the key is valid. A <code>401</code> means the key is missing, malformed, expired, disabled, recreated, or deleted. A <code>403</code> means the account or requested operation is not allowed.</p></section>
+      <section><h3>Manage an existing key</h3><div class="lifecycle"><div><span>01</span><h3>Disable</h3><p>Pause the key immediately when you suspect exposure or need a temporary stop.</p></div><div><span>02</span><h3>Enable</h3><p>Resume the same key after you confirm it is safe to use.</p></div><div><span>03</span><h3>Recreate</h3><p>Create a replacement secret, update your secret manager, then use the new value. The old secret stops working immediately.</p></div><div><span>04</span><h3>Delete</h3><p>Permanently revoke a key that is no longer needed. This cannot be undone.</p></div></div></section>
+    </template>
+    <template id="page-security-guide">
+      <div class="article-head"><p class="eyebrow">REFERENCE</p><h2>Security for accounts, purchases, and API keys</h2><p class="lead">Keep the account, payment flow, and integration key separate. A secure setup never exposes a reusable key to a browser, repository, log, or person who does not need it.</p></div>
+      <section><h3>Protect your API key</h3><div class="security-grid"><div><h3>Keep it server-side</h3><p>Store <code>KIDUNA_API_KEY</code> in a secret manager or server environment variable. Never place it in browser JavaScript, a mobile app bundle, client-side configuration, screenshots, tickets, or prompts.</p></div><div><h3>Send it only in a header</h3><p>Use <code>Authorization: Bearer kiduna_ik_…</code> over HTTPS, or authenticate a WebSocket without putting the key in its URL. URLs are commonly retained in browser history, proxy logs, and analytics.</p></div><div><h3>Use the minimum scopes</h3><p>Give a service only the permissions it needs: <code>chat.send</code> for generic chat, <code>agents.read</code> and <code>agents.chat</code> for selected agents, and <code>skills.read</code> for Skills. Do not add MCP or connected-tool scopes unless the integration requires them.</p></div><div><h3>Keep chat keys unrestricted</h3><p>A key used for <code>chat.send</code> or <code>agents.chat</code> must not have DUNA restrictions. If a key is restricted, create a separate least-privilege key for that purpose instead of widening an existing service key.</p></div></div></section>
+      <section><h3>Operate keys safely</h3><ol class="steps"><li><b>1</b><div><h3>Test before release</h3><p>Use the read-only key test on <a href="#keys-guide">Create and manage keys</a> from a controlled server environment. Do not paste the full secret into a support request to diagnose an error.</p></div></li><li><b>2</b><div><h3>Recreate after exposure</h3><p>If a secret appears anywhere unsafe, recreate it immediately, update the server’s secret store, deploy the new value, and verify it. The old secret stops working, so coordinate the change with every service that uses it.</p></div></li><li><b>3</b><div><h3>Disable for a temporary stop</h3><p>Disable the key while investigating suspicious use or pausing an integration. Enable it only after the incident is resolved.</p></div></li><li><b>4</b><div><h3>Delete when the integration ends</h3><p>Delete unused keys permanently. Also remove them from deployments, CI/CD variables, local <code>.env</code> files, and team password managers.</p></div></li></ol></section>
+      <section><h3>Keep requests and logs safe</h3><div class="security-grid"><div><h3>Never log credentials</h3><p>Redact the Authorization header, API key, payment-provider client secret, and any wallet/session tokens before saving request logs or error reports.</p></div><div><h3>Use idempotency for chat</h3><p>Generate one idempotency key per logical chat action. Reuse it only to safely retry the same request; do not reuse it for a different message.</p></div><div><h3>Minimize personal data</h3><p>Send only information needed for the task. Treat chat text, tool arguments, and external-service results as potentially sensitive operational data.</p></div><div><h3>Validate tool inputs</h3><p>For MCP, read the current <code>inputSchema</code> from <code>tools/list</code> and validate data in your service before calling a tool. Do not trust tool names or arguments supplied by untrusted users.</p></div></div></section>
+      <section><h3>Purchase and account safety</h3><p>Only make a purchase from the signed-in Kiduna flow. Before confirming payment, check the displayed USDC amount, KC allocation, Kinship Code, unlock and vesting terms, and the payment destination shown by the app. Stripe controls its own identity checks, payment methods, fee quote, and payment screen; do not share your API key with Stripe or use it as a payment credential.</p><div class="notice"><strong>If something looks wrong.</strong><span>Close the payment step before approving it, then contact the account or deployment administrator through the official support route. For a suspected API-key leak, recreate the key immediately; for a payment question, retain only the purchase reference—not secret credentials.</span></div></section>
+    </template>
+  <script src="app.js?v=20261204a"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+---
+name: bricks-mortals-federation
+description: Draft one scoped cross-Alliance collaboration with exact project site revision evidence and independent qualified review.
+---
+
+# Draft one scoped cross-Alliance collaboration
+
+## Purpose
+Produce a bounded draft one scoped cross-alliance collaboration handoff under Bricks & Mortals's proposed operating model. Accountable human: Federation coordinator; independent reviewer: Independent governance and professional reviewer. Actual appointments remain unfilled.
+
+## When to use
+Use for an explicitly requested scoped engagement service with current project/site/revision authorization. Do not use membership, public source text, generic chat or an agent title as authority. Provider mode is synthetic local calculation/draft only.
+
+## Inputs
+Use [input.schema.json](input.schema.json) and [example.json](example.json). Bind canonical project, site, drawing revision, current grant, exact accepted terms, evidence requirements and independent reviewer. Source documents are restricted; fixture contains fictional references only.
+
+## Steps
+1. Discover authorized existing local/cell/regional/national/global and professional groups before creating duplicate collaboration; failed discovery is unavailable, not empty.
+2. Agree actual counterparties, site/scope/discipline/license, narrow data audience, resource/pay allocation, insurance/liability and independent review. Geographic hierarchy conveys no site access or professional authority.
+3. Each party accepts exact charter/work separately; Scouts compose reviewed six attributes without private-corpus union or new behavior. Invitations, appointments, grants and accepted jobs remain distinct.
+4. Temporary task force closes after specific handover, preserving wages, safety/defect duties, client rights and actual successor; share only permission-reviewed lessons with existing resolved Realms/Sages.
+
+## Output
+An exact typed [result.schema.json](result.schema.json) prepared artifact containing method-specific calculation/specification, inputs hash, source revision and status; no actual provider or professional-service receipt. Qualified physical/professional completion uses separately scoped attestation of exact work, evidence and reviewer; external dispatch requires actual host binding and human confirmation. Worked example in [example.json](example.json).
+
+## Quality checks
+- parties/professional/data scope exact
+- accepted fees/liability independent
+- exit preserves commitments
+
+Failure and recovery: Missing client consent/qualified jurisdiction holds joint work; retain local continuity and offer authorized alternative. Preserve accepted terms and prior evidence, pause only affected scope, route to Federation coordinator. Changed source/base requires review again. Tests in [tests.json](tests.json) define positive and meaningful denial cases; runtime suite checks actual calculations and gates. Teach → Refine → Test → Save against exact base; preserve originals/manual edits and quarantine imported code.
+
+## Tools needed
+Declared Tool: bm.prepare.federation for bounded local draft; actual provider effects use separate exact effect contracts. No Ability dependency and no grants implied. Portable supporting files are listed in manifest.json and included in owner ZIP roundtrip; production records and credentials are excluded. Requires actual role-specific competent human and independent qualified reviewer, separate owner/contractor authority and permitted storage. Capability remains unbound for live effects.
+
+## Limits
+
+- Use only the capabilities the kit allows: bm.prepare.federation, bm.record-work, bm.review, bm.close

@@ -228,6 +228,7 @@ body{font-family:"Avenir Next","Avenir LT Std",Avenir,ui-sans-serif,system-ui,sa
 .api-endpoint h4+p{margin:0 0 8px}
 .code-panel.api-example{min-height:0;margin:12px 0;border-radius:11px}
 .method.put{background:#2d1a26;color:#f0b3d3}
+.method.patch{background:#2d1a26;color:#f0b3d3}.method.delete{background:#33181b;color:#f3b0a8}
 /* MCP Tools: each module linked at the top of the page and in the menu (Jeya, 6 Dec); chips as the skill page's agents */
 [data-anchor]{scroll-margin-top:90px}
 .docs-nav a.sub{min-height:32px;margin:1px 0 1px 16px;padding:5px 12px;font-size:13px}

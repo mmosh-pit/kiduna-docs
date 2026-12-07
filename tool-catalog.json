@@ -1,5 +1,5 @@
 {
- "made": "2026-12-06",
+ "made": "2026-12-07",
  "about": "Every Kiduna tool an API key opens over MCP, by module.",
  "tools": [
   {
@@ -2100,312 +2100,6 @@
    ]
   },
   {
-   "name": "check_chapter_reuse",
-   "title": "The chapters and chapter proposals for a place, before you advise on one.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "No",
-   "description": "The chapters and chapter proposals for a place, before you advise on one.",
-   "inputs": [
-    {
-     "name": "county",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "city",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "duna",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "find_other_ways",
-   "title": "Live chapters and open Activities nearby, before saying nothing fits.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "No",
-   "description": "Live chapters and open Activities nearby, before saying nothing fits.",
-   "inputs": [
-    {
-     "name": "county",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "city",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "wish",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "propose_chapter_area",
-   "title": "Proposes the area of a new chapter and shows why: people, demand and chapters there.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "With `founders_agree`",
-   "description": "Proposes the area of a new chapter and shows why: people, demand and chapters there.",
-   "inputs": [
-    {
-     "name": "area",
-     "type": "list of strings",
-     "required": true,
-     "about": "The whole places of the area, each a county or town with its state, e.g. [\"Jefferson County, WV\"] or [\"Jefferson County, WV\", \"Berkeley County, WV\"]; place ids such as \"county:54037\" work too."
-    },
-    {
-     "name": "founders",
-     "type": "list of strings",
-     "required": false,
-     "about": "Where the founders are, at town or county level, e.g. [\"Shepherdstown, WV\"]."
-    },
-    {
-     "name": "customers",
-     "type": "list of strings",
-     "required": false,
-     "about": "Where the first customers are, if the founders named any, e.g. [\"Charles Town, WV\"]."
-    },
-    {
-     "name": "big_city",
-     "type": "boolean",
-     "required": false,
-     "about": "True when the whole places around the founders are far bigger than one partner kitchen's delivery routes can serve on time."
-    },
-    {
-     "name": "founders_agree",
-     "type": "boolean",
-     "required": false,
-     "about": "True only after the founders said they agree to this exact area."
-    }
-   ]
-  },
-  {
-   "name": "propose_alliance",
-   "title": "Asks for a new Alliance, such as a chapter, to be prepared as a proposal.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "Yes",
-   "description": "Asks for a new Alliance, such as a chapter, to be prepared as a proposal.",
-   "inputs": [
-    {
-     "name": "county",
-     "type": "string",
-     "required": false,
-     "about": "The county, e.g. \"Jefferson\""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": false,
-     "about": "The two-letter US state, e.g. \"WV\""
-    },
-    {
-     "name": "town",
-     "type": "string",
-     "required": false,
-     "about": "The town, e.g. \"Shepherdstown\" (optional)"
-    },
-    {
-     "name": "duna",
-     "type": "string",
-     "required": false,
-     "about": "The DUNA id, e.g. \"example-duna\" (a Guide or Scout always uses its own DUNA)"
-    },
-    {
-     "name": "kind",
-     "type": "string",
-     "required": false,
-     "about": "\"chapter\" (default), \"interest\", \"skill\" or \"task\" Default chapter."
-    },
-    {
-     "name": "topic",
-     "type": "string",
-     "required": false,
-     "about": "For kinds other than chapter, what it is about in a few words."
-    }
-   ]
-  },
-  {
-   "name": "get_open_chapter_split",
-   "title": "Your open chapter split: the new and remaining areas, and your choice so far.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "No",
-   "description": "Your open chapter split: the new and remaining areas, and your choice so far.",
-   "inputs": [
-    {
-     "name": "chapter_id",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "send_founders_meeting",
-   "title": "Sends the invite to your chapter’s founders’ meeting.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "Yes, after a yes",
-   "description": "Sends the invite to your chapter’s founders’ meeting.",
-   "inputs": [
-    {
-     "name": "confirmed",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "record_chapter_decline",
-   "title": "Records a person’s no to starting a chapter.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "Yes",
-   "description": "Records a person’s no to starting a chapter.",
-   "inputs": [
-    {
-     "name": "county",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "city",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "record_watch",
-   "title": "Keeps a person’s wish to be told when something fits in their county or town.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "Yes",
-   "description": "Keeps a person’s wish to be told when something fits in their county or town.",
-   "inputs": [
-    {
-     "name": "wish",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "until",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "consent",
-     "type": "boolean",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "county",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "city",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "duna",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "record_fit_watch",
-   "title": "Keeps a person’s “tell me when something fits” in the Guide’s DUNA.",
-   "module": "Chapters",
-   "module_key": "chapters",
-   "changes": "Yes",
-   "description": "Keeps a person’s “tell me when something fits” in the Guide’s DUNA.",
-   "inputs": [
-    {
-     "name": "wish",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "county",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "until",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "city",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
    "name": "start_vision_creation",
    "title": "Starts making a new Initiative from a person’s wish.",
    "module": "Initiatives",
@@ -3016,213 +2710,6 @@
    "changes": "Yes",
    "description": "An organizer’s answer to a member’s attendance correction.",
    "inputs": []
-  },
-  {
-   "name": "create_duna_invitation",
-   "title": "Makes an invitation to a DUNA you are a member of.",
-   "module": "DUNA invitations",
-   "module_key": "duna-invitations",
-   "changes": "Yes",
-   "description": "Makes an invitation to a DUNA you are a member of.",
-   "inputs": [
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "payload_json",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "list_duna_invitations",
-   "title": "Your invitations in a DUNA and where each stands.",
-   "module": "DUNA invitations",
-   "module_key": "duna-invitations",
-   "changes": "No",
-   "description": "Your invitations in a DUNA and where each stands.",
-   "inputs": [
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "get_duna_invitation",
-   "title": "Shows a DUNA invitation before it is accepted.",
-   "module": "DUNA invitations",
-   "module_key": "duna-invitations",
-   "changes": "No",
-   "description": "Shows a DUNA invitation before it is accepted.",
-   "inputs": [
-    {
-     "name": "code",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "accept_duna_invitation",
-   "title": "Accepts a DUNA invitation.",
-   "module": "DUNA invitations",
-   "module_key": "duna-invitations",
-   "changes": "Yes",
-   "description": "Accepts a DUNA invitation.",
-   "inputs": [
-    {
-     "name": "code",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "revoke_duna_invitation",
-   "title": "Takes back one of your DUNA invitations.",
-   "module": "DUNA invitations",
-   "module_key": "duna-invitations",
-   "changes": "Yes",
-   "description": "Takes back one of your DUNA invitations.",
-   "inputs": [
-    {
-     "name": "code",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "create_action_request",
-   "title": "Asks a DUNA’s Mages for an Action the DUNA does not have yet.",
-   "module": "Requests to Mages",
-   "module_key": "requests",
-   "changes": "Yes, after a yes",
-   "description": "Asks a DUNA’s Mages for an Action the DUNA does not have yet.",
-   "inputs": [
-    {
-     "name": "goal",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "missing",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "confirmed",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "create_support_case",
-   "title": "Reports a problem to a DUNA’s Mages.",
-   "module": "Requests to Mages",
-   "module_key": "requests",
-   "changes": "Yes",
-   "description": "Reports a problem to a DUNA’s Mages.",
-   "inputs": [
-    {
-     "name": "summary",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "details",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": false,
-     "about": ""
-    },
-    {
-     "name": "share_with_mages",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "get_my_requests",
-   "title": "Your requests and reports, and what the Mages said.",
-   "module": "Requests to Mages",
-   "module_key": "requests",
-   "changes": "No",
-   "description": "Your requests and reports, and what the Mages said.",
-   "inputs": []
-  },
-  {
-   "name": "list_duna_requests",
-   "title": "For a DUNA’s Mages and Catalyst: the requests and reports that wait.",
-   "module": "Requests to Mages",
-   "module_key": "requests",
-   "changes": "No",
-   "description": "For a DUNA’s Mages and Catalyst: the requests and reports that wait.",
-   "inputs": [
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": true,
-     "about": ""
-    }
-   ]
-  },
-  {
-   "name": "update_duna_request",
-   "title": "For a DUNA’s Mages and Catalyst: decides one request or report.",
-   "module": "Requests to Mages",
-   "module_key": "requests",
-   "changes": "Yes",
-   "description": "For a DUNA’s Mages and Catalyst: decides one request or report.",
-   "inputs": [
-    {
-     "name": "request_id",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "state",
-     "type": "string",
-     "required": true,
-     "about": ""
-    },
-    {
-     "name": "note",
-     "type": "string",
-     "required": false,
-     "about": ""
-    }
-   ]
   },
   {
    "name": "update_my_envoy",
@@ -4061,12 +3548,145 @@
   },
   {
    "name": "list_agents",
-   "title": "The agents you own.",
+   "title": "The agents you made, or every agent you can talk to, each with its id and kind.",
    "module": "Your agents",
    "module_key": "agents",
    "changes": "No",
-   "description": "The agents you own.",
-   "inputs": []
+   "description": "The agents you made, their helper agents too; or every agent you can talk to: Ki, the Guides, Scouts and Sages, your Envoy, and agents others made public.",
+   "inputs": [
+    {
+     "name": "kind",
+     "type": "string",
+     "required": false,
+     "about": "Only this kind: ki, guide, scout, sage, envoy, worker or other."
+    },
+    {
+     "name": "only_yours",
+     "type": "boolean",
+     "required": false,
+     "about": "true (the default): the agents you made. false: every agent you can talk to."
+    }
+   ]
+  },
+  {
+   "name": "get_agent_chat_history",
+   "title": "Your conversation with one agent, in the app and over the API.",
+   "module": "Your agents",
+   "module_key": "agents",
+   "changes": "No",
+   "description": "Your conversation with one agent, newest first: your messages and its answers, in the Kiduna app and over the API, each saying which. Only your own.",
+   "inputs": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "required": true,
+     "about": "The agent's id, from list_agents."
+    },
+    {
+     "name": "limit",
+     "type": "integer",
+     "required": false,
+     "about": "1 to 50 messages. Default 20."
+    },
+    {
+     "name": "before",
+     "type": "integer",
+     "required": false,
+     "about": "The before a page gave, for the older messages."
+    }
+   ]
+  },
+  {
+   "name": "get_agent_parts",
+   "title": "What one agent uses, part by part, and what may be assigned.",
+   "module": "Your agents",
+   "module_key": "agents",
+   "changes": "No",
+   "description": "What one agent uses in each of its six parts. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only.",
+   "inputs": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "required": true,
+     "about": "The agent's id, from list_agents."
+    },
+    {
+     "name": "part",
+     "type": "string",
+     "required": false,
+     "about": "One part: instructions, wisdom, skills, tools, automations or vibes."
+    }
+   ]
+  },
+  {
+   "name": "change_agent_part",
+   "title": "Writes, assigns, removes, or switches on or off one item of one agent’s part.",
+   "module": "Your agents",
+   "module_key": "agents",
+   "changes": "Yes, after a yes",
+   "description": "One change to one agent’s part. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only. Over MCP it first asks for a confirm code.",
+   "inputs": [
+    {
+     "name": "agent_id",
+     "type": "string",
+     "required": true,
+     "about": "The agent's id."
+    },
+    {
+     "name": "part",
+     "type": "string",
+     "required": true,
+     "about": "One of the six parts."
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": true,
+     "about": "write, assign, remove, on or off, as the part takes them."
+    },
+    {
+     "name": "why",
+     "type": "string",
+     "required": true,
+     "about": "Why, in a few words (3 to 500 characters)."
+    },
+    {
+     "name": "item",
+     "type": "string",
+     "required": false,
+     "about": "The item's key, as the part's rows or options give it."
+    },
+    {
+     "name": "words",
+     "type": "string",
+     "required": false,
+     "about": "To write: the words."
+    },
+    {
+     "name": "title",
+     "type": "string",
+     "required": false,
+     "about": "To write a Wisdom Drop for your Envoy: its title."
+    },
+    {
+     "name": "meters",
+     "type": "object",
+     "required": false,
+     "about": "To write your Envoy's Vibes: {meter id: -100 to 100}."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "true only after the person said yes to this exact action."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Over MCP: the code the first call answered with."
+    }
+   ]
   },
   {
    "name": "update_agent",
@@ -4167,49 +3787,6 @@
      "type": "string",
      "required": false,
      "about": ""
-    }
-   ]
-  },
-  {
-   "name": "list_agent_templates",
-   "title": "The specialist agents that can be made on demand.",
-   "module": "Your agents",
-   "module_key": "agents",
-   "changes": "No",
-   "description": "The specialist agents that can be made on demand.",
-   "inputs": []
-  },
-  {
-   "name": "spawn_specialist",
-   "title": "Makes a specialist agent from a template, for one purpose.",
-   "module": "Your agents",
-   "module_key": "agents",
-   "changes": "Yes",
-   "description": "Makes a specialist agent from a template, for one purpose.",
-   "inputs": [
-    {
-     "name": "template",
-     "type": "string",
-     "required": true,
-     "about": "Template key, e.g. \"research_analysis\""
-    },
-    {
-     "name": "purpose",
-     "type": "string",
-     "required": false,
-     "about": "What this instance is for, in one or two sentences."
-    },
-    {
-     "name": "name",
-     "type": "string",
-     "required": false,
-     "about": "Optional custom name."
-    },
-    {
-     "name": "parent_id",
-     "type": "string",
-     "required": false,
-     "about": "Presence the specialist reports to (defaults to the current one)"
     }
    ]
   },

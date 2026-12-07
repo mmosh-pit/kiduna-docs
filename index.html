@@ -6,7 +6,7 @@
     <meta name="description" content="Developer documentation for Kiduna integrations." />
     <title>Kiduna Developers</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=20261206d" />
+    <link rel="stylesheet" href="styles.css?v=20261207" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -59,11 +59,8 @@
             <a class="sub" href="#tools/realms-sparks" data-page="tools" data-part="realms-sparks">Realms &amp; Sparks</a>
             <a class="sub" href="#tools/graph" data-page="tools" data-part="graph">Graph</a>
             <a class="sub" href="#tools/alliances" data-page="tools" data-part="alliances">Alliances</a>
-            <a class="sub" href="#tools/chapters" data-page="tools" data-part="chapters">Chapters</a>
             <a class="sub" href="#tools/initiatives" data-page="tools" data-part="initiatives">Initiatives</a>
             <a class="sub" href="#tools/activities" data-page="tools" data-part="activities">Activities &amp; Actions</a>
-            <a class="sub" href="#tools/duna-invitations" data-page="tools" data-part="duna-invitations">DUNA invitations</a>
-            <a class="sub" href="#tools/requests" data-page="tools" data-part="requests">Requests to Mages</a>
             <a class="sub" href="#tools/you" data-page="tools" data-part="you">You &amp; your Envoy</a>
             <a class="sub" href="#tools/learned" data-page="tools" data-part="learned">What Ki learned</a>
             <a class="sub" href="#tools/logs" data-page="tools" data-part="logs">Your logs</a>
@@ -186,7 +183,7 @@
     </template>
 
     <template id="page-http-chat">
-      <div class="article-head"><p class="eyebrow">API</p><h2>HTTP API</h2><p class="lead">Talk to Kiduna’s agents from your own server; check, draft and update the skills they follow; set up your DUNA’s Guide and Scout as its Catalyst; and read your own logs and what Ki learned about you. Send HTTPS requests with your API key and get JSON back. Chat answers are text only: chat never runs tools, reads your account data, or changes anything.</p></div>
+      <div class="article-head"><p class="eyebrow">API</p><h2>HTTP API</h2><p class="lead">Talk to Kiduna’s agents from your own server, in the same conversations you have with them in the Kiduna app; check, draft and update the skills they follow; change the six parts of your own agents and your Envoy, and keep your own knowledge bases; set up your DUNA’s Guide and Scout as its Catalyst; and read your own logs and what Ki learned about you. Send HTTPS requests with your API key and get JSON back. Chat answers are text only: chat never runs tools, reads your account data, or changes anything.</p></div>
       <section><h3>All endpoints</h3><p>Base URL: <code>https://api.agent.kiduna.ai</code>. The scope is the permission the key needs. A key made in Settings → Global API access has every scope below (<a href="#keys-guide">manage your key</a>).</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Endpoint</th><th>What it does</th><th>Scope</th></tr></thead>
@@ -196,6 +193,8 @@
             <tr><td><a class="api-link" href="#http-chat/agents"><span class="method get">GET</span><code>/v1/agents</code></a></td><td>Lists the agents you can talk to.</td><td><code>agents.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/agent-chat"><span class="method post">POST</span><code>/v1/agents/{agent_id}/chat</code></a></td><td>Sends a message to one agent and returns its answer.</td><td><code>agents.chat</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/chat"><span class="method post">POST</span><code>/v1/chat</code></a></td><td>Sends a message to Kiduna’s general assistant and returns its answer.</td><td><code>chat.send</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/agent-history"><span class="method get">GET</span><code>/v1/agents/{agent_id}/history</code></a></td><td>Your conversation with one agent, in the Kiduna app and over the API.</td><td><code>agents.chat</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/chat-history"><span class="method get">GET</span><code>/v1/chat/history</code></a></td><td>Your conversation with Kiduna’s general assistant over the API.</td><td><code>chat.send</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/automations"><span class="method get">GET</span><code>/v1/automations</code></a></td><td>Lists your own automations.</td><td><code>skills.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/automation"><span class="method get">GET</span><code>/v1/automations/{automation_id}</code></a></td><td>Returns one of your automations.</td><td><code>skills.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/skill"><span class="method get">GET</span><code>/v1/skills/{skill_id}</code></a></td><td>Returns a skill Kiduna’s agents follow: its live text and its saved versions.</td><td><code>skills.read</code></td></tr>
@@ -212,6 +211,17 @@
             <tr><td><a class="api-link" href="#http-chat/learned"><span class="method get">GET</span><code>/v1/learned</code></a></td><td>What Ki learned about you.</td><td><code>learned.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/learned-undo"><span class="method post">POST</span><code>/v1/learned/{item}/undo</code></a></td><td>Undoes one thing Ki learned about you.</td><td><code>learned.undo</code></td></tr>
             <!-- api-rows-6dec:end -->
+            <!-- api-rows-7dec:start -->
+            <tr><td><a class="api-link" href="#http-chat/parts"><span class="method get">GET</span><code>/v1/agents/{agent_id}/parts</code></a></td><td>One agent’s six parts: your own agents and your Envoy, or your DUNA’s Guide or Scout as its Catalyst.</td><td><code>agents.read</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/part-change"><span class="method post">POST</span><code>/v1/agents/{agent_id}/parts</code></a></td><td>Writes, assigns, removes, or switches on or off one item of one agent’s part.</td><td><code>agents.manage</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge"><span class="method get">GET</span><code>/v1/knowledge</code></a></td><td>Your own knowledge bases, and which of your agents use each.</td><td><code>agents.read</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-make"><span class="method post">POST</span><code>/v1/knowledge</code></a></td><td>Makes a knowledge base.</td><td><code>agents.manage</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-base"><span class="method get">GET</span><code>/v1/knowledge/{kb_id}</code></a></td><td>One of your knowledge bases and its texts.</td><td><code>agents.read</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-change"><span class="method patch">PATCH</span><code>/v1/knowledge/{kb_id}</code></a></td><td>Changes its name, description or privacy.</td><td><code>agents.manage</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-delete"><span class="method delete">DELETE</span><code>/v1/knowledge/{kb_id}</code></a></td><td>Deletes it, with everything in it, and takes it off your agents.</td><td><code>agents.manage</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-text"><span class="method post">POST</span><code>/v1/knowledge/{kb_id}/texts</code></a></td><td>Adds a text to it.</td><td><code>agents.manage</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/knowledge-text-remove"><span class="method delete">DELETE</span><code>/v1/knowledge/{kb_id}/texts/{item_id}</code></a></td><td>Takes one text out of it.</td><td><code>agents.manage</code></td></tr>
+            <!-- api-rows-7dec:end -->
             <tr><td><a class="api-link" href="#websocket-chat"><span class="method ws">WSS</span><code>/v1/ws/chat</code></a></td><td>The same chat over one open connection.</td><td><code>chat.send</code>, or <code>agents.chat</code> for one agent</td></tr>
           </tbody></table></div></section>
       <section><h3>Every request</h3>
@@ -220,7 +230,7 @@
           <tbody>
             <tr><td><code>Authorization</code> header</td><td><code>Bearer kiduna_ik_…</code> on every request. Keep the key on your server, never in a browser or an app.</td></tr>
             <tr><td><code>Content-Type</code> header</td><td><code>application/json</code> on every POST.</td></tr>
-            <tr><td>Body</td><td>At most 24,000 bytes; 200,000 for the skill endpoints; 128,000 for a DUNA’s notes. A field the endpoint does not list is refused.</td></tr>
+            <tr><td>Body</td><td>At most 24,000 bytes; 200,000 for the skill endpoints; 128,000 for a DUNA’s notes, a change to an agent’s parts and a knowledge text. A field the endpoint does not list is refused.</td></tr>
             <tr><td>Answer headers</td><td>Every answer has <code>Cache-Control: no-store</code> and <code>X-Content-Type-Options: nosniff</code>.</td></tr>
             <tr><td>Errors</td><td>One shape: <code>{"error": "&lt;code&gt;"}</code>. A 422 also names the wrong fields: <code>"fields": [["body", "message"]]</code>. The skill endpoints often add <code>"message"</code>: plain words you can show a person.</td></tr>
           </tbody></table></div>
@@ -230,7 +240,7 @@
           <tbody>
             <tr><td>401</td><td><code>authentication_required</code><br><code>integration_key_required</code><br><code>invalid_integration_key</code></td><td>No key was sent; what was sent is not a Kiduna API key; or the key is unknown, expired, disabled or deleted.</td></tr>
             <tr><td>403</td><td><code>integration_scope_required</code></td><td>The key does not have the scope this endpoint needs.</td></tr>
-            <tr><td>413</td><td><code>request_too_large</code></td><td>The body is over 24,000 bytes (200,000 for the skill endpoints, 128,000 for a DUNA’s notes).</td></tr>
+            <tr><td>413</td><td><code>request_too_large</code></td><td>The body is over 24,000 bytes (200,000 for the skill endpoints; 128,000 for a DUNA’s notes, agent parts and knowledge texts).</td></tr>
             <tr><td>429</td><td><code>integration_rate_limited</code><br><code>rate_limited</code></td><td>Too many requests. Wait the number of seconds in <code>Retry-After</code>. See <a href="#rate-simple">Rate limits</a>.</td></tr>
           </tbody></table></div></section>
 
@@ -290,8 +300,14 @@
   "scope": "authenticated_person"
 }</pre></section>
 
-      <section class="api-endpoint" data-anchor="agents"><h3><span class="method get">GET</span> /v1/agents</h3><p>Lists the agents you can talk to: agents that are public, and agents you own or were given. They are sorted by name. Drafts, switched-off agents, archived agents and helper (worker) agents are never listed. Show the names to your user and keep the <code>id</code> they choose.</p>
-        <h4>Request</h4><p>No parameters.</p>
+      <section class="api-endpoint" data-anchor="agents"><h3><span class="method get">GET</span> /v1/agents</h3><p>Lists the agents you can talk to: agents that are public, and agents you own or were given. Ki, the Guides, Scouts and Sages are agents like any other: each says what kind it is, and whether it is yours. They are sorted by name. Drafts, switched-off agents, archived agents and helper (worker) agents are never listed. Show the names to your user and keep the <code>id</code> they choose.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kind</code></td><td>query</td><td>string</td><td>No</td><td>Only agents of this kind: see <code>agents[].kind</code> below.</td></tr>
+            <tr><td><code>yours</code></td><td>query</td><td>boolean</td><td>No</td><td><code>true</code>: only your own agents. <code>false</code>: only others’. Without it: both.</td></tr>
+          </tbody></table></div>
         <h4>Responses</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
@@ -299,6 +315,9 @@
             <tr><td><code>agents[].id</code></td><td>string</td><td>Use it in <code>/v1/agents/{agent_id}/chat</code>.</td></tr>
             <tr><td><code>agents[].name</code></td><td>string</td><td>The agent’s name, such as a DUNA’s Guide.</td></tr>
             <tr><td><code>agents[].description</code></td><td>string</td><td>What the agent helps with.</td></tr>
+            <tr><td><code>agents[].kind</code></td><td>string</td><td><code>ki</code>; <code>guide</code> (a DUNA’s Guide); <code>scout</code> (an Alliance’s Scout); <code>sage</code> (a Sage, which looks after a Realm); <code>envoy</code> (a person’s Envoy); <code>mask</code> (one face of an Envoy); <code>member_ally</code> (an ally a member made before Masks); <code>other</code> (an agent a person made).</td></tr>
+            <tr><td><code>agents[].yours</code></td><td>boolean</td><td>You own it.</td></tr>
+            <tr><td><code>agents[].duna_id</code></td><td>string or null</td><td>The DUNA it belongs to: for a Guide or a Scout.</td></tr>
             <tr><td><code>agents[].status</code></td><td>string</td><td><code>"ACTIVE"</code> or <code>"PUBLISHED"</code>.</td></tr>
             <tr><td><code>agents[].mode</code></td><td>string</td><td>Always <code>"answer_only"</code>: through the API an agent answers but never acts.</td></tr>
             <tr><td><code>agents[].transports</code></td><td>array of strings</td><td><code>["http", "wss"]</code>: reachable over HTTP and WebSocket.</td></tr>
@@ -311,6 +330,9 @@
       "id": "curator-elderhood",
       "name": "A Ripe Old Age Sage",
       "description": "Looks after the A Ripe Old Age Realm: its Sparks and the links between them.",
+      "kind": "sage",
+      "yours": false,
+      "duna_id": null,
       "status": "ACTIVE",
       "mode": "answer_only",
       "transports": ["http", "wss"]
@@ -319,6 +341,9 @@
       "id": "duna-guide-acting-out",
       "name": "Acting Out Guide",
       "description": "The official Guide for the Acting Out DUNA.",
+      "kind": "guide",
+      "yours": false,
+      "duna_id": "acting-out",
       "status": "ACTIVE",
       "mode": "answer_only",
       "transports": ["http", "wss"]
@@ -326,7 +351,7 @@
   ]
 }</pre></section>
 
-      <section class="api-endpoint" data-anchor="agent-chat"><h3><span class="method post">POST</span> /v1/agents/{agent_id}/chat</h3><p>Sends one message to one agent and returns its whole answer. The agent answers in its own voice but has no tools and no access to account data. Nothing is remembered between requests: send what the agent needs in each message.</p>
+      <section class="api-endpoint" data-anchor="agent-chat"><h3><span class="method post">POST</span> /v1/agents/{agent_id}/chat</h3><p>Sends one message to one agent and returns its whole answer. It is your one conversation with that agent, the same one as in the Kiduna app: the agent remembers what you said before, there or here, and keeps this message and its answer. It answers from its Instructions and Wisdom, in its own voice, but has no tools and no access to account data. What you say to a Scout stays in your own conversation with it. Read the conversation back with <a href="#http-chat/agent-history"><code>GET /v1/agents/{agent_id}/history</code></a>.</p>
         <h4>Request</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
@@ -339,7 +364,7 @@
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
           <tbody>
-            <tr><td>200</td><td><code>agent</code> {<code>id</code>, <code>name</code>}, <code>response</code>, <code>mode</code> <code>"answer_only"</code>, <code>request_id</code></td><td>The agent answered. Show <code>response</code>.</td></tr>
+            <tr><td>200</td><td><code>agent</code> {<code>id</code>, <code>name</code>, <code>kind</code>}, <code>response</code>, <code>mode</code> <code>"answer_only"</code>, <code>request_id</code></td><td>The agent answered. Show <code>response</code>.</td></tr>
             <tr><td>202</td><td><code>request_id</code>, <code>status</code>, <code>message</code></td><td><code>"pending"</code>: a request with this Idempotency-Key is still running, so send it again in a few seconds. <code>"uncertain"</code>: Kiduna could not confirm an answer, so ask again with a new Idempotency-Key.</td></tr>
             <tr><td>403</td><td><code>restricted_integration_chat_unavailable</code><br><code>chat_disabled</code></td><td>The key is limited to some DUNAs, and chat needs a key that is not; or chat is switched off on this server.</td></tr>
             <tr><td>404</td><td><code>agent_not_found</code></td><td>There is no such agent, or you may not use it.</td></tr>
@@ -352,13 +377,13 @@
   -H "Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7" \
   -d '{ "message": "In one sentence, what can you help me with?" }'</pre>
         <pre class="code-panel response-code api-example">{
-  "agent": { "id": "duna-guide-acting-out", "name": "Acting Out Guide" },
+  "agent": { "id": "duna-guide-acting-out", "name": "Acting Out Guide", "kind": "guide" },
   "response": "I can help you learn about Acting Out and explore accessible ways to learn, connect, perform, produce, attend, sponsor, or contribute to live theatre and comedy.",
   "mode": "answer_only",
   "request_id": "req_58e0f0abb54ebb0d9c9ec0004a829b34"
 }</pre></section>
 
-      <section class="api-endpoint" data-anchor="chat"><h3><span class="method post">POST</span> /v1/chat</h3><p>Sends one message to Kiduna’s general assistant and returns its whole answer. Use it when no particular agent is needed. It has no tools and no access to account data, and nothing is remembered between requests.</p>
+      <section class="api-endpoint" data-anchor="chat"><h3><span class="method post">POST</span> /v1/chat</h3><p>Sends one message to Kiduna’s general assistant and returns its whole answer. Use it when no particular agent is needed. It remembers your conversation with it over this API, and keeps this message and its answer; your chat with Ki in the Kiduna app is a separate one. Read it back with <a href="#http-chat/chat-history"><code>GET /v1/chat/history</code></a>. It has no tools and no access to account data.</p>
         <h4>Request</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
@@ -385,6 +410,68 @@
   "mode": "read_only",
   "request_id": "req_b794316ad86e344372de98d806619057"
 }</pre></section>
+
+      <section class="api-endpoint" data-anchor="agent-history"><h3><span class="method get">GET</span> /v1/agents/{agent_id}/history</h3><p>Your conversation with one agent, page by page. It is the one conversation you have with that agent, in the Kiduna app and over this API, so each message says where it was sent. Only your own: nobody else’s, whatever you ask.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>path</td><td>string</td><td>Yes</td><td>An <code>id</code> from <code>GET /v1/agents</code>.</td></tr>
+            <tr><td><code>limit</code></td><td>query</td><td>integer</td><td>No</td><td>1–50 messages. Default 20.</td></tr>
+            <tr><td><code>before</code></td><td>query</td><td>integer</td><td>No</td><td>The <code>before</code> a page gave: the page of older messages.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>agent_id</code>, <code>messages</code>, <code>before</code>, <code>total</code></td><td>One page. With no conversation yet, <code>messages</code> is empty.</td></tr>
+            <tr><td>403</td><td><code>restricted_integration_chat_unavailable</code></td><td>The key is limited to some DUNAs.</td></tr>
+            <tr><td>404</td><td><code>agent_not_found</code></td><td>There is no such agent, or you may not use it.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>A wrong value, such as a <code>limit</code> over 50.</td></tr>
+          </tbody></table></div>
+        <h4>A message</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>string or null</td><td>The message’s id.</td></tr>
+            <tr><td><code>role</code></td><td>string</td><td><code>"user"</code>: yours. <code>"assistant"</code>: the answer.</td></tr>
+            <tr><td><code>text</code></td><td>string</td><td>The words.</td></tr>
+            <tr><td><code>at</code></td><td>string or null</td><td>When, in UTC.</td></tr>
+            <tr><td><code>via</code></td><td>string</td><td><code>"app"</code>: in the Kiduna app. <code>"api"</code>: over this API.</td></tr>
+          </tbody></table></div>
+        <p>A page shows your messages and the answers, newest first. <code>before</code> is <code>null</code> on the page with the oldest ones. <code>total</code> counts everything kept in the conversation, also what has no words, such as a card in the app; such messages are not shown.</p>
+        <pre class="code-panel api-example">curl "https://api.agent.kiduna.ai/v1/agents/duna-guide-acting-out/history?limit=2" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre>
+        <pre class="code-panel response-code api-example">{
+  "agent_id": "duna-guide-acting-out",
+  "messages": [
+    { "id": "msg_Tq8vN2kLs5WbR0eYpJ7xA", "role": "assistant", "text": "Yes: the open mic is on Thursday at 7 pm.",
+      "at": "2026-12-07T10:42:05.120511Z", "via": "api" },
+    { "id": "msg_Hc3mZ9fQw1KdV6uGt4nPE", "role": "user", "text": "Is the open mic still on this week?",
+      "at": "2026-12-07T10:42:01.882311Z", "via": "app" }
+  ],
+  "before": 4,
+  "total": 6
+}</pre></section>
+
+      <section class="api-endpoint" data-anchor="chat-history"><h3><span class="method get">GET</span> /v1/chat/history</h3><p>Your conversation with Kiduna’s general assistant over this API, page by page, as for <a href="#http-chat/agent-history">one agent</a>. Your chat with Ki in the Kiduna app is not in it. Only your own.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>limit</code></td><td>query</td><td>integer</td><td>No</td><td>1–50 messages. Default 20.</td></tr>
+            <tr><td><code>before</code></td><td>query</td><td>integer</td><td>No</td><td>The <code>before</code> a page gave: the page of older messages.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>messages</code>, <code>before</code>, <code>total</code></td><td>One page, each message as above.</td></tr>
+            <tr><td>403</td><td><code>restricted_integration_chat_unavailable</code></td><td>The key is limited to some DUNAs.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>A wrong value.</td></tr>
+          </tbody></table></div>
+        <pre class="code-panel api-example">curl https://api.agent.kiduna.ai/v1/chat/history \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre></section>
 
       <section class="api-endpoint" data-anchor="automations"><h3><span class="method get">GET</span> /v1/automations</h3><p>Lists the automations you made in Kiduna (“when this happens, do that”; the Kiduna app calls them skills), newest first. They are yours alone. The skills Kiduna’s agents follow are something else: see <a href="#http-chat/skills">Skills and the Skill Builder</a>. Reading an automation never runs it.</p>
         <h4>Request</h4>
@@ -894,7 +981,307 @@
 
       <!-- api-sections-6dec:start -->
 
-      <section class="api-endpoint" data-anchor="agent-parts"><h3><span class="method get">GET</span> /v1/dunas/{duna}/agents/{kind}/parts</h3><p>A DUNA’s Guide and Scout are agents, each made of six parts. Read them here as the DUNA’s Catalyst, and change them with <a href="#http-chat/agent-part-change">POST</a>. Only the Catalyst of that DUNA may: anyone else gets <code>403</code>. Ki’s own parts are kept by the Kiduna team in Kiduna Cloud.</p>
+      <section class="api-endpoint" data-anchor="parts"><h3><span class="method get">GET</span> /v1/agents/{agent_id}/parts</h3><p>Every agent is made of six parts. Read one agent’s here, by its id, and change them with <a href="#http-chat/part-change">POST</a>. Who may:</p>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Agent</th><th>Who reads and changes it here</th></tr></thead>
+          <tbody>
+            <tr><td>An agent you made, and your Envoy</td><td>You.</td></tr>
+            <tr><td>A DUNA’s Guide or Scout</td><td>The DUNA’s Catalyst. The answers are those of <a href="#http-chat/agent-parts"><code>/v1/dunas/{duna}/agents/{kind}/parts</code></a>.</td></tr>
+            <tr><td>Ki and the Sages</td><td>Nobody: the Kiduna team changes them in Kiduna Cloud (<code>403 team_only</code>).</td></tr>
+            <tr><td>A Mask or a helper (worker) agent of yours</td><td>You, in the Kiduna app (<code>409 changed_in_the_app</code>).</td></tr>
+            <tr><td>Someone else’s agent</td><td>Nobody (<code>404 agent_not_found</code>).</td></tr>
+          </tbody></table></div>
+        <h4>The six parts of your own agents and your Envoy</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Part</th><th>What it holds</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><code>instructions</code></td><td>How the agent works. An agent you made: its own Instructions, which you write. Your Envoy: the Envoy Kit’s Instructions, always used, and your own words for it, which you write. Either may use one more from Kiduna Cloud: assigning another replaces it.</td><td>write, assign, remove, on, off</td></tr>
+            <tr><td><code>wisdom</code></td><td>Knowledge bases it searches: your own (<a href="#http-chat/knowledge"><code>/v1/knowledge</code></a>) and Kiduna’s shared ones. Your Envoy also has what it knows about you, always used; the Envoy Kit’s Wisdom, which you may switch off but not remove; and your Wisdom Drops, which you write.</td><td>assign, remove, on, off; write for your Envoy</td></tr>
+            <tr><td><code>skills</code></td><td>Kiduna Cloud skills. An agent you made uses the skills assigned to it, and only those.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>tools</code></td><td>Kiduna’s own tools, and your connected accounts. A connected account is used only in the Kiduna app, never over an API key. It has no switch: assign it or remove it. An agent you made with no account assigned may use all of yours in the app.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>automations</code></td><td>Your own automations (<a href="#http-chat/automations"><code>/v1/automations</code></a>). Each runs as one agent: assigning one moves it here from another of your agents. Off pauses it; on starts it again.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>vibes</code></td><td>Its tone: <code>neutral</code>, <code>friendly</code>, <code>professional</code>, <code>strict</code>, <code>cool</code>, <code>angry</code>, <code>playful</code> or <code>wise</code>. Remove puts back its usual tone: Friendly for an Envoy, Neutral for the others. Your Envoy also has its Vibes meters, which you write.</td><td>assign, remove; write for your Envoy</td></tr>
+          </tbody></table></div>
+        <p>Your Envoy starts from the Envoy Kit. What you change is yours, and the kit’s updates never undo it.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>path</td><td>string</td><td>Yes</td><td>An <code>id</code> from <code>GET /v1/agents</code>.</td></tr>
+            <tr><td><code>part</code></td><td>query</td><td>string</td><td>No</td><td>One of the six parts. Without it you get all six, each with <code>options_count</code>. With it you get that part with its <code>options</code>: what may be assigned.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>agent</code>, <code>parts</code>, <code>note</code></td><td>You may read it.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td><code>part</code> is not one of the six.</td></tr>
+            <tr><td>403</td><td><code>team_only</code></td><td>Ki or a Sage: the Kiduna team changes them in Kiduna Cloud.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches none of your own agents and not your Envoy; and for a Guide or Scout, not another DUNA’s.</td></tr>
+            <tr><td>403</td><td><code>not_this_duna_catalyst</code></td><td>A Guide or Scout of a DUNA where you are not the Catalyst.</td></tr>
+            <tr><td>404</td><td><code>agent_not_found</code></td><td>No agent has that id, or it is someone else’s.</td></tr>
+            <tr><td>409</td><td><code>changed_in_the_app</code></td><td>A Mask or a helper agent of yours: change it in the Kiduna app.</td></tr>
+            <tr><td>401</td><td><code>sign_in_again</code></td><td>Kiduna could not confirm the key’s account just now. Try again.</td></tr>
+            <tr><td>503</td><td><code>backend_unreachable</code></td><td>Kiduna could not check a Catalyst seat just now. Try again in a moment.</td></tr>
+          </tbody></table></div>
+        <h4>The answer, for your own agent or your Envoy</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent</code></td><td>object</td><td><code>id</code>, <code>name</code>, <code>kind</code>, <code>on</code> (it is running) and <code>yours</code>.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.rows</code></td><td>array</td><td>What it uses now. Each row is below.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.options</code></td><td>array</td><td>Only when you asked for one part: what may be assigned (up to 500), each with <code>key</code>, <code>name</code>, <code>note</code> and <code>group</code>: <code>yours</code>, <code>kiduna</code>, <code>tones</code>, <code>your connected accounts</code>, or a group of Kiduna’s tools.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.options_count</code></td><td>integer</td><td>Without <code>part</code>: how many may be assigned.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.actions</code></td><td>array of strings</td><td>The actions this part takes.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.one_only</code></td><td>boolean</td><td><code>true</code> for instructions and vibes: one at a time.</td></tr>
+            <tr><td><code>parts.&lt;part&gt;.note</code></td><td>string or null</td><td>A note on the part, such as that a connected account is used in the app only.</td></tr>
+            <tr><td><code>parts.vibes.meters</code></td><td>array</td><td>Your Envoy only: each Vibes meter with its <code>id</code>, the words at its ends and middle (<code>low</code>, <code>mid</code>, <code>high</code>) and its <code>value</code>, −100 to 100.</td></tr>
+            <tr><td><code>note</code></td><td>string or null</td><td>For your Envoy: that your changes are yours.</td></tr>
+          </tbody></table></div>
+        <h4>A row</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>key</code></td><td>string</td><td>Pass it as <code>item</code> to change it.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>Its name.</td></tr>
+            <tr><td><code>from</code></td><td>string</td><td><code>"own"</code>: kept on the agent itself: its own words, your own bases and connected accounts, and what comes with it. <code>"assigned"</code>: one of Kiduna’s shared items, linked to it: a Kiduna Cloud instruction or skill, one of Kiduna’s tools or shared bases.</td></tr>
+            <tr><td><code>on</code></td><td>boolean</td><td>It is used now.</td></tr>
+            <tr><td><code>switchable</code></td><td>boolean</td><td>It can be switched on or off. When not, <code>fixed</code> says why, such as <code>"Always used"</code> or <code>"Used in the app only"</code>.</td></tr>
+            <tr><td><code>note</code></td><td>string or null</td><td>A short line about it.</td></tr>
+            <tr><td><code>by</code></td><td>string or null</td><td>Who switched it off.</td></tr>
+            <tr><td><code>at</code></td><td>string or null</td><td>When it was switched off.</td></tr>
+          </tbody></table></div>
+        <pre class="code-panel api-example">curl "https://api.agent.kiduna.ai/v1/agents/agent_q7Lp2xKe/parts?part=wisdom" \
+  -H "Authorization: Bearer $KIDUNA_API_KEY"</pre>
+        <pre class="code-panel response-code api-example">{
+  "agent": { "id": "agent_q7Lp2xKe", "name": "Garden helper", "kind": "other", "on": true, "yours": true },
+  "parts": {
+    "wisdom": {
+      "part": "wisdom",
+      "rows": [
+        { "key": "kb_Pq7wN3xL", "name": "Plant notes", "from": "own", "on": true, "switchable": true,
+          "fixed": null, "note": "Yours · 4 passages", "by": null, "at": null }
+      ],
+      "options": [
+        { "key": "kb_8dQ2mVt1", "name": "Family recipes", "note": null, "group": "yours" },
+        { "key": "kb_Wm4sJ8tD", "name": "Home gardening basics", "note": "Soil, watering and seasons.",
+          "group": "kiduna" }
+      ],
+      "actions": ["assign", "remove", "on", "off"],
+      "one_only": false,
+      "note": null
+    }
+  },
+  "note": null
+}</pre></section>
+
+      <section class="api-endpoint" data-anchor="part-change"><h3><span class="method post">POST</span> /v1/agents/{agent_id}/parts</h3><p>Makes one change to one agent’s part: write it, assign an item, remove one, or switch one on or off. The agent works with the change from its next answer. Every change is kept in Kiduna Cloud’s audit with your reason. Over this API the change is made at once, so ask your user first. (Over MCP the tool first asks for a confirm code.) For a Guide or Scout the change and its answer are those of <a href="#http-chat/agent-part-change"><code>POST /v1/dunas/{duna}/agents/{kind}/parts</code></a>; write on a Guide’s wisdom adds to the DUNA’s <a href="#http-chat/duna-notes">notes</a>.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>path</td><td>string</td><td>Yes</td><td>An <code>id</code> from <code>GET /v1/agents</code>.</td></tr>
+            <tr><td><code>part</code></td><td>body</td><td>string</td><td>Yes</td><td>One of the six parts.</td></tr>
+            <tr><td><code>action</code></td><td>body</td><td>string</td><td>Yes</td><td><code>write</code>, <code>assign</code>, <code>remove</code>, <code>on</code> or <code>off</code>, as the part takes them (see <a href="#http-chat/parts">the six parts</a>); <code>run</code> for a Guide’s or Scout’s automations.</td></tr>
+            <tr><td><code>item</code></td><td>body</td><td>string</td><td>Yes, except to write</td><td>The <code>key</code> of a row (to remove or switch) or of an option (to assign), up to 240 characters. For the Vibes, <code>remove</code> with no item puts back the usual tone; for your Envoy, <code>meters</code> puts every meter back in the middle. A Wisdom Drop’s key is <code>drop:&lt;id&gt;</code>.</td></tr>
+            <tr><td><code>why</code></td><td>body</td><td>string</td><td>Yes</td><td>Why, in a few words: 3 to 500 characters. It is kept with the change.</td></tr>
+            <tr><td><code>words</code></td><td>body</td><td>string</td><td>To write</td><td>Instructions: the agent’s own, up to 20,000 characters; for your Envoy, your own words for it, up to 6,000 (empty words remove them). Wisdom, for your Envoy: the Wisdom Drop’s words, up to 8,000.</td></tr>
+            <tr><td><code>title</code></td><td>body</td><td>string</td><td>No</td><td>Wisdom, for your Envoy: the Wisdom Drop’s title, up to 120 characters.</td></tr>
+            <tr><td><code>meters</code></td><td>body</td><td>object</td><td>To write the Vibes</td><td>Your Envoy: the meters you move, <code>{"&lt;meter id&gt;": -100 to 100}</code>, up to 20. The part lists them.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>changed</code>, <code>message</code> and the change</td><td>Done, or nothing to do: <code>"changed": false</code> when it was so already.</td></tr>
+            <tr><td>400</td><td><code>action_not_for_part</code><br><code>choose_item</code><br><code>why_required</code><br><code>words_required</code><br><code>meters_required</code></td><td>The part does not take that action; no item was named or it is not one; no reason was given; or the words or meters to write are missing or out of range.</td></tr>
+            <tr><td>404</td><td><code>not_used</code><br><code>no_such_automation</code></td><td>The agent does not use that item; or no automation of yours has that id.</td></tr>
+            <tr><td>409</td><td><code>not_offered</code></td><td>It may not be assigned to this agent. Read the part’s <code>options</code>.</td></tr>
+            <tr><td>409</td><td><code>comes_with_it</code></td><td>It comes with the agent: switch it off instead, or write new words.</td></tr>
+            <tr><td>409</td><td><code>no_switch</code></td><td>It has no switch, such as a connected account: remove it instead.</td></tr>
+            <tr><td>409</td><td><code>runs_as_another</code></td><td>The automation runs as an agent that is not yours.</td></tr>
+            <tr><td>413</td><td><code>too_long</code></td><td>The words are too long.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>A field is missing, too long, or not one of the allowed values.</td></tr>
+            <tr><td>403</td><td><code>team_only</code><br><code>integration_duna_forbidden</code><br><code>not_this_duna_catalyst</code></td><td>As for <a href="#http-chat/parts">reading</a>.</td></tr>
+            <tr><td>404</td><td><code>agent_not_found</code></td><td>No agent has that id, or it is someone else’s.</td></tr>
+            <tr><td>409</td><td><code>changed_in_the_app</code></td><td>A Mask or a helper agent of yours: change it in the Kiduna app.</td></tr>
+            <tr><td>503</td><td><code>backend_unreachable</code></td><td>Kiduna could not reach your Envoy’s Essence or check a Catalyst seat just now. Try again in a moment.</td></tr>
+          </tbody></table></div>
+        <p>Every refusal has <code>error</code> and <code>message</code>: plain words you can show a person. Nothing is changed when it is refused.</p>
+        <h4>The answer, for your own agent or your Envoy</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent</code></td><td>object</td><td><code>id</code>, <code>name</code> and <code>kind</code>.</td></tr>
+            <tr><td><code>part</code>, <code>action</code>, <code>item</code></td><td>string</td><td>The change you asked for.</td></tr>
+            <tr><td><code>changed</code></td><td>boolean</td><td><code>false</code> when it was so already.</td></tr>
+            <tr><td><code>message</code></td><td>string</td><td>What was done, in words. A new Wisdom Drop’s message gives its key.</td></tr>
+          </tbody></table></div>
+        <pre class="code-panel api-example">curl https://api.agent.kiduna.ai/v1/agents/agent_q7Lp2xKe/parts \
+  -H "Authorization: Bearer $KIDUNA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"part": "wisdom", "action": "assign", "item": "kb_8dQ2mVt1", "why": "It should know our recipes"}'</pre>
+        <pre class="code-panel response-code api-example">{
+  "agent": { "id": "agent_q7Lp2xKe", "name": "Garden helper", "kind": "other" },
+  "part": "wisdom",
+  "action": "assign",
+  "item": "kb_8dQ2mVt1",
+  "changed": true,
+  "message": "Garden helper uses Family recipes now."
+}</pre></section>
+
+      <section class="api-endpoint" data-anchor="knowledge"><h3><span class="method get">GET</span> /v1/knowledge</h3><p>Your own knowledge bases: text your agents search when they answer. Each says which of your agents use it: a base is used only by the agents it is assigned to (their wisdom part, <a href="#http-chat/part-change"><code>POST /v1/agents/{agent_id}/parts</code></a>). What your Envoy knows about you and your DUNAs’ notes are kept apart, and are not listed here.</p>
+        <h4>Request</h4><p>No parameters.</p>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>bases</code>, <code>count</code></td><td>Up to 200 bases, each as below.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+        <h4>A base</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>string</td><td>Use it to assign the base to an agent: its wisdom part.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>Its name.</td></tr>
+            <tr><td><code>description</code></td><td>string or null</td><td>What it holds.</td></tr>
+            <tr><td><code>privacy</code></td><td>string</td><td><code>public</code>: anyone may read it. <code>private</code>: only you read it; others may find its name. <code>secret</code> or <code>personal</code>: only you, and nobody finds it.</td></tr>
+            <tr><td><code>texts</code></td><td>integer</td><td>How many texts it holds.</td></tr>
+            <tr><td><code>passages</code></td><td>integer</td><td>How many passages its texts were cut into, for searching.</td></tr>
+            <tr><td><code>used_by</code></td><td>array</td><td>Your agents that use it, each with <code>id</code>, <code>name</code> and <code>kind</code>.</td></tr>
+            <tr><td><code>created_at</code>, <code>updated_at</code></td><td>string</td><td>When, in UTC.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-make"><h3><span class="method post">POST</span> /v1/knowledge</h3><p>Makes a knowledge base. It starts empty and private, and no agent uses it until you assign it to one. You may keep up to 200.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>name</code></td><td>body</td><td>string</td><td>Yes</td><td>1–120 characters.</td></tr>
+            <tr><td><code>description</code></td><td>body</td><td>string</td><td>No</td><td>Up to 1,000 characters.</td></tr>
+            <tr><td><code>privacy</code></td><td>body</td><td>string</td><td>No</td><td><code>public</code>, <code>private</code>, <code>secret</code> or <code>personal</code>, as <a href="#http-chat/knowledge">a base</a> says. Default <code>private</code>.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>201</td><td><code>base</code>, <code>message</code></td><td>Made.</td></tr>
+            <tr><td>400</td><td><code>name_required</code></td><td>The name is only spaces.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>No name, a name over 120 characters, a description over 1,000, or an unknown privacy.</td></tr>
+            <tr><td>409</td><td><code>too_many</code></td><td>You have 200 bases: delete one first.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-base"><h3><span class="method get">GET</span> /v1/knowledge/{kb_id}</h3><p>One of your knowledge bases and the texts in it.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A base’s <code>id</code>, from <code>GET /v1/knowledge</code>.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>base</code>, <code>texts</code></td><td>The base, and each text with its <code>id</code>, <code>title</code>, <code>kind</code>, <code>passages</code>, <code>status</code> and <code>added_at</code>.</td></tr>
+            <tr><td>404</td><td><code>knowledge_base_not_found</code></td><td>No knowledge base of yours has that id.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-change"><h3><span class="method patch">PATCH</span> /v1/knowledge/{kb_id}</h3><p>Changes a base’s name, description or privacy. Send only what changes. A new privacy decides who may read it from then on.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A base’s <code>id</code>, from <code>GET /v1/knowledge</code>.</td></tr>
+            <tr><td><code>name</code></td><td>body</td><td>string</td><td>No</td><td>1–120 characters.</td></tr>
+            <tr><td><code>description</code></td><td>body</td><td>string</td><td>No</td><td>Up to 1,000 characters; empty removes it.</td></tr>
+            <tr><td><code>privacy</code></td><td>body</td><td>string</td><td>No</td><td><code>public</code>, <code>private</code>, <code>secret</code> or <code>personal</code>.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>base</code>, <code>changed</code>, <code>message</code></td><td><code>changed</code> lists what changed: empty when it was so already.</td></tr>
+            <tr><td>400</td><td><code>name</code></td><td>The name is only spaces.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>An empty name or one over 120 characters, a description over 1,000, or an unknown privacy.</td></tr>
+            <tr><td>404</td><td><code>knowledge_base_not_found</code></td><td>No knowledge base of yours has that id.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-delete"><h3><span class="method delete">DELETE</span> /v1/knowledge/{kb_id}</h3><p>Deletes a base with every text in it, and takes it off each of your agents that used it. It cannot be undone, so ask your user first.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A base’s <code>id</code>, from <code>GET /v1/knowledge</code>.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>deleted</code>, <code>taken_off</code>, <code>message</code></td><td>Deleted. <code>taken_off</code> lists the agents that no longer use it, each with <code>id</code> and <code>name</code>.</td></tr>
+            <tr><td>404</td><td><code>knowledge_base_not_found</code></td><td>No knowledge base of yours has that id.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-text"><h3><span class="method post">POST</span> /v1/knowledge/{kb_id}/texts</h3><p>Adds a text to a base. It is cut into passages and can be searched at once by the agents that use the base.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A base’s <code>id</code>, from <code>GET /v1/knowledge</code>.</td></tr>
+            <tr><td><code>title</code></td><td>body</td><td>string</td><td>Yes</td><td>1–200 characters.</td></tr>
+            <tr><td><code>text</code></td><td>body</td><td>string</td><td>Yes</td><td>1–20,000 characters.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>201</td><td><code>added</code>, <code>base</code>, <code>message</code></td><td><code>added</code>: the text’s <code>id</code>, <code>title</code> and how many <code>passages</code>.</td></tr>
+            <tr><td>400</td><td><code>title</code><br><code>words_required</code></td><td>The title, or the text, is only spaces.</td></tr>
+            <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>No title or no text, a title over 200 characters, or a text over 20,000.</td></tr>
+            <tr><td>404</td><td><code>knowledge_base_not_found</code></td><td>No knowledge base of yours has that id.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+        <pre class="code-panel api-example">curl https://api.agent.kiduna.ai/v1/knowledge/kb_Pq7wN3xL/texts \
+  -H "Authorization: Bearer $KIDUNA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Watering", "text": "The basil gets water every second morning, the fern on Sundays."}'</pre>
+        <pre class="code-panel response-code api-example">{
+  "added": { "id": "item_Rk2vT9mB", "title": "Watering", "passages": 1 },
+  "base": { "id": "kb_Pq7wN3xL", "name": "Plant notes", "description": null, "privacy": "private",
+            "texts": 1, "passages": 1, "used_by": [{ "id": "agent_q7Lp2xKe", "name": "Garden helper", "kind": "other" }],
+            "created_at": "2026-12-07T11:02:13.541200Z", "updated_at": "2026-12-07T11:04:40.102938Z" },
+  "message": "Added Watering to Plant notes: 1 passage."
+}</pre>
+</section>
+
+      <section class="api-endpoint" data-anchor="knowledge-text-remove"><h3><span class="method delete">DELETE</span> /v1/knowledge/{kb_id}/texts/{item_id}</h3><p>Takes one text out of a base, with its passages.</p>
+        <h4>Request</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Rules</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A base’s <code>id</code>, from <code>GET /v1/knowledge</code>.</td></tr>
+            <tr><td><code>item_id</code></td><td>path</td><td>string</td><td>Yes</td><td>A text’s <code>id</code>, from <code>GET /v1/knowledge/{kb_id}</code>.</td></tr>
+          </tbody></table></div>
+        <h4>Responses</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Status</th><th>Body</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td>200</td><td><code>removed</code>, <code>message</code></td><td>Removed. <code>removed</code> is <code>null</code> when it was removed already.</td></tr>
+            <tr><td>404</td><td><code>knowledge_base_not_found</code><br><code>text_not_found</code></td><td>No base of yours, or no text, has that id.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some DUNAs: it reaches no knowledge base of yours.</td></tr>
+          </tbody></table></div>
+</section>
+
+      <section class="api-endpoint" data-anchor="agent-parts"><h3><span class="method get">GET</span> /v1/dunas/{duna}/agents/{kind}/parts</h3><p>A DUNA’s Guide and Scout are agents, each made of six parts. Read them here as the DUNA’s Catalyst, and change them with <a href="#http-chat/agent-part-change">POST</a>. Only the Catalyst of that DUNA may: anyone else gets <code>403</code>. Ki’s own parts are kept by the Kiduna team in Kiduna Cloud. The same parts are at <a href="#http-chat/parts"><code>/v1/agents/{agent_id}/parts</code></a>, by the agent’s id.</p>
         <h4>The six parts</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Part</th><th>What it is</th><th>Actions</th></tr></thead>
@@ -1373,8 +1760,8 @@ socket.onmessage = (event) =&gt; {
     <template id="page-tools">
       <div class="article-head"><p class="eyebrow">MCP</p><h2>MCP Tools</h2><p class="lead">Every Kiduna tool an API key opens, sorted into modules: what it is for, what it takes, and whether it changes anything. Your account’s rights decide what each call may do.</p></div>
       <!-- tools-by-module:start -->
-      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/dunas">DUNAs <span>23</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Realms &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/chapters">Chapters <span>9</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/duna-invitations">DUNA invitations <span>5</span></a><a href="#tools/requests">Requests to Mages <span>5</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Ki learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>8</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>9</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
-      <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 22 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the DUNAs, Guides &amp; Scouts, Realms &amp; Sparks, What Ki learned and Your logs modules also show what they answer.</p>
+      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/dunas">DUNAs <span>23</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Realms &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Ki learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>9</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
+      <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 19 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the DUNAs, Guides &amp; Scouts, Realms &amp; Sparks, What Ki learned and Your logs modules also show what they answer.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Rule</th><th>Details</th></tr></thead>
           <tbody>
@@ -2747,137 +3134,6 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section data-anchor="chapters"><h3>Chapters</h3><p>A chapter is a DUNA’s Alliance for one area. These tools check what is there already, propose a new chapter and its area, and keep a person’s wish to hear when something fits.</p>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
-          <tbody>
-            <tr><td><a class="api-link" href="#tools/check_chapter_reuse"><code>check_chapter_reuse</code></a></td><td>The chapters and chapter proposals for a place, before you advise on one.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/find_other_ways"><code>find_other_ways</code></a></td><td>Live chapters and open Activities nearby, before saying nothing fits.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/propose_chapter_area"><code>propose_chapter_area</code></a></td><td>Proposes the area of a new chapter and shows why: people, demand and chapters there.</td><td>With <code>founders_agree</code></td></tr>
-            <tr><td><a class="api-link" href="#tools/propose_alliance"><code>propose_alliance</code></a></td><td>Asks for a new Alliance, such as a chapter, to be prepared as a proposal.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_open_chapter_split"><code>get_open_chapter_split</code></a></td><td>Your open chapter split: the new and remaining areas, and your choice so far.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/send_founders_meeting"><code>send_founders_meeting</code></a></td><td>Sends the invite to your chapter’s founders’ meeting.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/record_chapter_decline"><code>record_chapter_decline</code></a></td><td>Records a person’s no to starting a chapter.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/record_watch"><code>record_watch</code></a></td><td>Keeps a person’s wish to be told when something fits in their county or town.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/record_fit_watch"><code>record_fit_watch</code></a></td><td>Keeps a person’s “tell me when something fits” in the Guide’s DUNA.</td><td>Yes</td></tr>
-          </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="check_chapter_reuse" data-module="chapters"><h3><span class="method mcp">MCP</span> check_chapter_reuse</h3><p>The chapters and chapter proposals for a place, before you advise on one.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>county</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>city</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>duna</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="find_other_ways" data-module="chapters"><h3><span class="method mcp">MCP</span> find_other_ways</h3><p>Live chapters and open Activities nearby, before saying nothing fits.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>county</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>city</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>wish</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="propose_chapter_area" data-module="chapters"><h3><span class="method mcp">MCP</span> propose_chapter_area</h3><p>Proposes the area of a new chapter and shows why: people, demand and chapters there.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>area</code></td><td>list of strings</td><td>Yes</td><td>The whole places of the area, each a county or town with its state, e.g. [&quot;Jefferson County, WV&quot;] or [&quot;Jefferson County, WV&quot;, &quot;Berkeley County, WV&quot;]; place ids such as &quot;county:54037&quot; work too.</td></tr>
-            <tr><td><code>founders</code></td><td>list of strings</td><td>No</td><td>Where the founders are, at town or county level, e.g. [&quot;Shepherdstown, WV&quot;].</td></tr>
-            <tr><td><code>customers</code></td><td>list of strings</td><td>No</td><td>Where the first customers are, if the founders named any, e.g. [&quot;Charles Town, WV&quot;].</td></tr>
-            <tr><td><code>big_city</code></td><td>boolean</td><td>No</td><td>True when the whole places around the founders are far bigger than one partner kitchen&#x27;s delivery routes can serve on time.</td></tr>
-            <tr><td><code>founders_agree</code></td><td>boolean</td><td>No</td><td>True only after the founders said they agree to this exact area.</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="propose_alliance" data-module="chapters"><h3><span class="method mcp">MCP</span> propose_alliance</h3><p>Asks for a new Alliance, such as a chapter, to be prepared as a proposal.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>county</code></td><td>string</td><td>No</td><td>The county, e.g. &quot;Jefferson&quot;</td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>No</td><td>The two-letter US state, e.g. &quot;WV&quot;</td></tr>
-            <tr><td><code>town</code></td><td>string</td><td>No</td><td>The town, e.g. &quot;Shepherdstown&quot; (optional)</td></tr>
-            <tr><td><code>duna</code></td><td>string</td><td>No</td><td>The DUNA id, e.g. &quot;example-duna&quot; (a Guide or Scout always uses its own DUNA)</td></tr>
-            <tr><td><code>kind</code></td><td>string</td><td>No</td><td>&quot;chapter&quot; (default), &quot;interest&quot;, &quot;skill&quot; or &quot;task&quot; Default <code>chapter</code>.</td></tr>
-            <tr><td><code>topic</code></td><td>string</td><td>No</td><td>For kinds other than chapter, what it is about in a few words.</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_open_chapter_split" data-module="chapters"><h3><span class="method mcp">MCP</span> get_open_chapter_split</h3><p>Your open chapter split: the new and remaining areas, and your choice so far.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>chapter_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="send_founders_meeting" data-module="chapters"><h3><span class="method mcp">MCP</span> send_founders_meeting</h3><p>Sends the invite to your chapter’s founders’ meeting.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="record_chapter_decline" data-module="chapters"><h3><span class="method mcp">MCP</span> record_chapter_decline</h3><p>Records a person’s no to starting a chapter.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>county</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>city</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="record_watch" data-module="chapters"><h3><span class="method mcp">MCP</span> record_watch</h3><p>Keeps a person’s wish to be told when something fits in their county or town.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>wish</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>until</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>consent</code></td><td>boolean</td><td>No</td><td></td></tr>
-            <tr><td><code>county</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>city</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>duna</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
-      <section class="api-endpoint" data-anchor="record_fit_watch" data-module="chapters"><h3><span class="method mcp">MCP</span> record_fit_watch</h3><p>Keeps a person’s “tell me when something fits” in the Guide’s DUNA.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>wish</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>county</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>until</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>city</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/chapters">↑ All Chapters tools</a></p></section>
       <section data-anchor="initiatives"><h3>Initiatives</h3><p>An Initiative is a DUNA’s plan of work, made of Activities. Ki makes a new one with the person: it researches, asks a few questions, and shows a draft before anything is made. These tools still call an Initiative a Vision.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
@@ -3176,131 +3432,6 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/activities">↑ All Activities &amp; Actions tools</a></p></section>
-      <section data-anchor="duna-invitations"><h3>DUNA invitations</h3><p>Invitations to a DUNA. Only an active member of a DUNA, not a Guest, makes and sees its invitations.</p>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
-          <tbody>
-            <tr><td><a class="api-link" href="#tools/create_duna_invitation"><code>create_duna_invitation</code></a></td><td>Makes an invitation to a DUNA you are a member of.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_duna_invitations"><code>list_duna_invitations</code></a></td><td>Your invitations in a DUNA and where each stands.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_duna_invitation"><code>get_duna_invitation</code></a></td><td>Shows a DUNA invitation before it is accepted.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/accept_duna_invitation"><code>accept_duna_invitation</code></a></td><td>Accepts a DUNA invitation.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/revoke_duna_invitation"><code>revoke_duna_invitation</code></a></td><td>Takes back one of your DUNA invitations.</td><td>Yes</td></tr>
-          </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="create_duna_invitation" data-module="duna-invitations"><h3><span class="method mcp">MCP</span> create_duna_invitation</h3><p>Makes an invitation to a DUNA you are a member of.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>duna_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>payload_json</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/duna-invitations">↑ All DUNA invitations tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_duna_invitations" data-module="duna-invitations"><h3><span class="method mcp">MCP</span> list_duna_invitations</h3><p>Your invitations in a DUNA and where each stands.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>duna_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/duna-invitations">↑ All DUNA invitations tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_duna_invitation" data-module="duna-invitations"><h3><span class="method mcp">MCP</span> get_duna_invitation</h3><p>Shows a DUNA invitation before it is accepted.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/duna-invitations">↑ All DUNA invitations tools</a></p></section>
-      <section class="api-endpoint" data-anchor="accept_duna_invitation" data-module="duna-invitations"><h3><span class="method mcp">MCP</span> accept_duna_invitation</h3><p>Accepts a DUNA invitation.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/duna-invitations">↑ All DUNA invitations tools</a></p></section>
-      <section class="api-endpoint" data-anchor="revoke_duna_invitation" data-module="duna-invitations"><h3><span class="method mcp">MCP</span> revoke_duna_invitation</h3><p>Takes back one of your DUNA invitations.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/duna-invitations">↑ All DUNA invitations tools</a></p></section>
-      <section data-anchor="requests"><h3>Requests to Mages</h3><p>A member asks a DUNA’s Mages for an Action the DUNA does not have yet, or reports a problem. The Mages and the Catalyst see what waits and decide; who asked is never shown to them.</p>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
-          <tbody>
-            <tr><td><a class="api-link" href="#tools/create_action_request"><code>create_action_request</code></a></td><td>Asks a DUNA’s Mages for an Action the DUNA does not have yet.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/create_support_case"><code>create_support_case</code></a></td><td>Reports a problem to a DUNA’s Mages.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_my_requests"><code>get_my_requests</code></a></td><td>Your requests and reports, and what the Mages said.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_duna_requests"><code>list_duna_requests</code></a></td><td>For a DUNA’s Mages and Catalyst: the requests and reports that wait.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/update_duna_request"><code>update_duna_request</code></a></td><td>For a DUNA’s Mages and Catalyst: decides one request or report.</td><td>Yes</td></tr>
-          </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="create_action_request" data-module="requests"><h3><span class="method mcp">MCP</span> create_action_request</h3><p>Asks a DUNA’s Mages for an Action the DUNA does not have yet.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>goal</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>missing</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>duna_id</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/requests">↑ All Requests to Mages tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_support_case" data-module="requests"><h3><span class="method mcp">MCP</span> create_support_case</h3><p>Reports a problem to a DUNA’s Mages.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>summary</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>details</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>duna_id</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>share_with_mages</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/requests">↑ All Requests to Mages tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_my_requests" data-module="requests"><h3><span class="method mcp">MCP</span> get_my_requests</h3><p>Your requests and reports, and what the Mages said.</p>
-        <h4>Input</h4>
-        <p>None.</p>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/requests">↑ All Requests to Mages tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_duna_requests" data-module="requests"><h3><span class="method mcp">MCP</span> list_duna_requests</h3><p>For a DUNA’s Mages and Catalyst: the requests and reports that wait.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>duna_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/requests">↑ All Requests to Mages tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_duna_request" data-module="requests"><h3><span class="method mcp">MCP</span> update_duna_request</h3><p>For a DUNA’s Mages and Catalyst: decides one request or report.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>request_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>state</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>note</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/requests">↑ All Requests to Mages tools</a></p></section>
       <section data-anchor="you"><h3>You &amp; your Envoy</h3><p>Your Envoy is your own agent: it knows what you tell it and speaks for you. These tools change it, set how Ki may reach you, and reach other people.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
@@ -3732,24 +3863,72 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/kinship-codes">↑ All Kinship Codes tools</a></p></section>
-      <section data-anchor="agents"><h3>Your agents</h3><p>The agents you own, and Kiduna’s System Actors, which take on one job each. A DUNA’s Guide and Scout are changed with <a href="#tools/guides-scouts">Guides & Scouts</a>, never here.</p>
+      <section data-anchor="agents"><h3>Your agents</h3><p>Every agent you can talk to, your conversation with each, and the six parts of yours; and Kiduna’s System Actors, which take on one job each. A DUNA’s Guide and Scout are agents too: their Catalyst reads and changes them here by the agent’s id, or with <a href="#tools/guides-scouts">Guides & Scouts</a>. Ki and the Sages are changed by the Kiduna team only.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
-            <tr><td><a class="api-link" href="#tools/list_agents"><code>list_agents</code></a></td><td>The agents you own.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/list_agents"><code>list_agents</code></a></td><td>The agents you made, or every agent you can talk to, each with its id and kind.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_agent_chat_history"><code>get_agent_chat_history</code></a></td><td>Your conversation with one agent, in the app and over the API.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_agent_parts"><code>get_agent_parts</code></a></td><td>What one agent uses, part by part, and what may be assigned.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/change_agent_part"><code>change_agent_part</code></a></td><td>Writes, assigns, removes, or switches on or off one item of one agent’s part.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/update_agent"><code>update_agent</code></a></td><td>Changes one of your agents: its name, tone, prompt, description or tagline.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/delete_agent"><code>delete_agent</code></a></td><td>Deletes one of your agents.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/create_worker"><code>create_worker</code></a></td><td>Makes a worker agent under one of your agents.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_agent_templates"><code>list_agent_templates</code></a></td><td>The specialist agents that can be made on demand.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/spawn_specialist"><code>spawn_specialist</code></a></td><td>Makes a specialist agent from a template, for one purpose.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/list_system_actors"><code>list_system_actors</code></a></td><td>Kiduna’s System Actors and what each one is for.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/start_actor_job"><code>start_actor_job</code></a></td><td>Hands one job to a System Actor and gives back its result.</td><td>Yes</td></tr>
           </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="list_agents" data-module="agents"><h3><span class="method mcp">MCP</span> list_agents</h3><p>The agents you own.</p>
+      <section class="api-endpoint" data-anchor="list_agents" data-module="agents"><h3><span class="method mcp">MCP</span> list_agents</h3><p>The agents you made, their helper agents too; or every agent you can talk to: Ki, the Guides, Scouts and Sages, your Envoy, and agents others made public.</p>
         <h4>Input</h4>
-        <p>None.</p>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>kind</code></td><td>string</td><td>No</td><td>Only this kind: <code>ki</code>, <code>guide</code>, <code>scout</code>, <code>sage</code>, <code>envoy</code>, <code>worker</code> (a helper agent under one of yours) or <code>other</code> (an agent a person made).</td></tr>
+            <tr><td><code>only_yours</code></td><td>boolean</td><td>No</td><td><code>true</code> (the default): the agents you made. <code>false</code>: every agent you can talk to.</td></tr>
+          </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>JSON: <code>agents</code>, each with <code>id</code>, <code>name</code>, <code>kind</code>, <code>yours</code>, <code>duna_id</code>, <code>status</code> and <code>description</code>; and <code>count</code>. With <code>only_yours</code> false, the same agents as <a href="#http-chat/agents"><code>GET /v1/agents</code></a>.</p>
+        <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
+      <section class="api-endpoint" data-anchor="get_agent_chat_history" data-module="agents"><h3><span class="method mcp">MCP</span> get_agent_chat_history</h3><p>Your conversation with one agent, newest first: your messages and its answers, in the Kiduna app and over the API, each saying which. Only your own.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>string</td><td>Yes</td><td>The agent’s <code>id</code>, from <code>list_agents</code>.</td></tr>
+            <tr><td><code>limit</code></td><td>integer</td><td>No</td><td>1 to 50 messages. Default 20.</td></tr>
+            <tr><td><code>before</code></td><td>integer</td><td>No</td><td>The <code>before</code> a page gave, for the older messages.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>The same JSON as <a href="#http-chat/agent-history"><code>GET /v1/agents/{agent_id}/history</code></a>: <code>agent_id</code>, <code>messages</code>, <code>before</code> and <code>total</code>. A key limited to some DUNAs gets <code>Failed:</code>.</p>
+        <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
+      <section class="api-endpoint" data-anchor="get_agent_parts" data-module="agents"><h3><span class="method mcp">MCP</span> get_agent_parts</h3><p>What one agent uses in each of its six parts: each item, where it comes from, whether it is on, and the actions each part takes. Name one part to see what may be assigned to it. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>string</td><td>Yes</td><td>The agent’s <code>id</code>, from <code>list_agents</code>.</td></tr>
+            <tr><td><code>part</code></td><td>string</td><td>No</td><td>One part: <code>instructions</code>, <code>wisdom</code>, <code>skills</code>, <code>tools</code>, <code>automations</code> or <code>vibes</code>. Without it: all six, each with how many items may be assigned.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>The same JSON as <a href="#http-chat/parts"><code>GET /v1/agents/{agent_id}/parts</code></a>. A refusal is one line that starts <code>Failed:</code>.</p>
+        <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
+      <section class="api-endpoint" data-anchor="change_agent_part" data-module="agents"><h3><span class="method mcp">MCP</span> change_agent_part</h3><p>One change to one agent’s part: write it, assign an item, remove one, or switch one on or off. The agent works with the change from its next answer, and the change is kept in Kiduna Cloud’s audit with its reason. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>agent_id</code></td><td>string</td><td>Yes</td><td>The agent’s <code>id</code>.</td></tr>
+            <tr><td><code>part</code></td><td>string</td><td>Yes</td><td>One of the six parts.</td></tr>
+            <tr><td><code>action</code></td><td>string</td><td>Yes</td><td><code>write</code>, <code>assign</code>, <code>remove</code>, <code>on</code> or <code>off</code>, as the part takes them (see <a href="#http-chat/parts">the six parts</a>).</td></tr>
+            <tr><td><code>why</code></td><td>string</td><td>Yes</td><td>Why, in a few words (3 to 500 characters). It is kept with the change.</td></tr>
+            <tr><td><code>item</code></td><td>string</td><td>No</td><td>The item’s <code>key</code>, as the part’s rows or options give it. Not needed to write.</td></tr>
+            <tr><td><code>words</code></td><td>string</td><td>No</td><td>To write: the words.</td></tr>
+            <tr><td><code>title</code></td><td>string</td><td>No</td><td>To write a Wisdom Drop for your Envoy: its title.</td></tr>
+            <tr><td><code>meters</code></td><td>object</td><td>No</td><td>To write your Envoy’s Vibes: <code>{"&lt;meter id&gt;": -100 to 100}</code>.</td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td><code>true</code> only after the person said yes to this exact action.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Over MCP: the code the first call answered with. See “A tool that changes something” above.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>The same JSON as <a href="#http-chat/part-change"><code>POST /v1/agents/{agent_id}/parts</code></a>: <code>changed</code> and <code>message</code>. A refusal is one line that starts <code>Failed:</code> and ends <code>Nothing was changed.</code></p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
       <section class="api-endpoint" data-anchor="update_agent" data-module="agents"><h3><span class="method mcp">MCP</span> update_agent</h3><p>Changes one of your agents: its name, tone, prompt, description or tagline.</p>
         <h4>Input</h4>
@@ -3786,25 +3965,6 @@ socket.onmessage = (event) =&gt; {
             <tr><td><code>parent_id</code></td><td>string</td><td>Yes</td><td></td></tr>
             <tr><td><code>description</code></td><td>string</td><td>No</td><td></td></tr>
             <tr><td><code>tools</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_agent_templates" data-module="agents"><h3><span class="method mcp">MCP</span> list_agent_templates</h3><p>The specialist agents that can be made on demand.</p>
-        <h4>Input</h4>
-        <p>None.</p>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="spawn_specialist" data-module="agents"><h3><span class="method mcp">MCP</span> spawn_specialist</h3><p>Makes a specialist agent from a template, for one purpose.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>template</code></td><td>string</td><td>Yes</td><td>Template key, e.g. &quot;research_analysis&quot;</td></tr>
-            <tr><td><code>purpose</code></td><td>string</td><td>No</td><td>What this instance is for, in one or two sentences.</td></tr>
-            <tr><td><code>name</code></td><td>string</td><td>No</td><td>Optional custom name.</td></tr>
-            <tr><td><code>parent_id</code></td><td>string</td><td>No</td><td>Presence the specialist reports to (defaults to the current one)</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
@@ -3896,7 +4056,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/automations">↑ All Your automations tools</a></p></section>
-      <section data-anchor="knowledge"><h3>Knowledge</h3><p>Your knowledge bases: text Ki and your agents search when they answer you.</p>
+      <section data-anchor="knowledge"><h3>Knowledge</h3><p>Your knowledge bases: text Ki and your agents search when they answer you. An agent of yours uses a base once it is assigned to it: <a href="#tools/change_agent_part"><code>change_agent_part</code></a>, part <code>wisdom</code>. The same bases are on the HTTP API: see <a href="#http-chat/knowledge"><code>/v1/knowledge</code></a>.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
@@ -4694,7 +4854,7 @@ Cache-Control: no-store
             <tr><td>409</td><td><code>skill_is_duplicate</code></td><td>Another skill in use already does this job, so the draft does not go live.</td><td>Read <code>report.same_job</code>. Change that skill instead, or make this one do a different job.</td></tr>
             <tr><td>409</td><td><code>skill_deleted</code></td><td>The skill is deleted in Kiduna Cloud.</td><td>Ask the Kiduna team to restore it.</td></tr>
             <tr><td>409</td><td><code>skill_conflict</code></td><td>Kiduna refused the change; <code>message</code> says why.</td><td>Read the skill again, then try again.</td></tr>
-            <tr><td>413</td><td><code>request_too_large</code></td><td>The body is over 24,000 bytes (200,000 for the skill endpoints, 128,000 for a DUNA’s notes).</td><td>Send a shorter message.</td></tr>
+            <tr><td>413</td><td><code>request_too_large</code></td><td>The body is over 24,000 bytes (200,000 for the skill endpoints; 128,000 for a DUNA’s notes, agent parts and knowledge texts).</td><td>Send a shorter message.</td></tr>
             <tr><td>413</td><td><code>skill_too_large</code></td><td>The SKILL.md is over 64 KB.</td><td>Make the skill shorter; Kiduna’s agents load at most about 3,000 tokens of it.</td></tr>
             <tr><td>422</td><td><code>invalid_request</code></td><td>A value is missing, wrong or not allowed. <code>fields</code> names each one, such as <code>["body", "message"]</code>.</td><td>Fix those fields, then send again.</td></tr>
             <tr><td>422</td><td><code>invalid_skill_text</code><br><code>invalid_words</code><br><code>invalid_why</code><br><code>invalid_skill_id</code><br><code>invalid_version</code></td><td>The SKILL.md, the words, the why, a skill id or a version cannot be used; <code>message</code> says why.</td><td>Fix it as the message says, then send again.</td></tr>
@@ -4737,6 +4897,6 @@ MCP:             an MCP tool error in the MCP client’s own format</pre><p>For 
       <section><h3>Keep requests and logs safe</h3><div class="security-grid"><div><h3>Never log credentials</h3><p>Redact the Authorization header, API key, payment-provider client secret, and any wallet/session tokens before saving request logs or error reports.</p></div><div><h3>Use idempotency for chat</h3><p>Generate one idempotency key per logical chat action. Reuse it only to safely retry the same request; do not reuse it for a different message.</p></div><div><h3>Minimize personal data</h3><p>Send only information needed for the task. Treat chat text, tool arguments, and external-service results as potentially sensitive operational data.</p></div><div><h3>Validate tool inputs</h3><p>For MCP, read the current <code>inputSchema</code> from <code>tools/list</code> and validate data in your service before calling a tool. Do not trust tool names or arguments supplied by untrusted users.</p></div></div></section>
       <section><h3>Purchase and account safety</h3><p>Only make a purchase from the signed-in Kiduna flow. Before confirming payment, check the displayed USDC amount, KC allocation, Kinship Code, unlock and vesting terms, and the payment destination shown by the app. Stripe controls its own identity checks, payment methods, fee quote, and payment screen; do not share your API key with Stripe or use it as a payment credential.</p><div class="notice"><strong>If something looks wrong.</strong><span>Close the payment step before approving it, then contact the account or deployment administrator through the official support route. For a suspected API-key leak, recreate the key immediately; for a payment question, retain only the purchase reference—not secret credentials.</span></div></section>
     </template>
-  <script src="app.js?v=20261206c"></script>
+  <script src="app.js?v=20261207c"></script>
   </body>
 </html>

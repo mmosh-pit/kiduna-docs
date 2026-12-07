@@ -173,7 +173,7 @@ async function bindToolCatalog() {
   const root = document.querySelector('#tool-catalog');
   if (!root) return;
   try {
-    const response = await fetch('tool-catalog.json?v=20261206', { cache: 'no-store' });
+    const response = await fetch('tool-catalog.json?v=20261207', { cache: 'no-store' });
     if (!response.ok) throw new Error(`catalog request failed (${response.status})`);
     const catalog = await response.json();
     const tools = Array.isArray(catalog.tools) ? catalog.tools : [];

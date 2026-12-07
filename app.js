@@ -12,6 +12,7 @@ const pages = {
   'error-friendly': { title: 'Errors', headings: ['Every code', 'Chat answers that are not errors', 'Response formats'] },
   'security-guide': { title: 'Security', headings: ['Protect your API key', 'Operate keys safely', 'Keep requests and logs safe', 'Purchase and account safety'] },
   usage: { title: 'Usage and cost', headings: ['Per-key LLM usage and cost', 'Available now'] },
+  environment: { title: 'Environment', headings: ['Kiduna Agent backend', 'Kiduna Studio'] },
 };
 
 const codeExamples = {
@@ -50,7 +51,7 @@ print(response.json())`,
 const article = document.querySelector('#doc-page');
 const navLinks = [...document.querySelectorAll('[data-page]')];
 const productNavLinks = [...document.querySelectorAll('.product-nav a')];
-const apiPages = new Set(['http-chat', 'websocket-chat', 'tools', 'rate-simple', 'error-friendly', 'usage']);
+const apiPages = new Set(['http-chat', 'websocket-chat', 'tools', 'rate-simple', 'error-friendly', 'usage', 'environment']);
 const sidebar = document.querySelector('#sidebar');
 const menuButton = document.querySelector('.menu-button');
 const search = document.querySelector('#doc-search');
@@ -155,10 +156,44 @@ function renderPage(pageName, route = {}) {
   if (pageName === 'security-guide') correctScopeGuidance();
   if (pageName === 'tools') bindToolCatalog();
   if (pageName === 'skills') bindSkills(route);
+  if (pageName === 'environment') bindEnvironmentCopy();
   sidebar.classList.remove('open');
   menuButton.setAttribute('aria-expanded', 'false');
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (anchor) anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
+function bindEnvironmentCopy() {
+  const copyIcon = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+  article.querySelectorAll('.environment-address a').forEach((link) => {
+    const label = `Copy ${link.closest('section').querySelector('h3').textContent} ${link.closest('.environment-endpoint').querySelector('.environment-label').textContent.toLowerCase()} URL`;
+    const wrapper = link.parentElement;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'environment-copy';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = copyIcon;
+    const status = document.createElement('span');
+    status.className = 'environment-copy-status';
+    status.setAttribute('role', 'status');
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      status.textContent = '';
+      button.disabled = true;
+      try {
+        await navigator.clipboard.writeText(link.getAttribute('href'));
+        status.textContent = 'Copied!';
+        resetTimer = setTimeout(() => { status.textContent = ''; }, 2000);
+      } catch {
+        status.textContent = 'Could not copy. Select and copy the URL.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+    wrapper.append(button, status);
+  });
 }
 
 function toolElement(tag, text, className = '') {

@@ -241,5 +241,28 @@ body{font-family:"Avenir Next","Avenir LT Std",Avenir,ui-sans-serif,system-ui,sa
 /* 6 Dec: the tool search has four controls (search, module, reads or changes, clear), and each tool opens in its module. */
 .tool-catalog-controls{grid-template-columns:minmax(220px,2fr) repeat(2,minmax(160px,1fr)) auto}
 .tool-card-open{display:inline-block;margin-top:14px;color:#a5ece9;font-size:13px}
+/* Environment: compact endpoint rows with a consistent action column. */
+.environment-page{max-width:880px}
+.environment-page .article-head{margin-bottom:40px}
+.environment-page .lead{max-width:650px}
+.environment-page .environment-service{margin:0 0 32px}
+.environment-service-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+.environment-service-heading h3{margin:0;font-size:24px}
+.environment-service-heading>span{color:#a99bb4;font-size:12px;white-space:nowrap}
+.environment-endpoints{border:1px solid #3b303f;border-radius:12px;background:#151017}
+.environment-endpoint{display:grid;grid-template-columns:138px minmax(0,1fr);align-items:center;gap:20px;padding:18px 20px}
+.environment-endpoint+.environment-endpoint{border-top:1px solid #302633}
+.environment-label{justify-self:start;padding:4px 9px;border:1px solid #4a3c53;border-radius:5px;color:#d5bfec;background:#251c2d;font-size:12px;font-weight:500;line-height:1.5}
+.environment-label--production{color:#9ce4dc;border-color:#294c4b;background:#142a2a}
+.environment-address{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.environment-address>a{color:#ece1f1;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;line-height:1.6;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.environment-address>a:hover{color:#03d9df;text-decoration:underline;text-underline-offset:4px}
+.environment-copy{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:36px;height:36px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:#a99bb4;cursor:pointer}
+.environment-copy:hover{color:#a5ece9;background:#253036;border-color:#38525a}
+.environment-copy:focus-visible,.environment-address>a:focus-visible{outline:2px solid #03d9df;outline-offset:3px}
+.environment-copy:disabled{opacity:.6;cursor:wait}
+.environment-copy-status{position:absolute;right:0;bottom:calc(100% + 5px);z-index:1;max-width:240px;border-radius:5px;background:#263d3e;color:#c4f5ed;font:12px/1.4 system-ui,sans-serif;box-shadow:0 3px 12px #0005}
+.environment-copy-status:not(:empty){padding:6px 10px}
+@media(max-width:620px){.environment-page .article-head{margin-bottom:32px}.environment-service-heading{align-items:flex-start;flex-direction:column;gap:3px}.environment-service-heading h3{font-size:22px}.environment-endpoint{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}.environment-address{gap:8px}.environment-address>a{font-size:13px}.environment-copy{width:40px;height:40px}}
 @media (max-width:980px){.tool-catalog-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.tool-catalog-controls{grid-template-columns:1fr}}

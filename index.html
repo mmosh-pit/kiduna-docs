@@ -1760,7 +1760,7 @@ socket.onmessage = (event) =&gt; {
     <template id="page-tools">
       <div class="article-head"><p class="eyebrow">MCP</p><h2>MCP Tools</h2><p class="lead">Every Kiduna tool an API key opens, sorted into modules: what it is for, what it takes, and whether it changes anything. Your account’s rights decide what each call may do.</p></div>
       <!-- tools-by-module:start -->
-      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/dunas">DUNAs <span>23</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Realms &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Ki learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>9</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
+      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/dunas">DUNAs <span>22</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Realms &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Ki learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>10</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
       <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 19 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the DUNAs, Guides &amp; Scouts, Realms &amp; Sparks, What Ki learned and Your logs modules also show what they answer.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Rule</th><th>Details</th></tr></thead>
@@ -1799,7 +1799,6 @@ socket.onmessage = (event) =&gt; {
             <tr><td><a class="api-link" href="#tools/create_duna_proposal"><code>create_duna_proposal</code></a></td><td>Creates a proposal for a DUNA’s governors to review.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/review_duna_proposal"><code>review_duna_proposal</code></a></td><td>A governor approves or rejects a proposal.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/vote_duna_proposal"><code>vote_duna_proposal</code></a></td><td>A member votes yes or no.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_duna_treasury"><code>get_duna_treasury</code></a></td><td>A DUNA’s treasury balance, in dollars.</td><td>No</td></tr>
           </tbody></table></div></section>
       <section class="api-endpoint" data-anchor="list_dunas" data-module="dunas"><h3><span class="method mcp">MCP</span> list_dunas</h3><p>Lists every DUNA, and the domains a DUNA can name.</p>
         <h4>Input</h4>
@@ -2247,23 +2246,6 @@ socket.onmessage = (event) =&gt; {
           </tbody></table></div>
         <h4>Output</h4>
         <p>The proposal after the vote. A member whose Envoy is set to observe or to vote directly votes in the app.</p>
-        <p class="tool-back"><a href="#tools/dunas">↑ All DUNAs tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_duna_treasury" data-module="dunas"><h3><span class="method mcp">MCP</span> get_duna_treasury</h3><p>A DUNA’s treasury balance, in dollars.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>duna_id</code></td><td>string</td><td>Yes</td><td>The DUNA’s <code>id</code>.</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Field</th><th>Type</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>dunaId</code></td><td>string</td><td>The DUNA.</td></tr>
-            <tr><td><code>balance</code></td><td>number</td><td>Its balance.</td></tr>
-            <tr><td><code>symbol</code></td><td>string</td><td><code>$</code>.</td></tr>
-          </tbody></table></div>
-        <p>Offered over MCP only while money is open in Kiduna.</p>
         <p class="tool-back"><a href="#tools/dunas">↑ All DUNAs tools</a></p></section>
       <section data-anchor="guides-scouts"><h3>Guides &amp; Scouts</h3><p>A DUNA has one Guide, which answers its members, and one Scout, which each of its Alliances runs a copy of. Only the DUNA’s Catalyst reads and changes them: anyone else gets <code>Failed:</code> before any confirm code. There are two ways to change them. Part by part, as on the agent’s page in Kiduna Cloud: assign, remove, or switch an item on or off. Or file by file in the DUNA’s package: a change goes live only when its tests pass. The same parts are on the HTTP API: see <a href="#http-chat/agent-parts">the agent parts endpoints</a>.</p>
         <div class="api-table-wrap"><table class="api-table">
@@ -4060,77 +4042,92 @@ socket.onmessage = (event) =&gt; {
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
-            <tr><td><a class="api-link" href="#tools/list_knowledge_bases"><code>list_knowledge_bases</code></a></td><td>Your knowledge bases.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/create_knowledge_base"><code>create_knowledge_base</code></a></td><td>Makes a knowledge base.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/update_knowledge_base"><code>update_knowledge_base</code></a></td><td>Renames one of your knowledge bases, or changes its privacy.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/delete_knowledge_base"><code>delete_knowledge_base</code></a></td><td>Deletes one of your knowledge bases.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/list_knowledge_bases"><code>list_knowledge_bases</code></a></td><td>Your knowledge bases, each with its id.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/create_knowledge_base"><code>create_knowledge_base</code></a></td><td>Makes a knowledge base, private unless you say otherwise.</td><td>Yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/update_knowledge_base"><code>update_knowledge_base</code></a></td><td>Changes a knowledge base’s name, description or privacy.</td><td>Yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/delete_knowledge_base"><code>delete_knowledge_base</code></a></td><td>Deletes one of your knowledge bases and takes it off your agents.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/add_text_to_knowledge"><code>add_text_to_knowledge</code></a></td><td>Adds text to one of your knowledge bases.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_kb_content"><code>get_kb_content</code></a></td><td>The text kept in one knowledge base.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_kb_content"><code>get_kb_content</code></a></td><td>The texts kept in one knowledge base, each with its id.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/remove_text_from_knowledge"><code>remove_text_from_knowledge</code></a></td><td>Takes one text out of one of your knowledge bases.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/get_all_knowledge"><code>get_all_knowledge</code></a></td><td>The text of all your knowledge bases.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/search_knowledge"><code>search_knowledge</code></a></td><td>Finds the passages of your knowledge that match.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/search_knowledge_graph"><code>search_knowledge_graph</code></a></td><td>Finds passages of your knowledge, with how each connects to agents and owners.</td><td>No</td></tr>
           </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="list_knowledge_bases" data-module="knowledge"><h3><span class="method mcp">MCP</span> list_knowledge_bases</h3><p>Your knowledge bases.</p>
+      <section class="api-endpoint" data-anchor="list_knowledge_bases" data-module="knowledge"><h3><span class="method mcp">MCP</span> list_knowledge_bases</h3><p>Your knowledge bases, each with its privacy and its <code>id</code>, which the other tools take.</p>
         <h4>Input</h4>
         <p>None.</p>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: one line a base, with its name, privacy and id.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> create_knowledge_base</h3><p>Makes a knowledge base.</p>
+      <section class="api-endpoint" data-anchor="create_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> create_knowledge_base</h3><p>Makes a knowledge base, as <a href="#http-chat/knowledge-make"><code>POST /v1/knowledge</code></a> does: private unless you say otherwise, and who may read it is set at once. You may keep up to 200. In the Kiduna app, Ki also attaches it to the agent you are talking to when that agent is yours. To use it with one of your agents, assign it to the agent: <a href="#tools/change_agent_part"><code>change_agent_part</code></a>, part <code>wisdom</code>.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td><code>name</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>privacy</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>1 to 120 characters.</td></tr>
+            <tr><td><code>privacy</code></td><td>string</td><td>No</td><td><code>public</code>: anyone may read it. <code>private</code>: only you read it; others may find its name. <code>secret</code> or <code>personal</code>: only you. Default <code>private</code>.</td></tr>
+            <tr><td><code>description</code></td><td>string</td><td>No</td><td>What it holds, up to 1,000 characters.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: its name, privacy and <code>id</code>, and the agent it was attached to, or that it is not attached to any agent yet. A refusal starts <code>Failed:</code>.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> update_knowledge_base</h3><p>Renames one of your knowledge bases, or changes its privacy.</p>
+      <section class="api-endpoint" data-anchor="update_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> update_knowledge_base</h3><p>Changes one of your knowledge bases, as <a href="#http-chat/knowledge-change"><code>PATCH /v1/knowledge/{kb_id}</code></a> does. Give only what changes. A new privacy decides who may read it from then on.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>name</code></td><td>string</td><td>No</td><td></td></tr>
-            <tr><td><code>privacy</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td>Its <code>id</code>, from <code>list_knowledge_bases</code>.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>No</td><td>1 to 120 characters.</td></tr>
+            <tr><td><code>privacy</code></td><td>string</td><td>No</td><td><code>public</code>, <code>private</code>, <code>secret</code> or <code>personal</code>.</td></tr>
+            <tr><td><code>description</code></td><td>string</td><td>No</td><td>What it holds; empty words remove it.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: what changed. A refusal starts <code>Failed:</code>, such as for a privacy that is not one of the four.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
-      <section class="api-endpoint" data-anchor="delete_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> delete_knowledge_base</h3><p>Deletes one of your knowledge bases.</p>
+      <section class="api-endpoint" data-anchor="delete_knowledge_base" data-module="knowledge"><h3><span class="method mcp">MCP</span> delete_knowledge_base</h3><p>Deletes one of your knowledge bases with every text in it, and takes it off each of your agents that used it, as <a href="#http-chat/knowledge-delete"><code>DELETE /v1/knowledge/{kb_id}</code></a> does. It cannot be undone. Without <code>confirmed</code> it only asks.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td>Its <code>id</code>.</td></tr>
+            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td><code>yes</code>, only after the person said yes.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: what was deleted, and which agents no longer use it.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
-      <section class="api-endpoint" data-anchor="add_text_to_knowledge" data-module="knowledge"><h3><span class="method mcp">MCP</span> add_text_to_knowledge</h3><p>Adds text to one of your knowledge bases.</p>
+      <section class="api-endpoint" data-anchor="add_text_to_knowledge" data-module="knowledge"><h3><span class="method mcp">MCP</span> add_text_to_knowledge</h3><p>Adds a text to one of your knowledge bases. It is cut into passages and can be searched at once by the agents that use the base.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>content</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>name</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td>The base’s <code>id</code>.</td></tr>
+            <tr><td><code>content</code></td><td>string</td><td>Yes</td><td>The text.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>No</td><td>Its title.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: how many passages were made, and the text’s id, to take it out again.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_kb_content" data-module="knowledge"><h3><span class="method mcp">MCP</span> get_kb_content</h3><p>The text kept in one knowledge base.</p>
+      <section class="api-endpoint" data-anchor="get_kb_content" data-module="knowledge"><h3><span class="method mcp">MCP</span> get_kb_content</h3><p>The texts kept in one of your knowledge bases, found by its name, each with its id and how many passages it has.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
-            <tr><td><code>kb_name</code></td><td>string</td><td>Yes</td><td></td></tr>
+            <tr><td><code>kb_name</code></td><td>string</td><td>Yes</td><td>The base’s name, or a part of it.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
+        <p>Text: the base’s id, then one line a text.</p>
+        <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
+      <section class="api-endpoint" data-anchor="remove_text_from_knowledge" data-module="knowledge"><h3><span class="method mcp">MCP</span> remove_text_from_knowledge</h3><p>Takes one text out of one of your knowledge bases, with its passages, as <a href="#http-chat/knowledge-text-remove"><code>DELETE /v1/knowledge/{kb_id}/texts/{item_id}</code></a> does. Without <code>confirmed</code> it only asks.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>kb_id</code></td><td>string</td><td>Yes</td><td>The base’s <code>id</code>.</td></tr>
+            <tr><td><code>item_id</code></td><td>string</td><td>Yes</td><td>The text’s id, from <code>get_kb_content</code> or <code>add_text_to_knowledge</code>.</td></tr>
+            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td><code>yes</code>, only after the person said yes.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text: what was taken out.</p>
         <p class="tool-back"><a href="#tools/knowledge">↑ All Knowledge tools</a></p></section>
       <section class="api-endpoint" data-anchor="get_all_knowledge" data-module="knowledge"><h3><span class="method mcp">MCP</span> get_all_knowledge</h3><p>The text of all your knowledge bases.</p>
         <h4>Input</h4>

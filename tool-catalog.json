@@ -554,22 +554,6 @@
    ]
   },
   {
-   "name": "get_duna_treasury",
-   "title": "A DUNA’s treasury balance, in dollars.",
-   "module": "DUNAs",
-   "module_key": "dunas",
-   "changes": "No",
-   "description": "A DUNA’s treasury balance, in dollars.",
-   "inputs": [
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": true,
-     "about": "The DUNA’s id."
-    }
-   ]
-  },
-  {
    "name": "get_duna_agent_parts",
    "title": "What your DUNA’s Guide or Scout uses, part by part, and what may be assigned.",
    "module": "Guides & Scouts",
@@ -3980,82 +3964,94 @@
   },
   {
    "name": "list_knowledge_bases",
-   "title": "Your knowledge bases.",
+   "title": "Your knowledge bases, each with its id.",
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "No",
-   "description": "Your knowledge bases.",
+   "description": "Your knowledge bases, each with its privacy and its id, which the other tools take.",
    "inputs": []
   },
   {
    "name": "create_knowledge_base",
-   "title": "Makes a knowledge base.",
+   "title": "Makes a knowledge base, private unless you say otherwise.",
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "Yes",
-   "description": "Makes a knowledge base.",
+   "description": "Makes a knowledge base, as POST /v1/knowledge does: private unless you say otherwise, and who may read it is set at once. You may keep up to 200. In the Kiduna app, Ki also attaches it to the agent you are talking to when that agent is yours. To use it with one of your agents, assign it to the agent: change_agent_part, part wisdom.",
    "inputs": [
     {
      "name": "name",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "1 to 120 characters."
     },
     {
      "name": "privacy",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "public: anyone may read it. private: only you read it; others may find its name. secret or personal: only you. Default private."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "about": "What it holds, up to 1,000 characters."
     }
    ]
   },
   {
    "name": "update_knowledge_base",
-   "title": "Renames one of your knowledge bases, or changes its privacy.",
+   "title": "Changes a knowledge base’s name, description or privacy.",
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "Yes",
-   "description": "Renames one of your knowledge bases, or changes its privacy.",
+   "description": "Changes one of your knowledge bases, as PATCH /v1/knowledge/{kb_id} does. Give only what changes. A new privacy decides who may read it from then on.",
    "inputs": [
     {
      "name": "kb_id",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "Its id, from list_knowledge_bases."
     },
     {
      "name": "name",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "1 to 120 characters."
     },
     {
      "name": "privacy",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "public, private, secret or personal."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "about": "What it holds; empty words remove it."
     }
    ]
   },
   {
    "name": "delete_knowledge_base",
-   "title": "Deletes one of your knowledge bases.",
+   "title": "Deletes one of your knowledge bases and takes it off your agents.",
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "Yes, after a yes",
-   "description": "Deletes one of your knowledge bases.",
+   "description": "Deletes one of your knowledge bases with every text in it, and takes it off each of your agents that used it, as DELETE /v1/knowledge/{kb_id} does. It cannot be undone. Without confirmed it only asks.",
    "inputs": [
     {
      "name": "kb_id",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "Its id."
     },
     {
      "name": "confirmed",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "yes, only after the person said yes."
     }
    ]
   },
@@ -4065,41 +4061,69 @@
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "Yes",
-   "description": "Adds text to one of your knowledge bases.",
+   "description": "Adds a text to one of your knowledge bases. It is cut into passages and can be searched at once by the agents that use the base.",
    "inputs": [
     {
      "name": "kb_id",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "The base’s id."
     },
     {
      "name": "content",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "The text."
     },
     {
      "name": "name",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "Its title."
     }
    ]
   },
   {
    "name": "get_kb_content",
-   "title": "The text kept in one knowledge base.",
+   "title": "The texts kept in one knowledge base, each with its id.",
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "No",
-   "description": "The text kept in one knowledge base.",
+   "description": "The texts kept in one of your knowledge bases, found by its name, each with its id and how many passages it has.",
    "inputs": [
     {
      "name": "kb_name",
      "type": "string",
      "required": true,
-     "about": ""
+     "about": "The base’s name, or a part of it."
+    }
+   ]
+  },
+  {
+   "name": "remove_text_from_knowledge",
+   "title": "Takes one text out of one of your knowledge bases.",
+   "module": "Knowledge",
+   "module_key": "knowledge",
+   "changes": "Yes, after a yes",
+   "description": "Takes one text out of one of your knowledge bases, with its passages, as DELETE /v1/knowledge/{kb_id}/texts/{item_id} does. Without confirmed it only asks.",
+   "inputs": [
+    {
+     "name": "kb_id",
+     "type": "string",
+     "required": true,
+     "about": "The base’s id."
+    },
+    {
+     "name": "item_id",
+     "type": "string",
+     "required": true,
+     "about": "The text’s id, from get_kb_content or add_text_to_knowledge."
+    },
+    {
+     "name": "confirmed",
+     "type": "string",
+     "required": false,
+     "about": "yes, only after the person said yes."
     }
    ]
   },

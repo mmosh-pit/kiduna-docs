@@ -22,8 +22,8 @@ tools without it.
 
 ## Their places
 
-- A **Realm** is an 8×8 board run by its Catalyst, with its own Ranger. **Genesis** is the Realm everyone starts in,
-  and it holds every place that is in no other Realm.
+- A **Realm** is one Ranger with one or more Organizations, run by its Catalyst, with its world JSON. **Genesis** is
+  the Realm everyone starts in, and it holds every Organization that is in no other Realm.
 - An **Organization** has its Guide and its Scouts. A **Field** has its Sage, and its Sparks.
 - Read before you change: `list_worlds` and `get_world` for Realms; `list_my_dunas` and `get_duna_details` for
   Organizations; `get_duna_guide` and `get_duna_scout` for their helpers.

@@ -10,7 +10,7 @@ tools without it.
 ## The key
 
 - Never print the Kiduna API key, show it, log it, or write it into a project file or a commit.
-- If a tool answers 401, the key is missing, expired or replaced. Ask the person to make a new prompt on kipp.now.
+- If a tool answers 401, the key is missing, expired or replaced. Ask the person to make a new prompt in the Console (in Kipp, tap Studio: Activation prompt, or Genesis prompt for the Genesis Catalyst).
   Never ask them for the key.
 
 ## A change needs a yes

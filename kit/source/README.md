@@ -5,8 +5,9 @@ Scouts, and Kipp's other tools.
 
 ## How it gets here
 
-You don't install it by hand. On kipp.now, sign in and press **Make my prompt**, then paste the prompt into Claude
-Code or Codex. The prompt:
+You don't install it by hand. In Kipp, tap **Studio**: the **Console** opens on the website, already signed in.
+Choose **Activation prompt** (the Genesis Catalyst sees **Genesis prompt** there). Press **Make my prompt**, copy or
+download it, and paste it into Claude Code or Codex. The prompt:
 
 1. trades a one-time activation code for your Kiduna API key and keeps the key in the agent's own MCP settings, so
    you never see or paste the key;

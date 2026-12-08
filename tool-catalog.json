@@ -937,7 +937,7 @@
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "No",
-   "description": "What the Organization’s Guide or Scout uses in each of its six parts: each item, whether it comes from its own kit or was assigned, whether it is on, and the actions each part takes. Name one part to see what may be assigned to it. Only the Organization’s Catalyst.",
+   "description": "What the Organization’s Guide or Scout uses in each of its six parts: each item, whether it comes from its own kit or was assigned, whether it is on, and the actions each part takes. Name one part to see which of your own items may be assigned to it: only what is yours is offered. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",

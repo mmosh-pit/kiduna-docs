@@ -801,11 +801,48 @@ menuButton.addEventListener('click', () => {
   const isOpen = sidebar.classList.toggle('open');
   menuButton.setAttribute('aria-expanded', String(isOpen));
 });
-search.addEventListener('input', () => {
-  const query = search.value.trim().toLowerCase();
-  navLinks.forEach((link) => { link.hidden = query && !link.textContent.toLowerCase().includes(query); });
+const searchStatus = document.querySelector('#doc-search-status');
+const navSections = [...document.querySelectorAll('.docs-nav > section')];
+function filterDocNavigation() {
+  const words = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  let matches = 0;
+  navLinks.forEach((link) => {
+    const title = link.textContent.toLocaleLowerCase();
+    link.hidden = !words.every((word) => title.includes(word));
+    if (!link.hidden) matches += 1;
+  });
+  navSections.forEach((section) => {
+    section.hidden = ![...section.querySelectorAll('[data-page]')].some((link) => !link.hidden);
+  });
+  searchStatus.hidden = !words.length;
+  searchStatus.textContent = !words.length ? '' : matches
+    ? `${matches} navigation result${matches === 1 ? '' : 's'}`
+    : 'No matching pages. Try another term or clear the search.';
+}
+search.addEventListener('input', filterDocNavigation);
+search.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    search.value = '';
+    filterDocNavigation();
+  } else if (event.key === 'Enter' && search.value.trim()) {
+    const firstMatch = navLinks.find((link) => !link.hidden);
+    if (firstMatch) {
+      event.preventDefault();
+      firstMatch.click();
+      article.focus();
+    }
+  }
 });
 window.addEventListener('keydown', (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); search.focus(); }
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    sidebar.classList.add('open');
+    menuButton.setAttribute('aria-expanded', 'true');
+    search.focus();
+    search.select();
+    search.scrollIntoView({ block: 'nearest' });
+  }
 });
+filterDocNavigation();
 navigate();

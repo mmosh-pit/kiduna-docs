@@ -6,7 +6,7 @@
     <meta name="description" content="Developer documentation for Kiduna integrations." />
     <title>Kiduna Developers</title>
     <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css?v=20261207-environment-layout" />
+    <link rel="stylesheet" href="styles.css?v=20261208-public" />
   </head>
   <body>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -34,9 +34,10 @@
         </div>
         <label class="search-box" for="doc-search">
           <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg></span>
-          <input id="doc-search" type="search" placeholder="Search docs…" autocomplete="off" />
-          <kbd>⌘ K</kbd>
+          <input id="doc-search" aria-label="Search documentation navigation" aria-describedby="doc-search-status" type="search" placeholder="Search docs…" autocomplete="off" />
+          <kbd>Ctrl/⌘ K</kbd>
         </label>
+        <p id="doc-search-status" class="doc-search-status" role="status" hidden></p>
         <nav class="docs-nav" aria-label="Documentation">
           <section>
             <p>GETTING STARTED</p>

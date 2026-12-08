@@ -8,7 +8,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "No",
-   "description": "The Realms on your Map, yours first: each with its id, name, privacy, whether it is yours and yours to change, its Ranger, and how many Organizations and Fields it holds. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every place not moved elsewhere.",
+   "description": "The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations and Fields it holds. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every place not moved elsewhere.",
    "inputs": []
   },
   {
@@ -17,7 +17,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "No",
-   "description": "One Realm: its words, its Ranger, its 8×8 board (64 tiles, each with a ground and at most one thing: an Organization, a Field, a portal, a landmark or the arrival), its Organizations and Fields, and its portals. A Realm that is not public shows its board only to its Catalyst.",
+   "description": "One Realm: its words, its Ranger, its 8×8 board (64 tiles, each with a ground and at most one thing: an Organization, a Field, a portal, a landmark or the arrival), its Organizations and Fields, and its portals.",
    "inputs": [
     {
      "name": "world",
@@ -42,7 +42,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Makes a new Realm. You become its Catalyst, Kiduna makes its Ranger, and its board starts with the arrival on tile (3, 4). It needs the same stake as making an Organization.",
+   "description": "Makes a new Realm, a new world in Kipp. Every Realm is public for now. You become its Catalyst, Kiduna makes its Ranger, and its board starts with the arrival on tile (3, 4). It needs the same stake as making an Organization.",
    "inputs": [
     {
      "name": "name",
@@ -55,12 +55,6 @@
      "type": "string",
      "required": false,
      "about": "What the Realm is for."
-    },
-    {
-     "name": "visibility",
-     "type": "string",
-     "required": false,
-     "about": "public (on everyone’s Map; the default), private (its name on the Map, its inside for its Catalyst), secret or personal (seen by its Catalyst only)."
     },
     {
      "name": "ground",
@@ -84,11 +78,11 @@
   },
   {
    "name": "update_world",
-   "title": "Changes a Realm’s name, description, privacy or ground. Its Catalyst only.",
+   "title": "Changes a Realm’s name, description or ground. Its Catalyst only.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Changes a Realm’s name, description, privacy or ground. Only its Catalyst can. The Genesis Realm stays public. When its name or description changes, Kiduna renews its Ranger’s words.",
+   "description": "Changes a Realm’s name, description or ground. Only its Catalyst can. Every Realm stays public for now. When its name or description changes, Kiduna renews its Ranger’s words.",
    "inputs": [
     {
      "name": "world",
@@ -107,12 +101,6 @@
      "type": "string",
      "required": false,
      "about": "A new description."
-    },
-    {
-     "name": "visibility",
-     "type": "string",
-     "required": false,
-     "about": "public, private, secret or personal."
     },
     {
      "name": "ground",

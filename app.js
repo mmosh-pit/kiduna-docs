@@ -1,7 +1,7 @@
 const pages = {
   overview: { title: 'Overview', headings: ['Choose the right interface'] },
-  'start-here': { title: 'Start here', headings: ['Bring Kipp into your coding agent', 'The Kipp kit', 'Try these first'] },
-  'quickstart-guide': { title: 'Quickstart', headings: ['Sign in to Kiduna', 'Create and save your API key', 'Choose your connection', 'Send your first API request', 'If the request does not work', 'What would you like to do next?'] },
+  'start-here': { title: 'Start here', headings: ['Two prompts', 'Bring Kipp into your coding agent', 'Realms, portals and entering', 'The Kipp kit', 'Try these first'] },
+  'quickstart-guide': { title: 'Quickstart', headings: ['Before you begin', 'Create your account and sign in', 'Purchase access', 'Get your activation prompt', 'Make your first Realm'] },
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP API', headings: ['All endpoints', 'Every request', 'GET /v1/me', 'GET /v1/capabilities', 'GET /v1/agents', 'POST /v1/agents/{agent_id}/chat', 'POST /v1/chat', 'GET /v1/skills', 'GET /v1/skills/{skill_id}'] },
   'websocket-chat': { title: 'WebSocket chat', headings: ['Connect and sign in', 'Messages you send', 'Messages you receive', 'Errors', 'Example'] },
@@ -209,7 +209,7 @@ async function bindToolCatalog() {
   const root = document.querySelector('#tool-catalog');
   if (!root) return;
   try {
-    const response = await fetch('tool-catalog.json?v=20261208', { cache: 'no-store' });
+    const response = await fetch('tool-catalog.json?v=20261208-public', { cache: 'no-store' });
     if (!response.ok) throw new Error(`catalog request failed (${response.status})`);
     const catalog = await response.json();
     const tools = Array.isArray(catalog.tools) ? catalog.tools : [];

@@ -3056,14 +3056,6 @@ socket.onmessage = (event) =&gt; {
             <tr><td><a class="api-link" href="#tools/list_alliance_members"><code>list_alliance_members</code></a></td><td>An Alliance’s members and their roles.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/update_alliance_member_role"><code>update_alliance_member_role</code></a></td><td>Changes a member’s role in an Alliance.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/remove_alliance_member"><code>remove_alliance_member</code></a></td><td>Removes a member from an Alliance.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/search_alliance_invitees"><code>search_alliance_invitees</code></a></td><td>Finds people to invite, by name, handle or email.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/create_alliance_invitation"><code>create_alliance_invitation</code></a></td><td>Invites a person to an Alliance, with a role and an end date.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_alliance_invitations"><code>list_alliance_invitations</code></a></td><td>An Alliance’s invitations and where each stands.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_pending_alliance_invitations"><code>list_pending_alliance_invitations</code></a></td><td>The Alliance invitations waiting for you.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_alliance_invitation"><code>get_alliance_invitation</code></a></td><td>Shows an Alliance invitation before you accept it.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/accept_alliance_invitation"><code>accept_alliance_invitation</code></a></td><td>Accepts an Alliance invitation.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/resend_alliance_invitation"><code>resend_alliance_invitation</code></a></td><td>Sends a waiting invitation again.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/revoke_alliance_invitation"><code>revoke_alliance_invitation</code></a></td><td>Takes back a waiting invitation.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/list_alliance_proposals"><code>list_alliance_proposals</code></a></td><td>An Alliance’s proposals.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/get_alliance_proposal"><code>get_alliance_proposal</code></a></td><td>One Alliance proposal and where its vote stands.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/get_alliance_proposal_history"><code>get_alliance_proposal_history</code></a></td><td>What happened to an Alliance proposal, step by step.</td><td>No</td></tr>
@@ -3188,83 +3180,6 @@ socket.onmessage = (event) =&gt; {
           <tbody>
             <tr><td><code>alliance_id</code></td><td>string</td><td>Yes</td><td></td></tr>
             <tr><td><code>member_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="search_alliance_invitees" data-module="alliances"><h3><span class="method mcp">MCP</span> search_alliance_invitees</h3><p>Finds people to invite, by name, handle or email.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>query_json</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_alliance_invitation" data-module="alliances"><h3><span class="method mcp">MCP</span> create_alliance_invitation</h3><p>Invites a person to an Alliance, with a role and an end date.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>alliance_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>payload_json</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_alliance_invitations" data-module="alliances"><h3><span class="method mcp">MCP</span> list_alliance_invitations</h3><p>An Alliance’s invitations and where each stands.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>alliance_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_pending_alliance_invitations" data-module="alliances"><h3><span class="method mcp">MCP</span> list_pending_alliance_invitations</h3><p>The Alliance invitations waiting for you.</p>
-        <h4>Input</h4>
-        <p>None.</p>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_alliance_invitation" data-module="alliances"><h3><span class="method mcp">MCP</span> get_alliance_invitation</h3><p>Shows an Alliance invitation before you accept it.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="accept_alliance_invitation" data-module="alliances"><h3><span class="method mcp">MCP</span> accept_alliance_invitation</h3><p>Accepts an Alliance invitation.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="resend_alliance_invitation" data-module="alliances"><h3><span class="method mcp">MCP</span> resend_alliance_invitation</h3><p>Sends a waiting invitation again.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>invitation_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/alliances">↑ All Alliances tools</a></p></section>
-      <section class="api-endpoint" data-anchor="revoke_alliance_invitation" data-module="alliances"><h3><span class="method mcp">MCP</span> revoke_alliance_invitation</h3><p>Takes back a waiting invitation.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>invitation_id</code></td><td>string</td><td>Yes</td><td></td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
@@ -4518,14 +4433,9 @@ socket.onmessage = (event) =&gt; {
             <tr><td><a class="api-link" href="#tools/check_handle"><code>check_handle</code></a></td><td>Whether a realm group handle is free.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/create_realm"><code>create_realm</code></a></td><td>Makes a realm group.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/update_realm"><code>update_realm</code></a></td><td>Changes a realm group.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/join_realm"><code>join_realm</code></a></td><td>Joins a realm group with an invitation code.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/add_realm_member"><code>add_realm_member</code></a></td><td>Adds a member to a realm group.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/update_realm_member"><code>update_realm_member</code></a></td><td>Changes a member’s role in a realm group.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/remove_realm_member"><code>remove_realm_member</code></a></td><td>Removes a member from a realm group.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/create_invite"><code>create_invite</code></a></td><td>Makes an invitation code for a realm group.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/list_invites"><code>list_invites</code></a></td><td>A realm group’s invitation codes.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/preview_invite"><code>preview_invite</code></a></td><td>Shows what an invitation code is for.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/revoke_invite"><code>revoke_invite</code></a></td><td>Takes back an invitation code.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/get_gravity"><code>get_gravity</code></a></td><td>The gravity of each realm group you are in.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/set_gravity"><code>set_gravity</code></a></td><td>Sets how much of a realm group you see: its gravity, pinned or hidden.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/remove_gravity"><code>remove_gravity</code></a></td><td>Removes your gravity setting for a realm group.</td><td>Yes</td></tr>
@@ -4622,16 +4532,6 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
-      <section class="api-endpoint" data-anchor="join_realm" data-module="realm-groups"><h3><span class="method mcp">MCP</span> join_realm</h3><p>Joins a realm group with an invitation code.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td>The invitation code (e.g., &quot;RLM-A3Kx9M&quot;)</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
       <section class="api-endpoint" data-anchor="add_realm_member" data-module="realm-groups"><h3><span class="method mcp">MCP</span> add_realm_member</h3><p>Adds a member to a realm group.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
@@ -4664,54 +4564,6 @@ socket.onmessage = (event) =&gt; {
             <tr><td><code>realm_id</code></td><td>string</td><td>Yes</td><td></td></tr>
             <tr><td><code>member_id</code></td><td>string</td><td>Yes</td><td></td></tr>
             <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td></td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_invite" data-module="realm-groups"><h3><span class="method mcp">MCP</span> create_invite</h3><p>Makes an invitation code for a realm group.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>role</code></td><td>string</td><td>Yes</td><td>MUST be one of: &quot;guest&quot;, &quot;member&quot;, &quot;sponsor&quot;, &quot;organizer&quot;, &quot;creator&quot;, &quot;builder&quot;, &quot;luminary&quot;, &quot;mage&quot;, &quot;catalyst&quot; (required, no other values allowed)</td></tr>
-            <tr><td><code>max_uses</code></td><td>integer</td><td>Yes</td><td>How many people can use this code (required, must be &gt; 0)</td></tr>
-            <tr><td><code>expires_in</code></td><td>string</td><td>Yes</td><td>When the code expires — &quot;1 hour&quot;, &quot;24 hours&quot;, &quot;7 days&quot;, &quot;30 days&quot; (required)</td></tr>
-            <tr><td><code>realm_id</code></td><td>string</td><td>No</td><td>The realm ID (optional — auto-uses current realm if not provided)</td></tr>
-            <tr><td><code>kiduna_per_person</code></td><td>number</td><td>No</td><td>KI tokens to sponsor per person. 0 or omit for no sponsorship (optional)</td></tr>
-            <tr><td><code>label</code></td><td>string</td><td>No</td><td>Purpose or description (optional, e.g., &quot;Team onboarding&quot;)</td></tr>
-            <tr><td><code>invited_name</code></td><td>string</td><td>No</td><td>Name of the person being invited (optional)</td></tr>
-            <tr><td><code>invited_email</code></td><td>string</td><td>No</td><td>Email of the person being invited (optional)</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
-      <section class="api-endpoint" data-anchor="list_invites" data-module="realm-groups"><h3><span class="method mcp">MCP</span> list_invites</h3><p>A realm group’s invitation codes.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>realm_id</code></td><td>string</td><td>No</td><td>The realm ID (optional — auto-uses current realm if not provided)</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
-      <section class="api-endpoint" data-anchor="preview_invite" data-module="realm-groups"><h3><span class="method mcp">MCP</span> preview_invite</h3><p>Shows what an invitation code is for.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>code</code></td><td>string</td><td>Yes</td><td>The invitation code (e.g., &quot;RLM-A3Kx9M&quot;)</td></tr>
-          </tbody></table></div>
-        <h4>Output</h4>
-        <p>Text, as the rules at the top say.</p>
-        <p class="tool-back"><a href="#tools/realm-groups">↑ All Realm groups tools</a></p></section>
-      <section class="api-endpoint" data-anchor="revoke_invite" data-module="realm-groups"><h3><span class="method mcp">MCP</span> revoke_invite</h3><p>Takes back an invitation code.</p>
-        <h4>Input</h4>
-        <div class="api-table-wrap"><table class="api-table">
-          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
-          <tbody>
-            <tr><td><code>invite_code</code></td><td>string</td><td>Yes</td><td>The invite code to revoke (e.g., &quot;RLM-A3Kx9M&quot;)</td></tr>
-            <tr><td><code>realm_id</code></td><td>string</td><td>No</td><td>The realm ID (optional — auto-resolved from invite code or context)</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>

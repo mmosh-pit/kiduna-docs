@@ -54,6 +54,9 @@ STOP = {
 }
 # Worth a look, but not a reason to stop.
 LOOK = {"a local address": re.compile(r"https?://(?:localhost|127\.0\.0\.1)\b")}
+# Invitation commands are paused from Ki/MCP and must not be published as a
+# public skill.  Keep the source package intact for internal history.
+HIDDEN_PUBLIC_SKILLS = {"invitations-and-membership"}
 
 
 def one_line(value: object, limit: int = SUMMARY_MAX) -> str:
@@ -157,6 +160,8 @@ async def build(out: Path) -> int:
             detail = await cloud_agents.detail(db, agent["id"])
             for skill in (detail.get("parts") or {}).get("skills") or []:
                 name = str(skill.get("name") or "")
+                if name in HIDDEN_PUBLIC_SKILLS:
+                    continue
                 if agent["type"] == "sage":
                     short = name.split(":")[-1]
                     realm = pub.get("realm", "")

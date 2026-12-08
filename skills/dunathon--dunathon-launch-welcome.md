@@ -15,7 +15,7 @@ Use for the corresponding explicit request or authorized Dunathon workflow with 
 Permitted arrival context, original request, real admission and welcome ledger.
 
 ## Steps
-1. Respect an explicit Scout/Kimega destination; continue Ki’s welcome without another interview. Returning members resume.
+1. Respect an explicit Scout/Kimega destination; continue Kipp’s welcome without another interview. Returning members resume.
 
 2. Explain the theme and broader contribution opportunities with known interests only. Exploration is available before Alliance participation.
 

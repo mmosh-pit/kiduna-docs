@@ -11,7 +11,7 @@ Use when Independent merchant requests this specific result; do not use for unre
 2. Apply the method: Separate basic listing participation from optional analytics, inventory support, storefront setup and training bundles. Show recurring total, scope, cancellation date and export rights before provider checkout. Record service delivery and support capacity, distinguish subscriptions from seller transaction fees, and avoid pay-to-rank quality claims. A cancelled service keeps legally required transaction records while turning off unnecessary data ingestion.
 3. Produce prepare subscription value comparison with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record renewal or cancellation draft to Merchant services reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No hidden renewal, guaranteed sales or assumed member discount. Fees remain proposals until adopted.
 

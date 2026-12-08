@@ -5,7 +5,7 @@ description: Turn reviewed meeting decisions into scoped follow-up drafts using 
 # Prepare meeting follow-up Actions
 
 ## Purpose
-Turn reviewed meeting decisions into scoped follow-up drafts using existing Action templates and approved recipients. Adapt the original Ki Kit method to the host's actual tools and authority.
+Turn reviewed meeting decisions into scoped follow-up drafts using existing Action templates and approved recipients. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - meeting follow ups

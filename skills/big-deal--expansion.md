@@ -11,7 +11,7 @@ Use when Market researcher and local coordinator requests this specific result; 
 2. Apply the method: Rank candidate US communities by seller density, reuse demand, pickup safety, accessible transport, local organizers, counsel and support capacity; Seattle is only a source suggestion, Berlin requires a separate EU review. Test value through consented interviews and matched listing cohorts before paid acquisition. Report CAC including labor and retention by cohort. Cross-border gates include consumer law, tax/VAT, customs, prohibited goods, privacy transfer, language support and returns economics.
 3. Produce prepare market experiment and regional scorecard with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record expansion go or hold recommendation to Market methods reviewer and local counsel; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No scraping private catalogs, paid ads, contact campaign, foreign launch or partnership is authorized by this plan.
 

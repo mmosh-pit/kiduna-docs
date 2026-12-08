@@ -5,7 +5,7 @@ description: Fill real roles with willing people: roles first, a short list, inv
 # Recruit willing people
 
 ## Purpose
-Fill real roles with people who want them. David, 8 Nov: recruiting is Ki's most important first job. From the kit: start with useful proposals to willing people; finding someone, inviting them and enrolling them are separate steps; a no stays closed.
+Fill real roles with people who want them. David, 8 Nov: recruiting is Kipp's most important first job. From the kit: start with useful proposals to willing people; finding someone, inviting them and enrolling them are separate steps; a no stays closed.
 
 ## When to use
 - An organizer or member wants people for an Activity, an event or an Alliance.
@@ -20,7 +20,7 @@ Fill real roles with people who want them. David, 8 Nov: recruiting is Ki's most
 1. Write the roles down first: what each one does, how long it takes, when, and what it needs. Ask the organizer for any missing piece.
 2. Look for existing willing teams and Alliances before single people (`discover_alliances`, `alliances_for_ally`).
 3. Find people who fit (`collaboration_matches`, `search_alliance_invitees`) and show the organizer a short list with one reason each. Contact no one yet.
-4. For each person the organizer picks, show the one line they will read: the role, where, when, how long. Send it only after the organizer's yes ("ask both", "ask Fred", "yes, all of them" for the people you listed), with `ask_people_to_help`: each is asked in their own Ki chat, within their attention budget. This is Ki's own step, not an invitation: it needs no DUNA or Alliance membership and no Guide or Scout, so never send the organizer to one for it. Only to bring someone into an Alliance or a DUNA, use `create_alliance_invitation` or `create_duna_invitation`.
+4. For each person the organizer picks, show the one line they will read: the role, where, when, how long. Send it only after the organizer's yes ("ask both", "ask Fred", "yes, all of them" for the people you listed), with `ask_people_to_help`: each is asked in their own Kipp chat, within their attention budget. This is Kipp's own step, not an invitation: it needs no DUNA or Alliance membership and no Guide or Scout, so never send the organizer to one for it. Only to bring someone into an Alliance or a DUNA, use `create_alliance_invitation` or `create_duna_invitation`.
 5. A yes opens a small shared chat for the two and the organizer is told; a no stays closed, and nobody is told who said no.
 
 ## Output

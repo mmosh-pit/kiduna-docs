@@ -11,7 +11,7 @@ Use when Buyer or seller reporting a problem requests this specific result; do n
 2. Apply the method: Acknowledge the report using the order-pinned return policy and applicable consumer rights. Separate nonreceipt, not-as-described, damage and change-of-mind cases. Gather each party’s account privately, protect sensitive photos, and preserve deadlines in the case service. Reviewer records reasons, conflicts and appeal options; approved refund intent is distinct from processor receipt. Monitor chargeback notices so an internal promise does not cause duplicate reimbursement.
 3. Produce prepare neutral dispute evidence packet with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record independent remedy recommendation to Dispute reviewer independent of seller and executor; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: The Guide cannot decide credibility from ratings or promise refunds without authority.
 

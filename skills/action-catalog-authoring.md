@@ -5,7 +5,7 @@ description: Draft an atomic Action template against the existing work library, 
 # Prepare an Action template
 
 ## Purpose
-Draft an atomic Action template against the existing work library, with evidence and review requirements. Adapt the original Ki Kit method to the host's actual tools and authority.
+Draft an atomic Action template against the existing work library, with evidence and review requirements. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - author an action template

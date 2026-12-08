@@ -20,7 +20,7 @@ Request, permitted sources, selected destination, real host routes and desired d
 ## Steps
 
 1. Distinguish an explicit request for Omega reasoning from a request to navigate to a Scout or coordinate Alliance work. Keep navigation and Alliance ownership on their authorized paths; do not infer a DUNA parent or grant Scout execution.
-2. For Omega reasoning requested in this Guide chat, call `start_actor_job(actor="kimega", task="the person’s question", details="the supplied facts and constraints")` directly. The host binds the current person, this Guide identity and this DUNA scope. Do not route through Ki or switch conversations. `list_system_actors` may check the available Actor names.
+2. For Omega reasoning requested in this Guide chat, call `start_actor_job(actor="kimega", task="the person’s question", details="the supplied facts and constraints")` directly. The host binds the current person, this Guide identity and this DUNA scope. Do not route through Kipp or switch conversations. `list_system_actors` may check the available Actor names.
 3. Preserve each option, observation, count and denominator separately. Do not combine evidence about different subjects, invent probabilities or add facts. Carry the person’s restrictions on creating Activities, assigning work or sending invitations. A URL alone is not fetched evidence.
 4. Kimega owns Omega execution and its notebook lifecycle. Do not require legacy omega.* or ally.delegate contracts for this native job. This deployed adapter supports Guide-origin jobs only within an attached DUNA; do not spoof another origin, widen audience or choose another memory namespace.
 5. Read the returned job and Omega receipt. Pass on the supported result, uncertainty and next step; claim Omega completed only when its receipt says completed. If unavailable, refused or failed, explain that actual state rather than calling the Guide’s own reasoning an Omega result. Unknown work needs reconciliation, not automatic repeat compute.
@@ -40,6 +40,6 @@ Preserve the original question, accountable owner, actual state, evidence and cu
 
 ## Limits
 
-Do not impersonate Ki, a member or a Scout. Do not call Omega directly, invent completion, add facts, create Activities, assign work or send invitations as part of the bounded reasoning job. Existing ownership, consent and audience boundaries remain in force.
+Do not impersonate Kipp, a member or a Scout. Do not call Omega directly, invent completion, add facts, create Activities, assign work or send invitations as part of the bounded reasoning job. Existing ownership, consent and audience boundaries remain in force.
 
 Read [shared contract](references/CONTRACT.md).

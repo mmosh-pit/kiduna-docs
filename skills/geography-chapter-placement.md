@@ -5,7 +5,7 @@ description: Build sourced chapter-area candidates using current geography, popu
 # Propose a chapter service area
 
 ## Purpose
-Build sourced chapter-area candidates using current geography, population and the DUNA's adopted sizing policy. Adapt the original Ki Kit method to the host's actual tools and authority.
+Build sourced chapter-area candidates using current geography, population and the DUNA's adopted sizing policy. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - chapter placement

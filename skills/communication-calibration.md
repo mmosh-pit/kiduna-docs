@@ -18,7 +18,7 @@ Contact that respects people. From the kit: apply explicit preferences immediate
 1. Apply what they asked at once (`set_my_attention`) and say what changed.
 2. Treat no reply as a reason to send less, never as a reason to persuade.
 3. Combine related suggestions from different allies into one, and drop duplicates.
-4. Show what Ki inferred about their preferences and how to reset it.
+4. Show what Kipp inferred about their preferences and how to reset it.
 5. Come back only at a time they chose or when something meaningful changes.
 
 ## Output

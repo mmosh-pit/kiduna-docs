@@ -5,7 +5,7 @@ description: Resolve an existing chapter or prepare an Alliance proposal using a
 # Prepare an Alliance from an archetype
 
 ## Purpose
-Resolve an existing chapter or prepare an Alliance proposal using a pinned archetype and actual geography. Adapt the original Ki Kit method to the host's actual tools and authority.
+Resolve an existing chapter or prepare an Alliance proposal using a pinned archetype and actual geography. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - instantiate an alliance

@@ -5,7 +5,7 @@ description: Review a six-attribute change and prepare a versioned release hando
 # Prepare a component release
 
 ## Purpose
-Review a six-attribute change and prepare a versioned release handoff with tests, consumers and rollback details. Adapt the original Ki Kit method to the host's actual tools and authority.
+Review a six-attribute change and prepare a versioned release handoff with tests, consumers and rollback details. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - release a component

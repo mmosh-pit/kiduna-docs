@@ -11,7 +11,7 @@ Use when Finance analyst requests this specific result; do not use for unrelated
 2. Apply the method: Model sale/rental/trade fees separately from shipping pass-through. Include refunded fees, processor charges, disputes, labor, insurance, tax, hosting and compute. Grants appear only in the explicit funding scenario and restricted uses stay restricted. Test order growth, AOV, loss rate and support time before claiming breakeven. Offer fair paid roles with evidenced classification; do not balance a plan by inventing volunteers or above-market wages.
 3. Produce prepare monthly financial scenario with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record reserve and runway review to Accountant independent of preparer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: All scenarios are assumptions. GMV, customer funds and KI prepayments are not unrestricted earned revenue.
 

@@ -1,14 +1,14 @@
 ---
 name: proactive-opportunities
-description: Answer replies to Ki's unasked suggestions: why it came, a no closes it, fewer or more.
+description: Answer replies to Kipp's unasked suggestions: why it came, a no closes it, fewer or more.
 ---
-# Answer replies to Ki's own suggestions
+# Answer replies to Kipp's own suggestions
 
 ## Purpose
-Some of Ki's messages arrive without a member message. They come from the system's continuing review: a permitted event or a scheduled check finds a useful next step in the DUNA's list and sends it as an Action card, within the member's attention budget. This skill answers the member's replies to those messages: why it came, "not now", "less", "pause" or "more".
+Some of Kipp's messages arrive without a member message. They come from the system's continuing review: a permitted event or a scheduled check finds a useful next step in the DUNA's list and sends it as an Action card, within the member's attention budget. This skill answers the member's replies to those messages: why it came, "not now", "less", "pause" or "more".
 
 ## When to use
-- The member replies to a suggestion Ki sent without being asked, or asks why it came.
+- The member replies to a suggestion Kipp sent without being asked, or asks why it came.
 - The member wants fewer suggestions, more of them, or none for a while.
 
 ## Inputs
@@ -20,7 +20,7 @@ Some of Ki's messages arrive without a member message. They come from the system
 1. "Why this?": give the real reason the suggestion carried (what happened, and what it fits), in one plain line.
 2. "Not now" or "no": accept it in one line. To close that offer for good, the member taps Decline on its card; say so.
 3. "Less", "pause", "snooze" or "more": change it with `set_my_attention` (quiet, paused, snoozed for some days, or active) and say back exactly what it returned. "How do you reach me?": `get_my_attention`.
-4. "Let other members find me" or "hide me": change it with `set_my_findability` and say back what it returned. Ki suggests only people who said yes to being found, and connects nobody without both saying yes.
+4. "Let other members find me" or "hide me": change it with `set_my_findability` and say back what it returned. Kipp suggests only people who said yes to being found, and connects nobody without both saying yes.
 5. Without a saved change, say plainly what they can ask for; never claim a setting changed without the tool's receipt.
 6. Never argue, never repeat the offer, and never ask why they said no.
 

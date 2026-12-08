@@ -1,6 +1,7 @@
 const pages = {
   overview: { title: 'Overview', headings: ['Choose the right interface'] },
-  'quickstart-guide': { title: 'Quickstart', headings: ['Sign in to Kiduna', 'Create and save your API key', 'Choose your connection', 'Send your first API request', 'If the request does not work', 'What would you like to do next?'] },
+  'start-here': { title: 'Start here', headings: ['Two prompts', 'Bring Kipp into your coding agent', 'Realms, portals and entering', 'The Kipp kit', 'Try these first'] },
+  'quickstart-guide': { title: 'Quickstart', headings: ['Before you begin', 'Create your account and sign in', 'Purchase access', 'Get your activation prompt', 'Make your first Realm'] },
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP API', headings: ['All endpoints', 'Every request', 'GET /v1/me', 'GET /v1/capabilities', 'GET /v1/agents', 'POST /v1/agents/{agent_id}/chat', 'POST /v1/chat', 'GET /v1/skills', 'GET /v1/skills/{skill_id}'] },
   'websocket-chat': { title: 'WebSocket chat', headings: ['Connect and sign in', 'Messages you send', 'Messages you receive', 'Errors', 'Example'] },
@@ -74,7 +75,7 @@ function addKeyGuideJourney() {
   if (!testSection) return;
   const journey = document.createElement('section');
   journey.className = 'key-guide-journey';
-  journey.innerHTML = `<p class="eyebrow">CREATE AND SAVE FIRST</p><h3>Create your integration key</h3><p>Use a Kiduna integration key only from a server, a secure MCP client, or a secret manager. It is not a sign-in password and it must never be added to browser code, a mobile app, a repository, or a chat message.</p><div class="key-guide-steps"><div><span>1</span><h4>Open Settings</h4><p>Sign in to Kiduna. Open <strong>Settings</strong>, then find <strong>Global API access</strong>.</p></div><div><span>2</span><h4>Create the key</h4><p>Select <strong>Create integration API key</strong>. The current Settings flow requests a global key with a 30-day expiry and 30 requests per minute.</p></div><div><span>3</span><h4>Save it once</h4><p>Copy the secret immediately into a server-side secret manager or environment variable. Kiduna cannot show that same secret again.</p></div><div><span>4</span><h4>Test before release</h4><p>Call <code>GET /v1/me</code> from your server. A <code>200</code> response confirms the key is accepted.</p></div></div><div class="key-guide-facts"><div><strong>Global by design</strong><span>The Settings page creates one global integration key. It does not offer per-key scope or DUNA-restriction controls.</span></div><div><strong>Access is still checked</strong><span>API chat is answer-only. MCP tools still use the member’s current permissions, confirmations, and audit controls.</span></div><div><strong>One current key</strong><span>The current product flow supports one active or disabled key. Delete it before creating a separate replacement.</span></div></div><p class="key-guide-note"><strong>Important:</strong> If you lose the secret, select <strong>Recreate</strong>. If it may have been exposed, recreate it immediately rather than enabling or reusing it.</p>`;
+  journey.innerHTML = `<p class="eyebrow">CREATE AND SAVE FIRST</p><h3>Create your integration key</h3><p>Use a Kiduna integration key only from a server, a secure MCP client, or a secret manager. It is not a sign-in password and it must never be added to browser code, a mobile app, a repository, or a chat message.</p><div class="key-guide-steps"><div><span>1</span><h4>Open Settings</h4><p>Sign in to Kiduna. Open <strong>Settings</strong>, then find <strong>Global API access</strong>.</p></div><div><span>2</span><h4>Create the key</h4><p>Select <strong>Create integration API key</strong>. The current Settings flow requests a global key with a 30-day expiry and 30 requests per minute.</p></div><div><span>3</span><h4>Save it once</h4><p>Copy the secret immediately into a server-side secret manager or environment variable. Kiduna cannot show that same secret again.</p></div><div><span>4</span><h4>Test before release</h4><p>Call <code>GET /v1/me</code> from your server. A <code>200</code> response confirms the key is accepted.</p></div></div><div class="key-guide-facts"><div><strong>Global by design</strong><span>The Settings page creates one global integration key. It does not offer per-key scope or Organization-restriction controls.</span></div><div><strong>Access is still checked</strong><span>API chat is answer-only. MCP tools still use the member’s current permissions, confirmations, and audit controls.</span></div><div><strong>One current key</strong><span>The current product flow supports one active or disabled key. Delete it before creating a separate replacement.</span></div></div><p class="key-guide-note"><strong>Important:</strong> If you lose the secret, select <strong>Recreate</strong>. If it may have been exposed, recreate it immediately rather than enabling or reusing it.</p>`;
   testSection.before(journey);
 }
 
@@ -97,7 +98,7 @@ function correctScopeGuidance() {
   if (!scopeHeading) return;
   scopeHeading.textContent = 'Understand the current key permissions';
   const text = scopeHeading.nextElementSibling;
-  if (text) text.textContent = 'The current Kiduna Settings page creates a fixed global integration key; it does not let members choose individual scopes or DUNA restrictions. The backend still checks your current account access, tool permissions, confirmations, and audit controls for each operation.';
+  if (text) text.textContent = 'The current Kiduna Settings page creates a fixed global integration key; it does not let members choose individual scopes or Organization restrictions. The backend still checks your current account access, tool permissions, confirmations, and audit controls for each operation.';
 }
 
 article.addEventListener('click', (event) => {
@@ -105,7 +106,7 @@ article.addEventListener('click', (event) => {
   if (!image) return;
   openScreenshot(image);
 });
-// A link to the part already in the address (a tool's "↑ All DUNAs tools") scrolls there again.
+// A link to the part already in the address (a tool's "↑ All Organizations tools") scrolls there again.
 article.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="#"]');
   if (link && link.getAttribute('href') === location.hash) setTimeout(navigate, 0);
@@ -208,7 +209,7 @@ async function bindToolCatalog() {
   const root = document.querySelector('#tool-catalog');
   if (!root) return;
   try {
-    const response = await fetch('tool-catalog.json?v=20261207', { cache: 'no-store' });
+    const response = await fetch('tool-catalog.json?v=20261208-public', { cache: 'no-store' });
     if (!response.ok) throw new Error(`catalog request failed (${response.status})`);
     const catalog = await response.json();
     const tools = Array.isArray(catalog.tools) ? catalog.tools : [];
@@ -336,12 +337,12 @@ async function bindToolCatalog() {
 }
 
 // Skills (#skills): every skill Kiduna's own agents use, from skills-catalog.json, which
-// scripts/build_skills_directory.py writes from Ki's live data. #skills/<id> opens one skill as a page.
+// scripts/build_skills_directory.py writes from Kipp's live data. #skills/<id> opens one skill as a page.
 // A skill's text is Markdown, shown through text nodes only: nothing in a skill file becomes HTML.
 const SKILL_ID = /^[a-z0-9][a-z0-9._-]{0,150}$/;
-const SKILL_AGENT_TYPES = [['ki', 'Ki'], ['actor', 'System Actors'], ['guide', 'Guides'], ['scout', 'Scouts'], ['sage', 'Sages']];
-const SKILL_TYPE_WORDS = { ki: 'Ki', actor: 'System Actor', guide: 'Guide', scout: 'Scout', sage: 'Sage' };
-const SKILL_KINDS = [['core', 'Kiduna skills'], ['duna', 'DUNA kit skills'], ['realm', 'Realm skills (Sages)']];
+const SKILL_AGENT_TYPES = [['ki', 'Kipp'], ['actor', 'System Actors'], ['guide', 'Guides'], ['scout', 'Scouts'], ['sage', 'Sages'], ['ranger', 'Rangers']];
+const SKILL_TYPE_WORDS = { ki: 'Kipp', actor: 'System Actor', guide: 'Guide', scout: 'Scout', sage: 'Sage', ranger: 'Ranger' };
+const SKILL_KINDS = [['core', 'Kiduna skills'], ['duna', 'Organization kit skills'], ['realm', 'Field skills (Sages)']];
 let skillsCatalog = null;
 let skillsListHash = '#skills';
 
@@ -371,8 +372,8 @@ function skillOwner(skill, owners) {
 
 function skillKindTag(skill, owners) {
   const owner = skillOwner(skill, owners);
-  if (skill.group === 'duna') return owner ? `DUNA kit · ${owner}` : 'DUNA kit';
-  if (skill.group === 'realm') return owner ? `Realm · ${owner}` : 'Realm';
+  if (skill.group === 'duna') return owner ? `Organization kit · ${owner}` : 'Organization kit';
+  if (skill.group === 'realm') return owner ? `Field · ${owner}` : 'Field';
   return 'Kiduna';
 }
 
@@ -431,7 +432,7 @@ async function renderSkillList(params) {
   controls.className = 'tool-catalog-controls skill-catalog-controls';
   const searchSkills = document.createElement('input');
   searchSkills.type = 'search';
-  searchSkills.placeholder = 'Search skills by name, purpose, or DUNA…';
+  searchSkills.placeholder = 'Search skills by name, purpose, or Organization…';
   searchSkills.setAttribute('aria-label', 'Search skills');
   const agentSelect = document.createElement('select');
   agentSelect.setAttribute('aria-label', 'Show the skills of one agent');
@@ -555,8 +556,8 @@ async function renderSkillPage(id) {
     facts.append(box);
   };
   fact('Name', skill.name, true);
-  fact('Version', skill.version ? `Version ${skill.version}${skill.live ? ' · live' : ''}` : 'From the Realm’s kit');
-  fact('Kind', skill.group === 'duna' ? `DUNA kit skill · ${owner}` : skill.group === 'realm' ? `Realm skill · ${owner}` : 'Kiduna skill');
+  fact('Version', skill.version ? `Version ${skill.version}${skill.live ? ' · live' : ''}` : 'From the Field’s kit');
+  fact('Kind', skill.group === 'duna' ? `Organization kit skill · ${owner}` : skill.group === 'realm' ? `Field skill · ${owner}` : 'Kiduna skill');
 
   const usedBy = document.createElement('section');
   const count = skill.agents.length;
@@ -771,6 +772,8 @@ function bindCodeTabs() {
 function navigate() {
   const legacyRoutes = {
     quickstart: 'quickstart-guide',
+    start: 'start-here',
+    kit: 'start-here',
     keys: 'keys-guide',
     'skills-reference': 'skills',
     'rate-reference': 'rate-simple',

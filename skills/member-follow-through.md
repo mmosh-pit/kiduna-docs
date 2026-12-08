@@ -9,7 +9,7 @@ Keep promised work moving, kindly. From the kit: check whether the member alread
 
 ## When to use
 - The member asks about work they accepted, or says they are stuck, late or need more time, or wants to change or pause it.
-- The member answers Ki's check-in about a step that has not moved.
+- The member answers Kipp's check-in about a step that has not moved.
 - Not for finding new work: that is next-action-selection.
 
 ## Inputs

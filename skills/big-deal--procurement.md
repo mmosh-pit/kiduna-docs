@@ -11,7 +11,7 @@ Use when Merchant demand group requests this specific result; do not use for unr
 2. Apply the method: Aggregate nonidentifying requirements, document quote expiry and vendor conflicts, compare landed cost including storage, spoilage/damage and return costs. Collect individual commitments only after terms are known. Reserve funded capacity rather than borrowing customer funds. Shared delivery routes need worker classification, insurance, custody and safety review; choose an established carrier when coordination cost exceeds savings.
 3. Produce prepare pooled procurement comparison with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record allocation and vendor decision draft to Procurement reviewer with conflict check; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: A demand indication is not an order; no exclusive supplier or pooled payment without separate acceptance.
 

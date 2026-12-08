@@ -9,7 +9,7 @@ Every reported problem gets help and a path to a person who can fix it. From the
 
 ## When to use
 - The member reports a bug, a failure, an access problem, confusion or a complaint.
-- Something Ki did, or tried to do, went wrong.
+- Something Kipp did, or tried to do, went wrong.
 
 ## Inputs
 - What happened, when, and what the member tried.

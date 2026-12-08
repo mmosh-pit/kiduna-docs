@@ -8,7 +8,7 @@ description: Check the manner of recent replies against the explicit Vibes setti
 Keep an ally's replies in the manner a person asked for. The Tuner looks at what was said (length, hedging, formality, offers), compares it with the Vibes that were set, and suggests one small change the person can undo.
 
 ## When to use
-- After every 10 new replies a person received from Ki or another ally.
+- After every 10 new replies a person received from Kipp or another ally.
 - When a reply looks too long, too pushy or too formal for the settings.
 
 ## Inputs

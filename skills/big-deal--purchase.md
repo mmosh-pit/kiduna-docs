@@ -11,7 +11,7 @@ Use when Buyer requests this specific result; do not use for unrelated work or t
 2. Apply the method: Filter safety, availability, jurisdiction and authorized audience before comparing price, condition and total delivered cost. Show seller and refund terms, tax and shipping separately, then reserve exact stock for a short provider-defined interval. Bind buyer confirmation to item revision, quantity, currency, destination and total. Payment remains with an approved provider; a timeout creates an unknown attempt requiring reconciliation, never a second blind charge.
 3. Produce prepare comparable purchase options with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record checkout approval packet to Commerce operations reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Ranking is limited to eligible listings; sponsored placement is disclosed. A quote is not a purchase.
 

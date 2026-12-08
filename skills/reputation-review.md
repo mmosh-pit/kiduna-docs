@@ -5,7 +5,7 @@ description: Prepare a correctable, purpose-specific review of an accepted commi
 # Review commitment evidence
 
 ## Purpose
-Prepare a correctable, purpose-specific review of an accepted commitment using permitted evidence and human review. Adapt the original Ki Kit method to the host's actual tools and authority.
+Prepare a correctable, purpose-specific review of an accepted commitment using permitted evidence and human review. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - reputation review

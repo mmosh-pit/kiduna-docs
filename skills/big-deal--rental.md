@@ -11,7 +11,7 @@ Use when Owner and renter requests this specific result; do not use for unrelate
 2. Apply the method: Check item maintenance, age restrictions where applicable, safe-use instructions and exclusions. Pin pickup/return intervals, use restrictions, replacement-value basis, late-return process and cancellation before acceptance. Compare dated before/after inspections with consent, distinguish ordinary wear from damage, and refer contested liability to an independent reviewer. Hold provider-managed deposits under the reviewed contract; return inspection never automatically confiscates a deposit.
 3. Produce prepare rental readiness and reservation record with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record return condition comparison to Qualified rental inspector; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No overlapping asset reservation or release of unsafe equipment; deposits are liabilities, not revenue.
 

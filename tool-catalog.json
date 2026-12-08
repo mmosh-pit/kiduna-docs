@@ -1,70 +1,442 @@
 {
- "made": "2026-12-07",
+ "made": "2026-12-08",
  "about": "Every Kiduna tool an API key opens over MCP, by module.",
  "tools": [
   {
-   "name": "list_dunas",
-   "title": "Lists every DUNA, and the domains a DUNA can name.",
-   "module": "DUNAs",
-   "module_key": "dunas",
+   "name": "list_worlds",
+   "title": "Lists the Realms on your Map, yours first, each with its Ranger.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
    "changes": "No",
-   "description": "Lists every DUNA, and the domains a DUNA can name.",
+   "description": "The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations and Fields it holds. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every place not moved elsewhere.",
    "inputs": []
   },
   {
-   "name": "get_duna_details",
-   "title": "One DUNA’s details, and the version a change passes back.",
-   "module": "DUNAs",
-   "module_key": "dunas",
+   "name": "get_world",
+   "title": "One Realm: its words, its Ranger, its board, its Organizations, Fields and portals.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
    "changes": "No",
-   "description": "One DUNA’s details, and the version a change passes back.",
+   "description": "One Realm: its words, its Ranger, its 8×8 board (64 tiles, each with a ground and at most one thing: an Organization, a Field, a portal, a landmark or the arrival), its Organizations and Fields, and its portals.",
    "inputs": [
     {
-     "name": "duna_id",
+     "name": "world",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id from list_dunas."
+     "about": "The Realm’s id, for example genesis or sun-valley."
     }
    ]
   },
   {
-   "name": "list_my_dunas",
-   "title": "Your DUNA memberships and roles, and which DUNAs open for you now.",
-   "module": "DUNAs",
-   "module_key": "dunas",
+   "name": "get_world_map",
+   "title": "The Map: the Realms you can see and the open portals between them.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
    "changes": "No",
-   "description": "Your DUNA memberships and roles, and which DUNAs open for you now.",
+   "description": "The Map: the Realms you can see and the open portals between them. Each portal goes both ways.",
    "inputs": []
   },
   {
-   "name": "join_duna",
-   "title": "Joins a DUNA the person asked to join, like the app’s Join button.",
-   "module": "DUNAs",
-   "module_key": "dunas",
-   "changes": "Yes",
-   "description": "Joins a DUNA the person asked to join, like the app’s Join button.",
-   "inputs": [
-    {
-     "name": "duna_id",
-     "type": "string",
-     "required": true,
-     "about": "The DUNA they asked to join."
-    }
-   ]
-  },
-  {
-   "name": "create_duna",
-   "title": "Makes a new DUNA, with its Guide and its first chapter. Its maker becomes its Catalyst.",
-   "module": "DUNAs",
-   "module_key": "dunas",
+   "name": "create_world",
+   "title": "Makes a new Realm. You become its Catalyst and Kiduna makes its Ranger.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Makes a new DUNA under The Big Kiduna. Its maker becomes its Catalyst, with a Mage grant, so they govern it: they review its proposals and add its Mages. It starts with its Guide, live from a starter package made from these words, and with its first chapter where the maker is the organizer; the chapter has its own Scout. It starts provisional, and Kiduna sets up its treasury. Anyone who opens every DUNA may make one: KC bought and staked, or a Mage account.",
+   "description": "Makes a new Realm, a new world in Kipp. Every Realm is public for now. You become its Catalyst, Kiduna makes its Ranger, and its board starts with the arrival on tile (3, 4). It needs the same stake as making an Organization.",
    "inputs": [
     {
      "name": "name",
      "type": "string",
      "required": true,
-     "about": "Up to 160 characters. The DUNA’s id comes from it: River Keepers → river-keepers. No other DUNA may have the same name or id."
+     "about": "The Realm’s name as people see it: 2 to 80 characters."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "about": "What the Realm is for."
+    },
+    {
+     "name": "ground",
+     "type": "string",
+     "required": false,
+     "about": "The board’s ground: grass (the default), soil, stone, sand, snow, water or road."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "update_world",
+   "title": "Changes a Realm’s name, description or ground. Its Catalyst only.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Changes a Realm’s name, description or ground. Only its Catalyst can. Every Realm stays public for now. When its name or description changes, Kiduna renews its Ranger’s words.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": false,
+     "about": "A new name: give only what changes."
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "required": false,
+     "about": "A new description."
+    },
+    {
+     "name": "ground",
+     "type": "string",
+     "required": false,
+     "about": "grass, soil, stone, sand, snow, water or road."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "update_world_tile",
+   "title": "Sets one tile of a Realm’s board: its ground, the thing on it, or both.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Sets one tile of a Realm’s 8×8 board: its ground, the thing on it, or both. A tile holds at most one thing; a place, a portal or the arrival put on a new tile moves there. Nothing stands on water. Only the Realm’s Catalyst can.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    },
+    {
+     "name": "x",
+     "type": "integer",
+     "required": true,
+     "about": "The tile’s column, 0 to 7."
+    },
+    {
+     "name": "y",
+     "type": "integer",
+     "required": true,
+     "about": "The tile’s row, 0 to 7."
+    },
+    {
+     "name": "ground",
+     "type": "string",
+     "required": false,
+     "about": "grass, soil, stone, sand, snow, water or road."
+    },
+    {
+     "name": "thing_kind",
+     "type": "string",
+     "required": false,
+     "about": "organization, field, portal (an open portal), landmark or arrival (where visitors arrive)."
+    },
+    {
+     "name": "thing_ref",
+     "type": "string",
+     "required": false,
+     "about": "The Organization’s id, the Field’s slug or the portal’s id."
+    },
+    {
+     "name": "thing_label",
+     "type": "string",
+     "required": false,
+     "about": "A landmark’s name, for example Old Oak, or the words shown for the thing."
+    },
+    {
+     "name": "clear_thing",
+     "type": "boolean",
+     "required": false,
+     "about": "True to take the thing off this tile."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "move_place_to_world",
+   "title": "Moves an Organization or a Field you run into a Realm you run.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Moves an Organization or a Field into a Realm. You must run that Realm and be the Organization’s Catalyst, or the person who made the Field. Its tile on its old Realm’s board is cleared. The Big Kiduna stays in the Genesis Realm.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true,
+     "about": "organization or field."
+    },
+    {
+     "name": "ref",
+     "type": "string",
+     "required": true,
+     "about": "The Organization’s id or the Field’s slug."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "take_place_out_of_world",
+   "title": "Takes an Organization or a Field out of a Realm: it goes back to the Genesis Realm.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Takes an Organization (with its Guide and Scouts) or a Field (with its Sage) out of a Realm. It goes back to the Genesis Realm, which holds every place not in another Realm, and its tile on this board is cleared. The Realm’s Catalyst can, and so can the Organization’s own Catalyst or the person who made the Field. To make a new Organization straight in a Realm, use create_duna with realm.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id. Not the Genesis Realm."
+    },
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true,
+     "about": "organization or field."
+    },
+    {
+     "name": "ref",
+     "type": "string",
+     "required": true,
+     "about": "The Organization’s id or the Field’s slug."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "create_world_portal",
+   "title": "Asks for a portal from your Realm to another. Its Catalyst says yes or no.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Asks for a portal from your Realm to another Realm. The other Realm’s Catalyst says yes or no; once yes, it opens both ways and shows on the Map. Someone who runs both Realms opens it at once.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "Your Realm’s id."
+    },
+    {
+     "name": "to_world",
+     "type": "string",
+     "required": true,
+     "about": "The other Realm’s id."
+    },
+    {
+     "name": "note",
+     "type": "string",
+     "required": false,
+     "about": "A short word to the other Catalyst."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "answer_world_portal",
+   "title": "Says yes or no to a portal another Realm asked for.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Says yes or no to a portal another Realm asked for, as the asked Realm’s Catalyst. Yes opens it both ways.",
+   "inputs": [
+    {
+     "name": "portal_id",
+     "type": "string",
+     "required": true,
+     "about": "The portal’s id: get_world lists a Realm’s asked portals for its Catalyst."
+    },
+    {
+     "name": "answer",
+     "type": "string",
+     "required": true,
+     "about": "yes or no."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "close_world_portal",
+   "title": "Closes an open portal of your Realm.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "Yes, after a yes",
+   "description": "Closes an open portal of your Realm; it leaves both boards. Either Realm’s Catalyst can.",
+   "inputs": [
+    {
+     "name": "portal_id",
+     "type": "string",
+     "required": true,
+     "about": "The portal’s id."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "list_dunas",
+   "title": "Lists every Organization, and the domains an Organization can name.",
+   "module": "Organizations",
+   "module_key": "dunas",
+   "changes": "No",
+   "description": "Lists every Organization, and the domains an Organization can name.",
+   "inputs": []
+  },
+  {
+   "name": "get_duna_details",
+   "title": "One Organization’s details, and the version a change passes back.",
+   "module": "Organizations",
+   "module_key": "dunas",
+   "changes": "No",
+   "description": "One Organization’s details, and the version a change passes back.",
+   "inputs": [
+    {
+     "name": "duna_id",
+     "type": "string",
+     "required": true,
+     "about": "The Organization’s id from list_dunas."
+    }
+   ]
+  },
+  {
+   "name": "list_my_dunas",
+   "title": "Your Organization memberships and roles, and which Organizations open for you now.",
+   "module": "Organizations",
+   "module_key": "dunas",
+   "changes": "No",
+   "description": "Your Organization memberships and roles, and which Organizations open for you now.",
+   "inputs": []
+  },
+  {
+   "name": "join_duna",
+   "title": "Joins an Organization the person asked to join, like the app’s Join button.",
+   "module": "Organizations",
+   "module_key": "dunas",
+   "changes": "Yes",
+   "description": "Joins an Organization the person asked to join, like the app’s Join button.",
+   "inputs": [
+    {
+     "name": "duna_id",
+     "type": "string",
+     "required": true,
+     "about": "The Organization they asked to join."
+    }
+   ]
+  },
+  {
+   "name": "create_duna",
+   "title": "Makes a new Organization, with its Guide and its first chapter. Its maker becomes its Catalyst.",
+   "module": "Organizations",
+   "module_key": "dunas",
+   "changes": "Yes, after a yes",
+   "description": "Makes a new Organization under The Big Kiduna. Its maker becomes its Catalyst, with a Mage grant, so they govern it: they review its proposals and add its Mages. It starts with its Guide, live from a starter package made from these words, and with its first chapter where the maker is the organizer; the chapter has its own Scout. It starts provisional, and Kiduna sets up its treasury. Anyone who opens every Organization may make one: KC bought and staked, or a Mage account.",
+   "inputs": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "about": "Up to 160 characters. The Organization’s id comes from it: River Keepers → river-keepers. No other Organization may have the same name or id."
     },
     {
      "name": "mission",
@@ -121,6 +493,12 @@
      "about": "Up to 50 lines."
     },
     {
+     "name": "realm",
+     "type": "string",
+     "required": false,
+     "about": "A Realm’s id, to make it straight in that Realm, which you must run (its Catalyst). Without it, it starts in the Genesis Realm."
+    },
+    {
      "name": "confirmed",
      "type": "boolean",
      "required": false,
@@ -136,17 +514,17 @@
   },
   {
    "name": "update_duna_details",
-   "title": "Changes a DUNA’s details at once: its Catalyst or Mages.",
-   "module": "DUNAs",
+   "title": "Changes an Organization’s details at once: its Catalyst or Mages.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "Yes, after a yes",
-   "description": "Changes a DUNA’s details at once. Its Catalyst or Mages, David and the Mages of The Big Kiduna may. Anyone else proposes the change to its members with `create_duna_proposal`.",
+   "description": "Changes an Organization’s details at once. Its Catalyst or Mages, David and the Mages of The Big Kiduna may. Anyone else proposes the change to its members with `create_duna_proposal`.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "changes",
@@ -164,7 +542,7 @@
      "name": "version",
      "type": "integer",
      "required": false,
-     "about": "The version that get_duna_details returned with the details you showed. If the DUNA changed since, nothing changes: read it again. Without it, the current version is used."
+     "about": "The version that get_duna_details returned with the details you showed. If the Organization changed since, nothing changes: read it again. Without it, the current version is used."
     },
     {
      "name": "confirmed",
@@ -182,33 +560,33 @@
   },
   {
    "name": "list_duna_visions",
-   "title": "A DUNA’s public Initiatives.",
-   "module": "DUNAs",
+   "title": "An Organization’s public Initiatives.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "A DUNA’s public Initiatives.",
+   "description": "An Organization’s public Initiatives.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     }
    ]
   },
   {
    "name": "list_duna_activities",
-   "title": "The Activities of a DUNA’s Initiatives, with your status on each.",
-   "module": "DUNAs",
+   "title": "The Activities of an Organization’s Initiatives, with your status on each.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "The Activities of a DUNA’s Initiatives, with your status on each.",
+   "description": "The Activities of an Organization’s Initiatives, with your status on each.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "search",
@@ -220,17 +598,17 @@
   },
   {
    "name": "list_governance_dunas",
-   "title": "The DUNAs where you take part in governance.",
-   "module": "DUNAs",
+   "title": "The Organizations where you take part in governance.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "The DUNAs where you take part in governance.",
+   "description": "The Organizations where you take part in governance.",
    "inputs": []
   },
   {
    "name": "get_duna_governance_schedule",
    "title": "When proposals and votes are open, by the server’s clock.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "When proposals and votes are open, by the server’s clock.",
@@ -239,7 +617,7 @@
   {
    "name": "get_governance_rule_order",
    "title": "The order in which rules win, highest first.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "The order in which rules win, highest first.",
@@ -247,17 +625,17 @@
   },
   {
    "name": "check_governance_rule",
-   "title": "Checks a rule against the higher rules a DUNA has adopted.",
-   "module": "DUNAs",
+   "title": "Checks a rule against the higher rules an Organization has adopted.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "Checks a rule against the higher rules a DUNA has adopted.",
+   "description": "Checks a rule against the higher rules an Organization has adopted.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "level",
@@ -281,17 +659,17 @@
   },
   {
    "name": "check_proposed_action",
-   "title": "Checks an Action against a DUNA’s rules before it is offered.",
-   "module": "DUNAs",
+   "title": "Checks an Action against an Organization’s rules before it is offered.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "Can ask its Mages",
-   "description": "Checks an Action against a DUNA’s rules before it is offered.",
+   "description": "Checks an Action against an Organization’s rules before it is offered.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "effect_class",
@@ -328,7 +706,7 @@
   {
    "name": "get_my_action",
    "title": "One of your own Actions, by its id.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "One of your own Actions, by its id.",
@@ -343,40 +721,40 @@
   },
   {
    "name": "list_duna_policies",
-   "title": "The policies a DUNA has adopted.",
-   "module": "DUNAs",
+   "title": "The policies an Organization has adopted.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "The policies a DUNA has adopted.",
+   "description": "The policies an Organization has adopted.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     }
    ]
   },
   {
    "name": "list_duna_proposals",
-   "title": "The latest proposals you can see in a DUNA.",
-   "module": "DUNAs",
+   "title": "The latest proposals you can see in an Organization.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
-   "description": "The latest proposals you can see in a DUNA.",
+   "description": "The latest proposals you can see in an Organization.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id. You need an active membership other than Guest."
+     "about": "The Organization’s id. You need an active membership other than Guest."
     }
    ]
   },
   {
    "name": "get_duna_proposal",
    "title": "One governance proposal.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "One governance proposal.",
@@ -385,7 +763,7 @@
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "proposal_id",
@@ -398,7 +776,7 @@
   {
    "name": "get_work_proposal",
    "title": "One chapter, Initiative or Activity proposal.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "One chapter, Initiative or Activity proposal.",
@@ -414,7 +792,7 @@
   {
    "name": "validate_duna_proposal",
    "title": "Checks a proposal without creating it.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "No",
    "description": "Checks a proposal without creating it.",
@@ -423,23 +801,23 @@
      "name": "proposal",
      "type": "string",
      "required": true,
-     "about": "A JSON object: title (3–160 characters), reason (10–10,000), and either changes (details to change) or proposedPurpose for a change to the DUNA itself, or type (role, membership, budget, work, policy, distribution) with its data."
+     "about": "A JSON object: title (3–160 characters), reason (10–10,000), and either changes (details to change) or proposedPurpose for a change to the Organization itself, or type (role, membership, budget, work, policy, distribution) with its data."
     },
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     }
    ]
   },
   {
    "name": "create_duna_proposal",
-   "title": "Creates a proposal for a DUNA’s governors to review.",
-   "module": "DUNAs",
+   "title": "Creates a proposal for an Organization’s governors to review.",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "Yes, after a yes",
-   "description": "Creates a proposal for a DUNA’s governors to review.",
+   "description": "Creates a proposal for an Organization’s governors to review.",
    "inputs": [
     {
      "name": "proposal",
@@ -451,7 +829,7 @@
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "confirmed",
@@ -470,7 +848,7 @@
   {
    "name": "review_duna_proposal",
    "title": "A governor approves or rejects a proposal.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "Yes, after a yes",
    "description": "A governor approves or rejects a proposal.",
@@ -479,7 +857,7 @@
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "proposal_id",
@@ -516,7 +894,7 @@
   {
    "name": "vote_duna_proposal",
    "title": "A member votes yes or no.",
-   "module": "DUNAs",
+   "module": "Organizations",
    "module_key": "dunas",
    "changes": "Yes, after a yes",
    "description": "A member votes yes or no.",
@@ -525,7 +903,7 @@
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "proposal_id",
@@ -555,17 +933,17 @@
   },
   {
    "name": "get_duna_agent_parts",
-   "title": "What your DUNA’s Guide or Scout uses, part by part, and what may be assigned.",
+   "title": "What your Organization’s Guide or Scout uses, part by part, and what may be assigned.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "No",
-   "description": "What the DUNA’s Guide or Scout uses in each of its six parts: each item, whether it comes from its own kit or was assigned, whether it is on, and the actions each part takes. Name one part to see what may be assigned to it. Only the DUNA’s Catalyst.",
+   "description": "What the Organization’s Guide or Scout uses in each of its six parts: each item, whether it comes from its own kit or was assigned, whether it is on, and the actions each part takes. Name one part to see which of your own items may be assigned to it: only what is yours is offered. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id, from list_my_dunas."
+     "about": "The Organization’s id, from list_my_dunas."
     },
     {
      "name": "agent",
@@ -583,17 +961,17 @@
   },
   {
    "name": "change_duna_agent_part",
-   "title": "Assigns, removes, or switches on or off one item of your DUNA’s Guide or Scout.",
+   "title": "Assigns, removes, or switches on or off one item of your Organization’s Guide or Scout.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "One change to the DUNA’s Guide, or to every copy of its Scout: assign an item, remove one, switch one on or off, or set a kit automation to run. The agent works with the change from its next answer, and the change is kept in Kiduna Cloud’s audit with its reason. Only the DUNA’s Catalyst.",
+   "description": "One change to the Organization’s Guide, or to every copy of its Scout: assign an item, remove one, switch one on or off, or set a kit automation to run. The agent works with the change from its next answer, and the change is kept in Kiduna Cloud’s audit with its reason. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "agent",
@@ -641,17 +1019,17 @@
   },
   {
    "name": "add_to_duna_wisdom",
-   "title": "Adds text to your DUNA’s notes, which its Guide searches.",
+   "title": "Adds text to your Organization’s notes, which its Guide searches.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "Adds text to the DUNA’s notes: one knowledge base kept for the DUNA, made the first time. Its Guide is given it at once and searches it from its next answer. A package update never replaces it. Anyone the Guide talks to may be shown what it finds there, so add nothing private. Only the DUNA’s Catalyst.",
+   "description": "Adds text to the Organization’s notes: one knowledge base kept for the Organization, made the first time. Its Guide is given it at once and searches it from its next answer. A package update never replaces it. Anyone the Guide talks to may be shown what it finds there, so add nothing private. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "title",
@@ -687,17 +1065,17 @@
   },
   {
    "name": "get_duna_guide",
-   "title": "Your DUNA’s Guide as it runs now, file by file, or one file’s whole text.",
+   "title": "Your Organization’s Guide as it runs now, file by file, or one file’s whole text.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "No",
-   "description": "The DUNA’s Guide as it runs now: its six parts with their settings and files, its latest versions with their tests, and what undo would go back to. Name one file to read its whole text before changing it. Only the DUNA’s Catalyst.",
+   "description": "The Organization’s Guide as it runs now: its six parts with their settings and files, its latest versions with their tests, and what undo would go back to. Name one file to read its whole text before changing it. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "file",
@@ -709,17 +1087,17 @@
   },
   {
    "name": "get_duna_scout",
-   "title": "Your DUNA’s Scout as it runs now, file by file, or one file’s whole text.",
+   "title": "Your Organization’s Scout as it runs now, file by file, or one file’s whole text.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "No",
-   "description": "The DUNA’s Scout the same way, and `overlays`: how each Alliance narrows it. Every Alliance of the DUNA runs this one Scout. Only the DUNA’s Catalyst.",
+   "description": "The Organization’s Scout the same way, and `overlays`: how each Alliance narrows it. Every Alliance of the Organization runs this one Scout. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "file",
@@ -735,13 +1113,13 @@
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "Changes one part of the DUNA’s Guide: a new version is made from the version you read, its tests run at once, and it goes live only when they pass. Otherwise the Guide runs what it ran, and the answer says which checks did not pass. If the Guide changed since you read it, nothing changes. Only the DUNA’s Catalyst.",
+   "description": "Changes one part of the Organization’s Guide: a new version is made from the version you read, its tests run at once, and it goes live only when they pass. Otherwise the Guide runs what it ran, and the answer says which checks did not pass. If the Guide changed since you read it, nothing changes. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "part",
@@ -793,13 +1171,13 @@
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "Changes one part of the DUNA’s Scout, as `update_duna_guide` does for the Guide. Each Alliance’s Scout moves to the new version within two minutes. Only the DUNA’s Catalyst.",
+   "description": "Changes one part of the Organization’s Scout, as `update_duna_guide` does for the Guide. Each Alliance’s Scout moves to the new version within two minutes. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "part",
@@ -847,17 +1225,17 @@
   },
   {
    "name": "undo_duna_guide_scout_change",
-   "title": "Takes back the latest change to your DUNA’s Guide or Scout.",
+   "title": "Takes back the latest change to your Organization’s Guide or Scout.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "Goes back to the version that was live before the latest change. The Guide and the Scout are one package, so this takes back the latest change of either: the read’s `undo` says what it goes back to. Only the DUNA’s Catalyst.",
+   "description": "Goes back to the version that was live before the latest change. The Guide and the Scout are one package, so this takes back the latest change of either: the read’s `undo` says what it goes back to. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "why",
@@ -887,17 +1265,17 @@
   },
   {
    "name": "create_duna_guide",
-   "title": "Makes the Guide of a DUNA left without one.",
+   "title": "Makes the Guide of an Organization left without one.",
    "module": "Guides & Scouts",
    "module_key": "guides-scouts",
    "changes": "Yes, after a yes",
-   "description": "A DUNA gets its Guide when it is made, so this is only for a DUNA left without one. The Guide starts from the DUNA’s package. A Guide archived in Kiduna Cloud is brought back by the Kiduna team, not here. Only the DUNA’s Catalyst.",
+   "description": "An Organization gets its Guide when it is made, so this is only for an Organization left without one. The Guide starts from the Organization’s package. A Guide archived in Kiduna Cloud is brought back by the Kiduna team, not here. Only the Organization’s Catalyst.",
    "inputs": [
     {
      "name": "duna_id",
      "type": "string",
      "required": true,
-     "about": "The DUNA’s id."
+     "about": "The Organization’s id."
     },
     {
      "name": "why",
@@ -921,20 +1299,20 @@
   },
   {
    "name": "list_maps",
-   "title": "Lists the Realms you can read.",
-   "module": "Realms & Sparks",
+   "title": "Lists the Fields you can read.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "Lists the Realms you can read.",
+   "description": "Lists the Fields you can read.",
    "inputs": []
   },
   {
    "name": "get_map_detail",
-   "title": "One Realm: what it is about, its groups and its main Sparks.",
-   "module": "Realms & Sparks",
+   "title": "One Field: what it is about, its groups and its main Sparks.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "One Realm: what it is about, its groups and its main Sparks.",
+   "description": "One Field: what it is about, its groups and its main Sparks.",
    "inputs": [
     {
      "name": "map_slug",
@@ -946,11 +1324,11 @@
   },
   {
    "name": "search_nodes",
-   "title": "Finds Sparks in a Realm by name, or lists them all.",
-   "module": "Realms & Sparks",
+   "title": "Finds Sparks in a Field by name, or lists them all.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "Finds Sparks in a Realm by name, or lists them all.",
+   "description": "Finds Sparks in a Field by name, or lists them all.",
    "inputs": [
     {
      "name": "query",
@@ -969,7 +1347,7 @@
   {
    "name": "get_node_detail",
    "title": "One Spark in full, with its links to other Sparks.",
-   "module": "Realms & Sparks",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
    "description": "One Spark in full, with its links to other Sparks.",
@@ -984,11 +1362,11 @@
   },
   {
    "name": "browse_map_connections",
-   "title": "The links between Sparks in a Realm.",
-   "module": "Realms & Sparks",
+   "title": "The links between Sparks in a Field.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "The links between Sparks in a Realm.",
+   "description": "The links between Sparks in a Field.",
    "inputs": [
     {
      "name": "query",
@@ -1006,26 +1384,26 @@
   },
   {
    "name": "list_my_realms_and_sparks",
-   "title": "The Realms and Sparks you made, hidden ones too.",
-   "module": "Realms & Sparks",
+   "title": "The Fields and Sparks you made, hidden ones too.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "The Realms and Sparks the key’s account made, hidden ones too. Read it before changing, hiding or bringing one back, and after a change whose outcome was uncertain.",
+   "description": "The Fields and Sparks the key’s account made, hidden ones too. Read it before changing, hiding or bringing one back, and after a change whose outcome was uncertain.",
    "inputs": []
   },
   {
    "name": "get_spark",
    "title": "One Spark with its words, and who made it.",
-   "module": "Realms & Sparks",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "No",
-   "description": "One Spark in a Realm with its words, whether you made it, whether the Kiduna team made it, and whether it is hidden. A hidden Spark is shown only to its maker.",
+   "description": "One Spark in a Field with its words, whether you made it, whether the Kiduna team made it, and whether it is hidden. A hidden Spark is shown only to its maker.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "spark",
@@ -1037,17 +1415,17 @@
   },
   {
    "name": "create_realm_with_sparks",
-   "title": "Makes a new Realm with its first Sparks. It goes live at once.",
-   "module": "Realms & Sparks",
+   "title": "Makes a new Field with its first Sparks. It goes live at once.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Makes a new Realm with its first Sparks. It goes live at once, for everyone, with you kept as its maker: only you can change it, hide it or bring it back.",
+   "description": "Makes a new Field with its first Sparks. It goes live at once, for everyone, with you kept as its maker: only you can change it, hide it or bring it back.",
    "inputs": [
     {
      "name": "title",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as people see it."
+     "about": "The Field’s name as people see it."
     },
     {
      "name": "summary",
@@ -1065,13 +1443,13 @@
      "name": "sparks",
      "type": "list of objects",
      "required": true,
-     "about": "1 to 12 Sparks. Each is an object: title and summary (at least 40 characters) are needed; family (its group in the Realm), kind, mechanism, gift, wound, capacity, strategic_meaning, practice and conditions (a list of short sentences) may be added."
+     "about": "1 to 12 Sparks. Each is an object: title and summary (at least 40 characters) are needed; family (its group in the Field), kind, mechanism, gift, wound, capacity, strategic_meaning, practice and conditions (a list of short sentences) may be added."
     },
     {
      "name": "caution",
      "type": "string",
      "required": false,
-     "about": "What the Realm does not claim."
+     "about": "What the Field does not claim."
     },
     {
      "name": "connections",
@@ -1101,29 +1479,29 @@
   },
   {
    "name": "add_sparks_to_realm",
-   "title": "Adds Sparks to any published Realm. They go live at once.",
-   "module": "Realms & Sparks",
+   "title": "Adds Sparks to any published Field. They go live at once.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Adds Sparks to any published Realm, yours or not. They go live at once with you kept as their maker: only you can change them. A hidden Realm takes no new Sparks.",
+   "description": "Adds Sparks to any published Field, yours or not. They go live at once with you kept as their maker: only you can change them. A hidden Field takes no new Sparks.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "sparks",
      "type": "list of objects",
      "required": true,
-     "about": "1 to 12 Sparks. Each is an object: title and summary (at least 40 characters) are needed; family (its group in the Realm), kind, mechanism, gift, wound, capacity, strategic_meaning, practice and conditions (a list of short sentences) may be added."
+     "about": "1 to 12 Sparks. Each is an object: title and summary (at least 40 characters) are needed; family (its group in the Field), kind, mechanism, gift, wound, capacity, strategic_meaning, practice and conditions (a list of short sentences) may be added."
     },
     {
      "name": "connections",
      "type": "list of objects",
      "required": false,
-     "about": "Links between these Sparks, or to Sparks the Realm has, by name: each {source, target, predicate, mechanism}."
+     "about": "Links between these Sparks, or to Sparks the Field has, by name: each {source, target, predicate, mechanism}."
     },
     {
      "name": "why",
@@ -1147,17 +1525,17 @@
   },
   {
    "name": "update_my_realm",
-   "title": "Changes the words of a Realm you made.",
-   "module": "Realms & Sparks",
+   "title": "Changes the words of a Field you made.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Changes the title, summary or caution of a Realm you made. Give only what changes.",
+   "description": "Changes the title, summary or caution of a Field you made. Give only what changes.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "title",
@@ -1200,16 +1578,16 @@
   {
    "name": "update_my_spark",
    "title": "Changes the words of a Spark you made.",
-   "module": "Realms & Sparks",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Changes the words of a Spark you made. Its place in the Realm and its links stay as they are. Give only what changes.",
+   "description": "Changes the words of a Spark you made. Its place in the Field and its links stay as they are. Give only what changes.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "spark",
@@ -1305,17 +1683,17 @@
   },
   {
    "name": "hide_realm",
-   "title": "Hides a Realm you made, with its Sparks. Nothing is deleted.",
-   "module": "Realms & Sparks",
+   "title": "Hides a Field you made, with its Sparks. Nothing is deleted.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Hides a Realm you made; its Sparks go with it. Nothing is deleted: `restore_realm` brings it back. A mage may hide any Realm a person made, and then only a mage brings it back.",
+   "description": "Hides a Field you made; its Sparks go with it. Nothing is deleted: `restore_realm` brings it back. A mage may hide any Field a person made, and then only a mage brings it back.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "why",
@@ -1339,17 +1717,17 @@
   },
   {
    "name": "restore_realm",
-   "title": "Brings back a Realm you hid.",
-   "module": "Realms & Sparks",
+   "title": "Brings back a Field you hid.",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
-   "description": "Brings back a Realm you hid. One a mage hid only a mage brings back.",
+   "description": "Brings back a Field you hid. One a mage hid only a mage brings back.",
    "inputs": [
     {
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "why",
@@ -1374,7 +1752,7 @@
   {
    "name": "hide_spark",
    "title": "Hides a Spark you made. Nothing is deleted.",
-   "module": "Realms & Sparks",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
    "description": "Hides a Spark you made. Nothing is deleted and its links are kept: `restore_spark` brings it back exactly. A mage may hide any Spark a person made, and then only a mage brings it back.",
@@ -1383,7 +1761,7 @@
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "spark",
@@ -1414,7 +1792,7 @@
   {
    "name": "restore_spark",
    "title": "Brings back a Spark you hid.",
-   "module": "Realms & Sparks",
+   "module": "Fields & Sparks",
    "module_key": "realms-sparks",
    "changes": "Yes, after a yes",
    "description": "Brings back a Spark you hid. One a mage hid only a mage brings back.",
@@ -1423,7 +1801,7 @@
      "name": "realm",
      "type": "string",
      "required": true,
-     "about": "The Realm’s name as a slug, for example town-lunch."
+     "about": "The Field’s name as a slug, for example town-lunch."
     },
     {
      "name": "spark",
@@ -1500,11 +1878,11 @@
   },
   {
    "name": "find_or_create_node",
-   "title": "Finds what someone asks for on the Realms, and adds it when it is missing.",
+   "title": "Finds what someone asks for on the Fields, and adds it when it is missing.",
    "module": "Graph",
    "module_key": "graph",
    "changes": "Yes",
-   "description": "Finds what someone asks for on the Realms, and adds it when it is missing.",
+   "description": "Finds what someone asks for on the Fields, and adds it when it is missing.",
    "inputs": [
     {
      "name": "request",
@@ -1516,11 +1894,11 @@
   },
   {
    "name": "place_me_on_maps",
-   "title": "Places you on the Realms from what you care about, so others can find you.",
+   "title": "Places you on the Fields from what you care about, so others can find you.",
    "module": "Graph",
    "module_key": "graph",
    "changes": "Yes",
-   "description": "Places you on the Realms from what you care about, so others can find you.",
+   "description": "Places you on the Fields from what you care about, so others can find you.",
    "inputs": [
     {
      "name": "text",
@@ -1538,20 +1916,20 @@
   },
   {
    "name": "my_map_placement",
-   "title": "Where you sit on the Realms: your Sparks and their Realms.",
+   "title": "Where you sit on the Fields: your Sparks and their Fields.",
    "module": "Graph",
    "module_key": "graph",
    "changes": "No",
-   "description": "Where you sit on the Realms: your Sparks and their Realms.",
+   "description": "Where you sit on the Fields: your Sparks and their Fields.",
    "inputs": []
   },
   {
    "name": "place_alliance_on_maps",
-   "title": "Places an Alliance on the Realms from its purpose, so people can be matched to it.",
+   "title": "Places an Alliance on the Fields from its purpose, so people can be matched to it.",
    "module": "Graph",
    "module_key": "graph",
    "changes": "Yes",
-   "description": "Places an Alliance on the Realms from its purpose, so people can be matched to it.",
+   "description": "Places an Alliance on the Fields from its purpose, so people can be matched to it.",
    "inputs": [
     {
      "name": "realm_id",
@@ -1667,11 +2045,11 @@
   },
   {
    "name": "get_alliance",
-   "title": "One Alliance: its policy, its DUNA, its Guides and your place in it.",
+   "title": "One Alliance: its policy, its Organization, its Guides and your place in it.",
    "module": "Alliances",
    "module_key": "alliances",
    "changes": "No",
-   "description": "One Alliance: its policy, its DUNA, its Guides and your place in it.",
+   "description": "One Alliance: its policy, its Organization, its Guides and your place in it.",
    "inputs": [
     {
      "name": "alliance_id",
@@ -1699,20 +2077,20 @@
   },
   {
    "name": "list_alliance_creation_dunas",
-   "title": "The DUNAs where you may make an Alliance.",
+   "title": "The Organizations where you may make an Alliance.",
    "module": "Alliances",
    "module_key": "alliances",
    "changes": "No",
-   "description": "The DUNAs where you may make an Alliance.",
+   "description": "The Organizations where you may make an Alliance.",
    "inputs": []
   },
   {
    "name": "create_alliance",
-   "title": "Makes an Alliance in a DUNA, with its voting policy.",
+   "title": "Makes an Alliance in an Organization, with its voting policy.",
    "module": "Alliances",
    "module_key": "alliances",
    "changes": "Yes",
-   "description": "Makes an Alliance in a DUNA, with its voting policy.",
+   "description": "Makes an Alliance in an Organization, with its voting policy.",
    "inputs": [
     {
      "name": "payload_json",
@@ -2135,11 +2513,11 @@
   },
   {
    "name": "answer_creation_questions",
-   "title": "Gives the person’s answers to Ki’s questions about the Initiative being made.",
+   "title": "Gives the person’s answers to Kipp’s questions about the Initiative being made.",
    "module": "Initiatives",
    "module_key": "initiatives",
    "changes": "Yes",
-   "description": "Gives the person’s answers to Ki’s questions about the Initiative being made.",
+   "description": "Gives the person’s answers to Kipp’s questions about the Initiative being made.",
    "inputs": [
     {
      "name": "answers",
@@ -2276,11 +2654,11 @@
   },
   {
    "name": "find_work_templates",
-   "title": "Searches the DUNAs’ library of work: Initiatives, Activities, Actions and resources.",
+   "title": "Searches the Organizations’ library of work: Initiatives, Activities, Actions and resources.",
    "module": "Activities & Actions",
    "module_key": "activities",
    "changes": "No",
-   "description": "Searches the DUNAs’ library of work: Initiatives, Activities, Actions and resources.",
+   "description": "Searches the Organizations’ library of work: Initiatives, Activities, Actions and resources.",
    "inputs": [
     {
      "name": "query",
@@ -2456,11 +2834,11 @@
   },
   {
    "name": "activity_next_steps",
-   "title": "The next steps of an Activity the person took. Ki does its own steps and adds their proof.",
+   "title": "The next steps of an Activity the person took. Kipp does its own steps and adds their proof.",
    "module": "Activities & Actions",
    "module_key": "activities",
    "changes": "Yes",
-   "description": "The next steps of an Activity the person took. Ki does its own steps and adds their proof.",
+   "description": "The next steps of an Activity the person took. Kipp does its own steps and adds their proof.",
    "inputs": [
     {
      "name": "activity",
@@ -2568,11 +2946,11 @@
   },
   {
    "name": "list_my_actions",
-   "title": "Your Actions across your DUNAs and Activities.",
+   "title": "Your Actions across your Organizations and Activities.",
    "module": "Activities & Actions",
    "module_key": "activities",
    "changes": "No",
-   "description": "Your Actions across your DUNAs and Activities.",
+   "description": "Your Actions across your Organizations and Activities.",
    "inputs": [
     {
      "name": "search",
@@ -2600,11 +2978,11 @@
   },
   {
    "name": "put_on_my_card",
-   "title": "Puts Ki’s work for an Action on that Action’s card.",
+   "title": "Puts Kipp’s work for an Action on that Action’s card.",
    "module": "Activities & Actions",
    "module_key": "activities",
    "changes": "Yes",
-   "description": "Puts Ki’s work for an Action on that Action’s card.",
+   "description": "Puts Kipp’s work for an Action on that Action’s card.",
    "inputs": [
     {
      "name": "action_id",
@@ -2819,11 +3197,11 @@
   },
   {
    "name": "record_customer_organisation",
-   "title": "Records your employer or customer in a DUNA, once you agree.",
+   "title": "Records your employer or customer as a partner in an Organization, once you agree.",
    "module": "You & your Envoy",
    "module_key": "you",
    "changes": "Yes, after a yes",
-   "description": "Records your employer or customer in a DUNA, once you agree.",
+   "description": "Records your employer or customer as a partner in an Organization, once you agree.",
    "inputs": [
     {
      "name": "name",
@@ -2868,20 +3246,20 @@
   },
   {
    "name": "get_my_attention",
-   "title": "How Ki and the Guides may reach you without being asked.",
+   "title": "How Kipp and the Guides may reach you without being asked.",
    "module": "You & your Envoy",
    "module_key": "you",
    "changes": "No",
-   "description": "How Ki and the Guides may reach you without being asked.",
+   "description": "How Kipp and the Guides may reach you without being asked.",
    "inputs": []
   },
   {
    "name": "set_my_attention",
-   "title": "Changes how Ki and the Guides may reach you: quiet, a check-in time or a digest.",
+   "title": "Changes how Kipp and the Guides may reach you: quiet, a check-in time or a digest.",
    "module": "You & your Envoy",
    "module_key": "you",
    "changes": "Yes",
-   "description": "Changes how Ki and the Guides may reach you: quiet, a check-in time or a digest.",
+   "description": "Changes how Kipp and the Guides may reach you: quiet, a check-in time or a digest.",
    "inputs": [
     {
      "name": "mode",
@@ -2911,11 +3289,11 @@
   },
   {
    "name": "set_my_findability",
-   "title": "Whether Ki may suggest you to other members for introductions.",
+   "title": "Whether Kipp may suggest you to other members for introductions.",
    "module": "You & your Envoy",
    "module_key": "you",
    "changes": "Yes",
-   "description": "Whether Ki may suggest you to other members for introductions.",
+   "description": "Whether Kipp may suggest you to other members for introductions.",
    "inputs": [
     {
      "name": "findable",
@@ -3107,11 +3485,11 @@
   },
   {
    "name": "list_learned_about_me",
-   "title": "What Ki learned about you: facts, Scouts’ notes, manner and interests.",
-   "module": "What Ki learned",
+   "title": "What Kipp learned about you: facts, Scouts’ notes, manner and interests.",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "No",
-   "description": "What Ki learned about you, newest first: facts about you, what Scouts noted about you in your Alliances, changes to how your Envoy’s replies read, and interests Ki found. Each item says where it came from, whether it is in use or only noticed, and whether it can be undone.",
+   "description": "What Kipp learned about you, newest first: facts about you, what Scouts noted about you in your Alliances, changes to how your Envoy’s replies read, and interests Kipp found. Each item says where it came from, whether it is in use or only noticed, and whether it can be undone.",
    "inputs": [
     {
      "name": "kind",
@@ -3159,8 +3537,8 @@
   },
   {
    "name": "undo_learned_about_me",
-   "title": "Undoes one thing Ki learned about you.",
-   "module": "What Ki learned",
+   "title": "Undoes one thing Kipp learned about you.",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "Yes, after a yes",
    "description": "Undoes one item of your list: a fact is taken out everywhere, a Scout’s note is taken out of its notes, a manner change comes off your Envoy, and something only noticed is closed so it is not suggested again for 30 days. Interests have no Undo here.",
@@ -3188,7 +3566,7 @@
   {
    "name": "list_my_remembered_facts",
    "title": "The facts your Envoy keeps about you, each with its id.",
-   "module": "What Ki learned",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "No",
    "description": "The facts your Envoy keeps about you, each with its id.",
@@ -3197,7 +3575,7 @@
   {
    "name": "update_my_remembered_fact",
    "title": "Corrects one of those facts in your own words, everywhere it was used.",
-   "module": "What Ki learned",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "Yes",
    "description": "Corrects one of those facts in your own words, everywhere it was used.",
@@ -3219,7 +3597,7 @@
   {
    "name": "delete_my_remembered_fact",
    "title": "Forgets one of those facts, everywhere it was used.",
-   "module": "What Ki learned",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "Yes, after a yes",
    "description": "Forgets one of those facts, everywhere it was used.",
@@ -3241,7 +3619,7 @@
   {
    "name": "keep_facts_from_my_messages",
    "title": "Keeps the facts your Envoy proposed from your own messages.",
-   "module": "What Ki learned",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "Yes, after a yes",
    "description": "Keeps the facts your Envoy proposed from your own messages.",
@@ -3256,11 +3634,11 @@
   },
   {
    "name": "confirm_interest",
-   "title": "Confirms an interest Ki worked out about you, or removes it.",
-   "module": "What Ki learned",
+   "title": "Confirms an interest Kipp worked out about you, or removes it.",
+   "module": "What Kipp learned",
    "module_key": "learned",
    "changes": "Yes",
-   "description": "Confirms an interest Ki worked out about you, or removes it.",
+   "description": "Confirms an interest Kipp worked out about you, or removes it.",
    "inputs": [
     {
      "name": "node_slug",
@@ -3282,7 +3660,7 @@
    "module": "Your logs",
    "module_key": "logs",
    "changes": "No",
-   "description": "Your own logs, newest first: what started each piece of work, which agent did it, the tools and skills it used, each Decision API question with the answer it chose, how long it took and how it ended. A log never shows what a model was sent or what a tool brought back. Ki keeps logs 30 days; without times you get the last 7 days. A key limited to some DUNAs reads only the work done in them.",
+   "description": "Your own logs, newest first: what started each piece of work, which agent did it, the tools and skills it used, each Decision API question with the answer it chose, how long it took and how it ended. A log never shows what a model was sent or what a tool brought back. Kipp keeps logs 30 days; without times you get the last 7 days. A key limited to some Organizations reads only the work done in them.",
    "inputs": [
     {
      "name": "since",
@@ -3300,7 +3678,7 @@
      "name": "kind",
      "type": "string",
      "required": false,
-     "about": "chat (a message you sent), tap (your tap on a card), event (work on something that happened about you) or wake (work Ki did for you on its own)."
+     "about": "chat (a message you sent), tap (your tap on a card), event (work on something that happened about you) or wake (work Kipp did for you on its own)."
     },
     {
      "name": "agent",
@@ -3312,7 +3690,7 @@
      "name": "duna_id",
      "type": "string",
      "required": false,
-     "about": "Only work done in this DUNA."
+     "about": "Only work done in this Organization."
     },
     {
      "name": "result",
@@ -3536,7 +3914,7 @@
    "module": "Your agents",
    "module_key": "agents",
    "changes": "No",
-   "description": "The agents you made, their helper agents too; or every agent you can talk to: Ki, the Guides, Scouts and Sages, your Envoy, and agents others made public.",
+   "description": "The agents you made, their helper agents too; or every agent you can talk to: Kipp, the Guides, Scouts and Sages, your Envoy, and agents others made public.",
    "inputs": [
     {
      "name": "kind",
@@ -3586,7 +3964,7 @@
    "module": "Your agents",
    "module_key": "agents",
    "changes": "No",
-   "description": "What one agent uses in each of its six parts. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only.",
+   "description": "What one agent uses in each of its six parts. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only.",
    "inputs": [
     {
      "name": "agent_id",
@@ -3608,7 +3986,7 @@
    "module": "Your agents",
    "module_key": "agents",
    "changes": "Yes, after a yes",
-   "description": "One change to one agent’s part. Your own agents and your Envoy; a DUNA’s Guide or Scout for its Catalyst only. Over MCP it first asks for a confirm code.",
+   "description": "One change to one agent’s part. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only. Over MCP it first asks for a confirm code.",
    "inputs": [
     {
      "name": "agent_id",
@@ -3795,7 +4173,7 @@
      "name": "actor",
      "type": "string",
      "required": false,
-     "about": "A published System Actor's ID or display name (use list_system_actors to discover current choices), a published Cloud Actor kind, or a DUNA profile's name such as \"Health Nut\""
+     "about": "A published System Actor's ID or display name (use list_system_actors to discover current choices), a published Cloud Actor kind, or an Organization profile's name such as \"Health Nut\""
     },
     {
      "name": "task",
@@ -3977,7 +4355,7 @@
    "module": "Knowledge",
    "module_key": "knowledge",
    "changes": "Yes",
-   "description": "Makes a knowledge base, as POST /v1/knowledge does: private unless you say otherwise, and who may read it is set at once. You may keep up to 200. In the Kiduna app, Ki also attaches it to the agent you are talking to when that agent is yours. To use it with one of your agents, assign it to the agent: change_agent_part, part wisdom.",
+   "description": "Makes a knowledge base, as POST /v1/knowledge does: private unless you say otherwise, and who may read it is set at once. You may keep up to 200. In the Kiduna app, Kipp also attaches it to the agent you are talking to when that agent is yours. To use it with one of your agents, assign it to the agent: change_agent_part, part wisdom.",
    "inputs": [
     {
      "name": "name",
@@ -4889,11 +5267,11 @@
   },
   {
    "name": "get_receiver_profile",
-   "title": "Your Field settings: which Realms and groups feed it, and how much.",
+   "title": "Your Field settings: which Fields and groups feed it, and how much.",
    "module": "Your Field",
    "module_key": "field",
    "changes": "No",
-   "description": "Your Field settings: which Realms and groups feed it, and how much.",
+   "description": "Your Field settings: which Fields and groups feed it, and how much.",
    "inputs": []
   },
   {

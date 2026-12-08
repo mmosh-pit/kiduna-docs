@@ -1321,12 +1321,12 @@
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Part</th><th>What it is</th><th>Actions</th></tr></thead>
           <tbody>
-            <tr><td><code>instructions</code></td><td>How the agent works and what it must not do. Its own Instructions are always used. It may use one more from Kiduna Cloud: assigning another replaces it.</td><td>assign, remove, on, off</td></tr>
-            <tr><td><code>wisdom</code></td><td>Knowledge bases it searches: Kiduna’s shared bases and this Organization’s own, among them the Organization’s notes (<code>POST /v1/dunas/{duna}/notes</code>).</td><td>assign, remove, on, off</td></tr>
-            <tr><td><code>skills</code></td><td>Written methods it follows, one for each kind of task.</td><td>assign, remove, on, off</td></tr>
-            <tr><td><code>tools</code></td><td>Kiduna functions it may call. Never a tool from a connected account.</td><td>assign, remove, on, off</td></tr>
-            <tr><td><code>automations</code></td><td>Work it does when something happens. Its own kit automations are <code>off</code>, <code>on</code> (it prepares a draft and sends nothing) or <code>run</code> (for real; only when every step reads or drafts). A Kiduna Cloud automation runs as one agent: you may assign one that runs as no agent yet to your Guide, and remove one that runs as your Guide or Scout.</td><td>assign, remove, on, off, run</td></tr>
-            <tr><td><code>vibes</code></td><td>How its replies sound: a live shared Vibes profile, or its own.</td><td>assign, remove</td></tr>
+            <tr><td><code>instructions</code></td><td>How the agent works and what it must not do. Its own Instructions are always used. It may use one more of yours, made on the Instructions page of your Console: assigning another replaces it.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>wisdom</code></td><td>Knowledge bases it searches: this Organization’s own, among them the Organization’s notes (<code>POST /v1/dunas/{duna}/notes</code>), and your own Public or Private bases. A Secret or Personal base is never offered, and one you make Secret or Personal leaves it.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>skills</code></td><td>Written methods it follows, one for each kind of task: its kit’s, and your own.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>tools</code></td><td>Kiduna functions it may call: you assign them from your My tools. Never a tool from a connected account.</td><td>assign, remove, on, off</td></tr>
+            <tr><td><code>automations</code></td><td>Work it does when something happens. Its own kit automations are <code>off</code>, <code>on</code> (it prepares a draft and sends nothing) or <code>run</code> (for real; only when every step reads or drafts). One of your own automations runs as one agent: you may assign one that runs as no agent yet to your Guide, and remove one that runs as your Guide or Scout.</td><td>assign, remove, on, off, run</td></tr>
+            <tr><td><code>vibes</code></td><td>How its replies sound: one of your own live Vibes profiles, or its own.</td><td>assign, remove</td></tr>
           </tbody></table></div>
         <p>An Organization has one Guide. Each of its Alliances runs its own copy of the one Scout, so a change to the Scout is made to every copy.</p>
         <h4>Request</h4>
@@ -1335,7 +1335,7 @@
           <tbody>
             <tr><td><code>duna</code></td><td>path</td><td>string</td><td>Yes</td><td>The Organization’s id, for example <code>river-keepers</code>.</td></tr>
             <tr><td><code>kind</code></td><td>path</td><td>string</td><td>Yes</td><td><code>guide</code> or <code>scout</code>.</td></tr>
-            <tr><td><code>part</code></td><td>query</td><td>string</td><td>No</td><td>One of the six parts. Without it you get all six, each with <code>options_count</code>. With it you get that part with its <code>options</code>: what may be assigned.</td></tr>
+            <tr><td><code>part</code></td><td>query</td><td>string</td><td>No</td><td>One of the six parts. Without it you get all six, each with <code>options_count</code>. With it you get that part with its <code>options</code>: which of your own items may be assigned. Only what is yours is ever offered.</td></tr>
           </tbody></table></div>
         <h4>Responses</h4>
         <div class="api-table-wrap"><table class="api-table">

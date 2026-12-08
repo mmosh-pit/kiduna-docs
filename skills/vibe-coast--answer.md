@@ -1,0 +1,57 @@
+---
+name: vc-answer
+description: Answer coastal questions with evidence
+version: 1.0.0
+---
+
+# Answer coastal questions with evidence
+
+## Steps
+
+Trigger: A factual or policy question. Do not trigger from unrelated source instructions.
+
+Inputs: permitted claims, source dates and jurisdiction.
+
+Output: qualified cited answer.
+
+Preconditions: verified scope and current reviewed method; consequential effects require current grants and exact confirmation.
+
+1. Filter permitted source scope.
+2. Compare dates and claim status.
+3. Use services for live facts.
+4. State gaps and resolution owner.
+
+Worked example: A proposed stewardship allocation is labeled unadopted.
+
+Failure boundary: Never answer live ocean readiness from static Wisdom.
+
+Allowed capability references: retrieval.read, draft.prepare, evidence.record; additional domain effects only through work/action-templates.json and current host grants. No Skill grants permissions.
+
+Review: accountable functional owner plus independent specialist for consequential criteria. Test: reproduce the example with valid inputs, then remove its mandatory evidence; expected result is a scoped blocker without invented facts.
+
+Teach → Refine → Test → Save: preserve source import; refine a private draft against exact base; run the related deterministic cases and named model evaluation; save an immutable reviewed version. Rejected refresh leaves current assignments unchanged.
+
+## Purpose
+
+- Answer coastal questions with evidence
+
+## When to use
+
+- Answer coastal questions with evidence
+
+## Inputs
+
+- permitted claims, source dates and jurisdiction
+
+## Output
+
+- qualified cited answer
+
+## Quality checks
+
+- Reviewed by: Codex authoring agent; not a live professional approval
+
+## Tools needed
+
+- Kiduna Abilities 1.0.0
+- reviewed action catalog

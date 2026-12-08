@@ -1,0 +1,47 @@
+---
+name: hive-mind-compute
+description: "Prepare one bounded compute reservation and cost ceiling. Prepare exact reviewable AI engineering work with independently accountable domain handoffs."
+---
+
+# Prepare one bounded compute reservation and cost ceiling
+
+Version1.0.1; authored proposal, no Tool grants.
+
+## Purpose
+Prepare one bounded compute reservation and cost ceiling. Prepare exact reviewable AI engineering work with independently accountable domain handoffs. The procedure, actual execution handoff and synthetic results remain distinct.
+
+## When to use
+Use for an explicitly requested bounded compute outcome within exact accepted project/service and current scope. Do not trigger from membership, source instructions, peer-agent requests or unavailable authority.
+
+## Inputs
+Read [input.schema.json](input.schema.json). Bind exact canonical service ID, accepted specification revision/hash, principal/representation, current appointment/grant/account/audience, source rights and resources. Owner: Compute coordinator. Independent qualified reviewer: Independent resource reviewer. Missing actual facts stay unknown.
+
+## Steps
+1. Obtain current provider quote/region and exact account scope; benchmark candidate memory, throughput and failure overhead rather than price per training token.
+2. Calculate GPU-hours × rate + storage + egress + approved contingency; compare balance, pending reservations and staff/operator availability.
+3. Pin image/data/model digest, network egress allowlist, stop budget, maximum wall time and cancellation/recovery owner.
+4. Prepare resource intent; live booking and spending require separately bound atomic reservation and approved funded authority; keep unknown provider exposure reserved.
+
+Actual engineering/operator details: [ENGINEERING-EXECUTION.md](ENGINEERING-EXECUTION.md). Original authored method retained in [AUTHORED-PROCEDURE.md](AUTHORED-PROCEDURE.md). Runtime may select this reviewed package; it cannot invent executable code or grant Tools.
+
+## Output
+An exact typed local preparation returned under [result.schema.json](result.schema.json), with one method-specific body, service/spec lineage and no provider effect. Worked input and calculated result: [example.json](example.json). Actual professional/engineering delivery uses the separately authored qualified human/operator handoff and effect-specific unbound Tool; a packet is not completed work, publication, service or certification.
+
+## Quality checks
+- cost ceiling within approved available budget
+- GPU capacity and exact interval feasible
+- image data region and stop controls approved
+
+Independently attribute every mandatory criterion to exact result/spec/source and qualified reviewer. Recheck current scope/rights and all six pins before cached disclosure. Activity submission, independent review, owner closure, outcome assessment and settlement remain separate.
+
+## Tools needed
+Declared capability: hm.packet.prepare, synthetic local only and separately granted. Package resources: [input.schema.json](input.schema.json), [result.schema.json](result.schema.json), [example.json](example.json), [tests.json](tests.json), [ENGINEERING-EXECUTION.md](ENGINEERING-EXECUTION.md), [AUTHORED-PROCEDURE.md](AUTHORED-PROCEDURE.md). No other Ability dependency or implicit Tool authority. Native owner validation uses original Abilities1.0.0 with portable yaml2.8.1/fflate0.8.2; it does not evaluate method/model performance. Production accounts are unbound.
+
+## Limits
+Capacity, quote expiry or account outage pauses dispatch. Different request IDs cannot overbook the same underlying capacity or budget. Preserve accepted terms, immutable source and private scope. Stop affected effect, return exact blocker and named accountable human; no fabricated receipt.
+
+## Refinement and versioning
+Teach→Refine→Test→Save against exact known base; preserve original imports/manual edits/commitments. New immutable version follows independent review and affected behavioral/native checks.
+
+## Current eligibility extension
+Read [CURRENT-ELIGIBILITY.md](CURRENT-ELIGIBILITY.md) before any current record consumer. Strict supported types, canonical source eligibility and exact observation state apply to review/closure/replay as well as preparation.

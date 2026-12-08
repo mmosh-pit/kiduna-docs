@@ -1,5 +1,6 @@
 const pages = {
   overview: { title: 'Overview', headings: ['Choose the right interface'] },
+  'start-here': { title: 'Start here', headings: ['Bring Kipp into your coding agent', 'The Kipp kit', 'Try these first'] },
   'quickstart-guide': { title: 'Quickstart', headings: ['Sign in to Kiduna', 'Create and save your API key', 'Choose your connection', 'Send your first API request', 'If the request does not work', 'What would you like to do next?'] },
   'keys-guide': { title: 'Create and manage keys', headings: ['Start with Quickstart', 'Test your key', 'Manage an existing key'] },
   'http-chat': { title: 'HTTP API', headings: ['All endpoints', 'Every request', 'GET /v1/me', 'GET /v1/capabilities', 'GET /v1/agents', 'POST /v1/agents/{agent_id}/chat', 'POST /v1/chat', 'GET /v1/skills', 'GET /v1/skills/{skill_id}'] },
@@ -771,6 +772,8 @@ function bindCodeTabs() {
 function navigate() {
   const legacyRoutes = {
     quickstart: 'quickstart-guide',
+    start: 'start-here',
+    kit: 'start-here',
     keys: 'keys-guide',
     'skills-reference': 'skills',
     'rate-reference': 'rate-simple',

@@ -1,0 +1,27 @@
+# The Kipp kit
+
+The Kipp kit helps Claude Code or Codex work with Kiduna for you: your Realm, your Organizations, their Guides and
+Scouts, and Kipp's other tools.
+
+## How it gets here
+
+You don't install it by hand. On kipp.now, sign in and press **Make my prompt**, then paste the prompt into Claude
+Code or Codex. The prompt:
+
+1. trades a one-time activation code for your Kiduna API key and keeps the key in the agent's own MCP settings, so
+   you never see or paste the key;
+2. downloads this kit, unpacks it into `~/kipp-kit` and reads `START_HERE.md`.
+
+## What is inside
+
+- `START_HERE.md`: the coding agent's first steps.
+- `AGENTS.md`: how to work with Kiduna (Codex reads this name).
+- `CLAUDE.md`: the same for Claude Code.
+- `kit.json`: the kit's name, version and where updates come from.
+- `skills/`: three skills. `kipp-kit` runs when a session starts; `kiduna-realm` is for your Realm;
+  `kiduna-organization` is for your Organizations, their Guides and Scouts.
+
+## Updates
+
+Each time it starts, the agent compares the kit's version with the version file on the Kiduna docs and updates the
+kit when a newer one is out.

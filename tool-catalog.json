@@ -8,16 +8,16 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "No",
-   "description": "The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations and Fields it holds. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every place not moved elsewhere.",
+   "description": "The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations it holds. Every Realm is public for now. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every Organization not in another Realm.",
    "inputs": []
   },
   {
    "name": "get_world",
-   "title": "One Realm: its words, its Ranger, its board, its Organizations, Fields and portals.",
+   "title": "One Realm: its words, its Ranger and its welcome, its Organizations, its portals and its world JSON’s version.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "No",
-   "description": "One Realm: its words, its Ranger, its 8×8 board (64 tiles, each with a ground and at most one thing: an Organization, a Field, a portal, a landmark or the arrival), its Organizations and Fields, and its portals.",
+   "description": "One Realm: its words, its Ranger (its name, how it greets and what it asks newcomers; read its six parts with get_agent_parts and its id), its Organizations, its portals (the open ones; the asked ones too for its Catalyst) and its world JSON’s version. Read the document itself with get_world_json.",
    "inputs": [
     {
      "name": "world",
@@ -29,20 +29,43 @@
   },
   {
    "name": "get_world_map",
-   "title": "The Map: the Realms you can see and the open portals between them.",
+   "title": "A Realm’s own map: the Realms its open portals connect it with. Without a Realm, the whole Map.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "No",
-   "description": "The Map: the Realms you can see and the open portals between them. Each portal goes both ways.",
-   "inputs": []
+   "description": "A Realm’s own map: the Realm and the Realms its open portals connect it with. Each portal goes both ways. Without a Realm: the whole Map, every Realm you can see and the open portals between them.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": false,
+     "about": "The Realm’s id. Leave it out for the whole Map."
+    }
+   ]
+  },
+  {
+   "name": "get_world_json",
+   "title": "A Realm’s world JSON: the Flame world document, with its version.",
+   "module": "Realms & Rangers",
+   "module_key": "realms",
+   "changes": "No",
+   "description": "A Realm’s world JSON: the Flame world document the Kipp app draws (its scenes, entry and the sprites it names), with its version. world is null and version 0 until it is first saved. Read it before update_world_json.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    }
+   ]
   },
   {
    "name": "create_world",
-   "title": "Makes a new Realm. You become its Catalyst and Kiduna makes its Ranger.",
+   "title": "Makes a new Realm with its first Organization and its Ranger. You become its Catalyst.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Makes a new Realm, a new world in Kipp. Every Realm is public for now. You become its Catalyst, Kiduna makes its Ranger, and its board starts with the arrival on tile (3, 4). It needs the same stake as making an Organization.",
+   "description": "Makes a new Realm with its first Organization and its Ranger, in one step: nothing is kept if a part fails. A Realm is one Ranger with one or more Organizations. Give organization_id (one you are Catalyst of: it moves in, unless it is the last one of another Realm) or a new Organization’s details, made as create_duna makes one. Its Ranger greets newcomers and asks them what you wrote: give its name, how it greets and what it asks, or leave them out and it is called “<Realm> Ranger” and greets in its own words. Every Realm is public for now. You become its Catalyst and Kiduna makes its Ranger. It needs the same stake as making an Organization.",
    "inputs": [
     {
      "name": "name",
@@ -57,16 +80,82 @@
      "about": "What the Realm is for."
     },
     {
-     "name": "ground",
+     "name": "organization_id",
      "type": "string",
      "required": false,
-     "about": "The board’s ground: grass (the default), soil, stone, sand, snow, water or road."
+     "about": "An Organization you are Catalyst of, to move in as the first one. Give this or the new Organization’s details."
+    },
+    {
+     "name": "new_organization_name",
+     "type": "string",
+     "required": false,
+     "about": "A new first Organization’s name (as create_duna’s name)."
+    },
+    {
+     "name": "new_organization_mission",
+     "type": "string",
+     "required": false,
+     "about": "Its mission: 10 to 4,000 characters."
+    },
+    {
+     "name": "new_organization_domains",
+     "type": "list of strings",
+     "required": false,
+     "about": "At least one, from the domains of list_dunas."
+    },
+    {
+     "name": "new_organization_slogan",
+     "type": "string",
+     "required": false,
+     "about": "Up to 500 characters."
+    },
+    {
+     "name": "chapter_state",
+     "type": "string",
+     "required": false,
+     "about": "Where its first chapter meets: a two-letter US state, for example WV."
+    },
+    {
+     "name": "chapter_county",
+     "type": "string",
+     "required": false,
+     "about": "The county it meets in. Give this or chapter_city."
+    },
+    {
+     "name": "chapter_city",
+     "type": "string",
+     "required": false,
+     "about": "Or the town it meets in."
+    },
+    {
+     "name": "why",
+     "type": "string",
+     "required": false,
+     "about": "For a new Organization: 3 to 500 characters. Kept in the audit."
+    },
+    {
+     "name": "ranger_name",
+     "type": "string",
+     "required": false,
+     "about": "Its Ranger’s name: 2 to 80 characters. Left out, it is “<Realm> Ranger”."
+    },
+    {
+     "name": "ranger_greeting",
+     "type": "string",
+     "required": false,
+     "about": "How its Ranger greets a newcomer, in your words: up to 500 characters."
+    },
+    {
+     "name": "ranger_questions",
+     "type": "list of strings",
+     "required": false,
+     "about": "What its Ranger asks a newcomer, in order: up to six questions of 2 to 200 characters."
     },
     {
      "name": "confirmed",
      "type": "boolean",
      "required": false,
-     "about": "True only after the person said yes to this exact change."
+     "about": "True only after the person said yes to this exact Realm, Organization and Ranger."
     },
     {
      "name": "confirm_code",
@@ -78,11 +167,11 @@
   },
   {
    "name": "update_world",
-   "title": "Changes a Realm’s name, description or ground. Its Catalyst only.",
+   "title": "Changes a Realm’s name or description, or its Ranger’s name, greeting or questions. Its Catalyst only.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Changes a Realm’s name, description or ground. Only its Catalyst can. Every Realm stays public for now. When its name or description changes, Kiduna renews its Ranger’s words.",
+   "description": "Changes a Realm’s name or description, or its Ranger’s name, greeting or questions. Only its Catalyst can. Give only what changes. Every Realm stays public for now. The Genesis Ranger’s words stay as they are. When its words change, Kiduna renews its Ranger’s words.",
    "inputs": [
     {
      "name": "world",
@@ -94,19 +183,31 @@
      "name": "name",
      "type": "string",
      "required": false,
-     "about": "A new name: give only what changes."
+     "about": "The new name: 2 to 80 characters."
     },
     {
      "name": "description",
      "type": "string",
      "required": false,
-     "about": "A new description."
+     "about": "The new description."
     },
     {
-     "name": "ground",
+     "name": "ranger_name",
      "type": "string",
      "required": false,
-     "about": "grass, soil, stone, sand, snow, water or road."
+     "about": "Its Ranger’s new name: 2 to 80 characters. “<Realm> Ranger” makes it follow the Realm’s name again."
+    },
+    {
+     "name": "ranger_greeting",
+     "type": "string",
+     "required": false,
+     "about": "How its Ranger greets a newcomer: up to 500 characters. An empty one takes the greeting away."
+    },
+    {
+     "name": "ranger_questions",
+     "type": "list of strings",
+     "required": false,
+     "about": "What its Ranger asks a newcomer, in order, in place of the ones it has: up to six. An empty list takes them away."
     },
     {
      "name": "confirmed",
@@ -123,12 +224,12 @@
    ]
   },
   {
-   "name": "update_world_tile",
-   "title": "Sets one tile of a Realm’s board: its ground, the thing on it, or both.",
+   "name": "update_world_json",
+   "title": "Saves a Realm’s world JSON as a whole. Its Catalyst only.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Sets one tile of a Realm’s 8×8 board: its ground, the thing on it, or both. A tile holds at most one thing; a place, a portal or the arrival put on a new tile moves there. Nothing stands on water. Only the Realm’s Catalyst can.",
+   "description": "Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites and pictures are files of their own that it names.",
    "inputs": [
     {
      "name": "world",
@@ -137,46 +238,16 @@
      "about": "The Realm’s id, for example genesis or sun-valley."
     },
     {
-     "name": "x",
+     "name": "version",
      "type": "integer",
      "required": true,
-     "about": "The tile’s column, 0 to 7."
+     "about": "The version that was read."
     },
     {
-     "name": "y",
-     "type": "integer",
+     "name": "world_json",
+     "type": "object",
      "required": true,
-     "about": "The tile’s row, 0 to 7."
-    },
-    {
-     "name": "ground",
-     "type": "string",
-     "required": false,
-     "about": "grass, soil, stone, sand, snow, water or road."
-    },
-    {
-     "name": "thing_kind",
-     "type": "string",
-     "required": false,
-     "about": "organization, field, portal (an open portal), landmark or arrival (where visitors arrive)."
-    },
-    {
-     "name": "thing_ref",
-     "type": "string",
-     "required": false,
-     "about": "The Organization’s id, the Field’s slug or the portal’s id."
-    },
-    {
-     "name": "thing_label",
-     "type": "string",
-     "required": false,
-     "about": "A landmark’s name, for example Old Oak, or the words shown for the thing."
-    },
-    {
-     "name": "clear_thing",
-     "type": "boolean",
-     "required": false,
-     "about": "True to take the thing off this tile."
+     "about": "The whole document, a JSON object."
     },
     {
      "name": "confirmed",
@@ -193,12 +264,12 @@
    ]
   },
   {
-   "name": "move_place_to_world",
-   "title": "Moves an Organization or a Field you run into a Realm you run.",
+   "name": "move_organization_to_world",
+   "title": "Moves an Organization you run into a Realm you run.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Moves an Organization or a Field into a Realm. You must run that Realm and be the Organization’s Catalyst, or the person who made the Field. Its tile on its old Realm’s board is cleared. The Big Kiduna stays in the Genesis Realm.",
+   "description": "Moves an Organization (with its Guide and Scouts) into a Realm. You must run that Realm and be the Organization’s Catalyst. The last Organization of another Realm stays there, and The Big Kiduna stays in the Genesis Realm.",
    "inputs": [
     {
      "name": "world",
@@ -207,16 +278,10 @@
      "about": "The Realm’s id, for example genesis or sun-valley."
     },
     {
-     "name": "kind",
+     "name": "organization_id",
      "type": "string",
      "required": true,
-     "about": "organization or field."
-    },
-    {
-     "name": "ref",
-     "type": "string",
-     "required": true,
-     "about": "The Organization’s id or the Field’s slug."
+     "about": "The Organization’s id."
     },
     {
      "name": "confirmed",
@@ -233,12 +298,12 @@
    ]
   },
   {
-   "name": "take_place_out_of_world",
-   "title": "Takes an Organization or a Field out of a Realm: it goes back to the Genesis Realm.",
+   "name": "take_organization_out_of_world",
+   "title": "Takes an Organization out of a Realm: it goes back to the Genesis Realm.",
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Takes an Organization (with its Guide and Scouts) or a Field (with its Sage) out of a Realm. It goes back to the Genesis Realm, which holds every place not in another Realm, and its tile on this board is cleared. The Realm’s Catalyst can, and so can the Organization’s own Catalyst or the person who made the Field. To make a new Organization straight in a Realm, use create_duna with realm.",
+   "description": "Takes an Organization (with its Guide and Scouts) out of a Realm. It goes back to the Genesis Realm, which holds every Organization not in another Realm. A Realm keeps at least one Organization, so its last one stays. The Realm’s Catalyst can, and so can the Organization’s own Catalyst. To make a new Organization straight in a Realm, use create_duna with realm.",
    "inputs": [
     {
      "name": "world",
@@ -247,16 +312,10 @@
      "about": "The Realm’s id. Not the Genesis Realm."
     },
     {
-     "name": "kind",
+     "name": "organization_id",
      "type": "string",
      "required": true,
-     "about": "organization or field."
-    },
-    {
-     "name": "ref",
-     "type": "string",
-     "required": true,
-     "about": "The Organization’s id or the Field’s slug."
+     "about": "The Organization’s id."
     },
     {
      "name": "confirmed",
@@ -278,7 +337,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Asks for a portal from your Realm to another Realm. The other Realm’s Catalyst says yes or no; once yes, it opens both ways and shows on the Map. Someone who runs both Realms opens it at once.",
+   "description": "Asks for a portal from your Realm to another Realm. The other Realm’s Catalyst says yes or no; once yes, it opens both ways and shows on both Realms’ maps. Someone who runs both Realms opens it at once.",
    "inputs": [
     {
      "name": "world",
@@ -352,7 +411,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Closes an open portal of your Realm; it leaves both boards. Either Realm’s Catalyst can.",
+   "description": "Closes a portal of your Realm; it leaves both Realms’ maps. Either Realm’s Catalyst can.",
    "inputs": [
     {
      "name": "portal_id",
@@ -3964,7 +4023,7 @@
    "module": "Your agents",
    "module_key": "agents",
    "changes": "No",
-   "description": "What one agent uses in each of its six parts. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only.",
+   "description": "What one agent uses in each of its six parts. Your own agents and your Envoy; an Organization’s Guide or Scout, or a Realm’s Ranger, for its Catalyst only.",
    "inputs": [
     {
      "name": "agent_id",
@@ -3986,7 +4045,7 @@
    "module": "Your agents",
    "module_key": "agents",
    "changes": "Yes, after a yes",
-   "description": "One change to one agent’s part. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only. Over MCP it first asks for a confirm code.",
+   "description": "One change to one agent’s part. Your own agents and your Envoy; an Organization’s Guide or Scout, or a Realm’s Ranger, for its Catalyst only. Over MCP it first asks for a confirm code.",
    "inputs": [
     {
      "name": "agent_id",

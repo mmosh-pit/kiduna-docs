@@ -1,38 +1,40 @@
 ---
 name: realm-building
-description: Read Realms and the Map, and help a Realm's Catalyst make and change their Realm, its 8×8 board, its places (in, out, or a new Organization in it) and its portals, one confirmed change at a time.
+description: Read Realms and their maps, and help a Realm's Catalyst make and change their Realm, its Ranger's name and welcome, its Organizations (in, out, or a new one in it), its portals and its world JSON, one confirmed change at a time.
 ---
 
 # Realm building
 
 ## Purpose
 
-A Realm is a world on the Kiduna platform. Its Catalyst makes it and runs it, its Ranger is its agent, and it holds Organizations and Fields. Its 8×8 board shows them: every tile has a ground and at most one thing. Portals join Realms once both Catalysts said yes, and the Map shows the Realms and their open portals. Everything that existed before Realms starts in the Genesis Realm, The Big Kiduna — Welcome Center.
+A Realm is one Ranger with one or more Organizations. Its Catalyst makes it with its first Organization (one of theirs, or a new one made with it) and runs it, and it always keeps at least one Organization. Portals join Realms once both Catalysts said yes: each Realm's own map shows the Realms it is connected with. Its world JSON is the Flame world document (scenes, entry, sprites) the Kipp app draws. Every Organization not in another Realm is in the Genesis Realm, The Big Kiduna — Welcome Center.
 
 ## When to use
 
-- Someone asks what Realms there are, what is in a Realm, or what the Map shows.
-- A person wants to make a Realm, rename it, describe it or change who sees it.
-- A Catalyst wants to arrange the board, move an Organization or a Field into or out of their Realm, make a new Organization in it, or ask for, answer or close a portal.
+- Someone asks what Realms there are, what is in a Realm, or what a Realm is connected with.
+- A person wants to make a Realm, rename it or describe it.
+- A Catalyst wants to rename their Realm's Ranger, or change how it greets newcomers or what it asks them.
+- A Catalyst wants to move an Organization into or out of their Realm, make a new Organization in it, ask for, answer or close a portal, or read or change their Realm's world JSON.
 
 ## Inputs
 
-What the person asked, the Realms and boards the tools return this turn, and the person's own rights as the backend reports them (mine, mayChange).
+What the person asked, the Realms, maps and world JSON the tools return this turn, and the person's own rights as the backend reports them (mine, mayChange).
 
 ## Steps
 
-1. Read before you answer: `list_worlds` for the Realms on their Map, `get_world` for one Realm, `get_world_map` for the Map.
-2. Answer from what was read. Name only Realms, places and portals the tools returned.
+1. Read before you answer: `list_worlds` for the Realms they can see, `get_world` for one Realm, `get_world_map` with a Realm for its own map (without one, the whole Map), `get_world_json` for its world JSON.
+2. Answer from what was read. Name only Realms, Organizations and portals the tools returned.
 3. For a change, prepare it with the tool and show the person the exact change the tool returns for confirmation. Call the tool again with confirmed=true only after they say yes.
-4. Making a Realm: ask for its name, and its visibility if they did not say it; the rest can wait. Say they become its Catalyst and that its Ranger is made for it.
-5. The board: x and y go from 0 to 7. One thing a tile; a place, a portal or the arrival put on a new tile moves there; nothing stands on water.
-6. Moving a place in: an Organization moves when they run the Realm and are its Catalyst; a Field when they made it. The Big Kiduna stays in the Genesis Realm. Taking one out (`take_place_out_of_world`) sends it back to the Genesis Realm; the Realm's Catalyst can, and so can the place's own Catalyst or maker. A new Organization made with `create_duna` and `realm` starts in that Realm with its Guide and its first chapter's Scout; they must run the Realm.
-7. Portals: they ask from their Realm; the other Catalyst says yes or no; once yes it goes both ways and shows on the Map.
-8. After a change, read the Realm again and say in one sentence what changed.
+4. Making a Realm: ask for its name, its first Organization (one they are Catalyst of, or a new one: its name, mission, domains, where its first chapter meets, and why) and its Ranger: what to call it, how it greets a newcomer and what it asks them (up to six questions, in order). The Ranger's words may be left out: it is then called "<Realm> Ranger" and greets in its own words. Say they become its Catalyst and that its Ranger is made for it.
+5. Its Ranger: `update_world` with only what changes of `ranger_name`, `ranger_greeting` and `ranger_questions`; an empty greeting or list takes it away. The Genesis Ranger's words stay as they are.
+6. Organizations: one moves in when they run the Realm and are its Catalyst. The Big Kiduna stays in the Genesis Realm, and a Realm's last Organization stays where it is. Taking one out sends it back to the Genesis Realm; the Realm's Catalyst can, and so can the Organization's own Catalyst. A new Organization made with `create_duna` and `realm` starts in that Realm with its Guide and its first chapter's Scout; they must run the Realm.
+7. Portals: they ask from their Realm; the other Catalyst says yes or no; once yes it goes both ways and shows on both Realms' maps.
+8. World JSON: read it first, change it as a whole, and save it with the version that was read. When the save says it changed since, read it again and make the change on that.
+9. After a change, read the Realm again and say in one sentence what changed.
 
 ## Output
 
-A short answer, the exact change to confirm, or one sentence on what changed. For the board, name tiles as (x, y).
+A short answer, the exact change to confirm, or one sentence on what changed.
 
 ## Quality checks
 
@@ -42,8 +44,8 @@ A short answer, the exact change to confirm, or one sentence on what changed. Fo
 
 ## Tools needed
 
-- `list_worlds`, `get_world`, `get_world_map`: read.
-- `create_world`, `update_world`, `update_world_tile`, `move_place_to_world`, `take_place_out_of_world`: change a Realm.
+- `list_worlds`, `get_world`, `get_world_map`, `get_world_json`: read.
+- `create_world`, `update_world`, `update_world_json`, `move_organization_to_world`, `take_organization_out_of_world`: change a Realm and its Ranger's words.
 - `create_duna` with `realm`: a new Organization in a Realm.
 - `create_world_portal`, `answer_world_portal`, `close_world_portal`: portals.
 

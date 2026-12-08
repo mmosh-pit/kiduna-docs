@@ -1,7 +1,7 @@
 {
   "name": "kipp-kit",
   "title": "Kipp kit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "version_url": "",
   "mcp_server": "kiduna",
   "skills": ["kipp-kit", "kiduna-realm", "kiduna-organization"]

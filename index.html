@@ -247,7 +247,7 @@
             <tr><td><a class="api-link" href="#http-chat/learned-undo"><span class="method post">POST</span><code>/v1/learned/{item}/undo</code></a></td><td>Undoes one thing Kipp learned about you.</td><td><code>learned.undo</code></td></tr>
             <!-- api-rows-6dec:end -->
             <!-- api-rows-7dec:start -->
-            <tr><td><a class="api-link" href="#http-chat/parts"><span class="method get">GET</span><code>/v1/agents/{agent_id}/parts</code></a></td><td>One agent’s six parts: your own agents and your Envoy, or your Organization’s Guide or Scout as its Catalyst.</td><td><code>agents.read</code></td></tr>
+            <tr><td><a class="api-link" href="#http-chat/parts"><span class="method get">GET</span><code>/v1/agents/{agent_id}/parts</code></a></td><td>One agent’s six parts: your own agents and your Envoy, your Organization’s Guide or Scout as its Catalyst, or your Realm’s Ranger.</td><td><code>agents.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/part-change"><span class="method post">POST</span><code>/v1/agents/{agent_id}/parts</code></a></td><td>Writes, assigns, removes, or switches on or off one item of one agent’s part.</td><td><code>agents.manage</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/knowledge"><span class="method get">GET</span><code>/v1/knowledge</code></a></td><td>Your own knowledge bases, and which of your agents use each.</td><td><code>agents.read</code></td></tr>
             <tr><td><a class="api-link" href="#http-chat/knowledge-make"><span class="method post">POST</span><code>/v1/knowledge</code></a></td><td>Makes a knowledge base.</td><td><code>agents.manage</code></td></tr>
@@ -1022,6 +1022,7 @@
           <tbody>
             <tr><td>An agent you made, and your Envoy</td><td>You.</td></tr>
             <tr><td>An Organization’s Guide or Scout</td><td>The Organization’s Catalyst. The answers are those of <a href="#http-chat/agent-parts"><code>/v1/dunas/{duna}/agents/{kind}/parts</code></a>.</td></tr>
+            <tr><td>A Realm’s Ranger (<code>ranger-</code> and the Realm’s id)</td><td>The Realm’s Catalyst, as for a Guide: assign your own items and switch its own on or off. Its own Instructions stay Kiduna’s.</td></tr>
             <tr><td>Kipp and the Sages</td><td>Nobody: the Kiduna team changes them in Kiduna Cloud (<code>403 team_only</code>).</td></tr>
             <tr><td>A Mask or a helper (worker) agent of yours</td><td>You, in the Kiduna app (<code>409 changed_in_the_app</code>).</td></tr>
             <tr><td>Someone else’s agent</td><td>Nobody (<code>404 agent_not_found</code>).</td></tr>
@@ -1052,8 +1053,9 @@
             <tr><td>200</td><td><code>agent</code>, <code>parts</code>, <code>note</code></td><td>You may read it.</td></tr>
             <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td><code>part</code> is not one of the six.</td></tr>
             <tr><td>403</td><td><code>team_only</code></td><td>Kipp or a Sage: the Kiduna team changes them in Kiduna Cloud.</td></tr>
-            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some Organizations: it reaches none of your own agents and not your Envoy; and for a Guide or Scout, not another Organization’s.</td></tr>
+            <tr><td>403</td><td><code>integration_duna_forbidden</code></td><td>The key is limited to some Organizations: it reaches none of your own agents, no Realm’s Ranger and not your Envoy; and for a Guide or Scout, not another Organization’s.</td></tr>
             <tr><td>403</td><td><code>not_this_duna_catalyst</code></td><td>A Guide or Scout of an Organization where you are not the Catalyst.</td></tr>
+            <tr><td>403</td><td><code>not_this_realm_catalyst</code></td><td>A Realm’s Ranger where you are not the Realm’s Catalyst.</td></tr>
             <tr><td>404</td><td><code>agent_not_found</code></td><td>No agent has that id, or it is someone else’s.</td></tr>
             <tr><td>409</td><td><code>changed_in_the_app</code></td><td>A Mask or a helper agent of yours: change it in the Kiduna app.</td></tr>
             <tr><td>401</td><td><code>sign_in_again</code></td><td>Kiduna could not confirm the key’s account just now. Try again.</td></tr>
@@ -1137,7 +1139,7 @@
             <tr><td>409</td><td><code>runs_as_another</code></td><td>The automation runs as an agent that is not yours.</td></tr>
             <tr><td>413</td><td><code>too_long</code></td><td>The words are too long.</td></tr>
             <tr><td>422</td><td><code>invalid_request</code> and <code>fields</code></td><td>A field is missing, too long, or not one of the allowed values.</td></tr>
-            <tr><td>403</td><td><code>team_only</code><br><code>integration_duna_forbidden</code><br><code>not_this_duna_catalyst</code></td><td>As for <a href="#http-chat/parts">reading</a>.</td></tr>
+            <tr><td>403</td><td><code>team_only</code><br><code>integration_duna_forbidden</code><br><code>not_this_duna_catalyst</code><br><code>not_this_realm_catalyst</code></td><td>As for <a href="#http-chat/parts">reading</a>.</td></tr>
             <tr><td>404</td><td><code>agent_not_found</code></td><td>No agent has that id, or it is someone else’s.</td></tr>
             <tr><td>409</td><td><code>changed_in_the_app</code></td><td>A Mask or a helper agent of yours: change it in the Kiduna app.</td></tr>
             <tr><td>503</td><td><code>backend_unreachable</code></td><td>Kiduna could not reach your Envoy’s Essence or check a Catalyst seat just now. Try again in a moment.</td></tr>
@@ -1795,7 +1797,7 @@ socket.onmessage = (event) =&gt; {
     <template id="page-tools">
       <div class="article-head"><p class="eyebrow">MCP</p><h2>MCP Tools</h2><p class="lead">Every Kiduna tool an API key opens, sorted into modules: what it is for, what it takes, and whether it changes anything. Your account’s rights decide what each call may do.</p><p class="lead">Names in code: the API keeps its first names. An Organization is <code>duna</code> (for example <code>duna_id</code>), a Field is <code>realm</code> in the map tools, and Kipp is <code>ki</code> (for example <code>"kind": "ki"</code>).</p></div>
       <!-- tools-by-module:start -->
-      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/realms">Realms &amp; Rangers <span>11</span></a><a href="#tools/dunas">Organizations <span>22</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Fields &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Kipp learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>10</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
+      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/realms">Realms &amp; Rangers <span>12</span></a><a href="#tools/dunas">Organizations <span>22</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Fields &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Kipp learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>10</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
       <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 20 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the Organizations, Guides &amp; Scouts, Fields &amp; Sparks, What Kipp learned and Your logs modules also show what they answer.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Rule</th><th>Details</th></tr></thead>
@@ -1808,31 +1810,32 @@ socket.onmessage = (event) =&gt; {
             <tr><td>Never over a key</td><td>Tools that move the Kiduna app’s own screen, the one that keeps a newcomer’s answers to their Ranger, and the tools of accounts you connected (Gmail, Bluesky, Telegram and others), are not opened to an API key.</td></tr>
             <tr><td>Who may</td><td>Every tool acts as the key’s account. Kiduna checks that account’s rights on each call, as in the app.</td></tr>
           </tbody></table></div></section>
-      <section data-anchor="realms"><h3>Realms &amp; Rangers</h3><p>A Realm is one world in Kipp, the app people install once. It holds Organizations and Fields, and its Ranger is the agent that greets people there. Everyone starts in the Genesis Realm, The Big Kiduna — Welcome Center: when someone signs up, Kiduna makes their Envoy, and the Genesis Ranger says hello once in Kipp’s chat and asks four short questions in place of the onboarding forms. Anyone may make a Realm with the same stake as an Organization: they become its Catalyst and Kiduna makes its Ranger. Each Realm has an 8×8 board; every tile has a ground and at most one thing. Its Catalyst moves Organizations and Fields in and out, or makes a new Organization in it. In a chat with a Ranger, the Ranger leads, and brings in the Guide or a Scout of an Organization in its Realm, or the Sage of a Field there, for the message that needs one. Portals join two Realms once both Catalysts said yes, and the Map shows the Realms and their open portals; people switch worlds from the Map. Every Realm is public for now. A key limited to some Organizations reads Realms but changes none. Fields are not Realms (see <a href="#tools/realms-sparks">Fields &amp; Sparks</a>), and neither are Kiduna’s older <a href="#tools/realm-groups">Realm groups</a>.</p>
+      <section data-anchor="realms"><h3>Realms &amp; Rangers</h3><p>A Realm is one world in Kipp, the app people install once: one Ranger with one or more Organizations. Its Ranger is the agent that greets people there. Everyone starts in the Genesis Realm, The Big Kiduna — Welcome Center: when someone signs up, Kiduna makes their Envoy, and the Genesis Ranger says hello once in Kipp’s chat and asks four short questions in place of the onboarding forms. Anyone may make a Realm with the same stake as an Organization, together with its first Organization (one of theirs, or a new one made with it): they become its Catalyst and Kiduna makes its Ranger. Its Catalyst names the Ranger and writes how it greets newcomers and what it asks them (up to six questions); left out, it is called “&lt;Realm&gt; Ranger” and greets in its own words. Its Catalyst gives it their own Instructions, Wisdom, Skills, Tools, Automations and Vibes as for a Guide (see get_agent_parts); the Genesis Ranger’s words stay Kiduna’s. A Realm keeps at least one Organization. Its Catalyst moves Organizations in and out, or makes a new Organization in it. In a chat with a Ranger, the Ranger leads, and brings in the Guide or a Scout of an Organization in its Realm for the message that needs one. Portals join two Realms once both Catalysts said yes: each Realm’s own map shows the Realms its open portals connect it with, and people switch worlds from the Map. Each Realm keeps its world JSON, the Flame world document the Kipp app draws; your coding agent reads it with get_world_json and saves it with update_world_json. Every Realm is public for now. A key limited to some Organizations reads Realms but changes none. Fields are not Realms (see <a href="#tools/realms-sparks">Fields &amp; Sparks</a>), and neither are Kiduna’s older <a href="#tools/realm-groups">Realm groups</a>.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
             <tr><td><a class="api-link" href="#tools/list_worlds"><code>list_worlds</code></a></td><td>Lists the Realms on your Map, yours first, each with its Ranger.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_world"><code>get_world</code></a></td><td>One Realm: its words, its Ranger, its board, its Organizations, Fields and portals.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/get_world_map"><code>get_world_map</code></a></td><td>The Map: the Realms you can see and the open portals between them.</td><td>No</td></tr>
-            <tr><td><a class="api-link" href="#tools/create_world"><code>create_world</code></a></td><td>Makes a new Realm. You become its Catalyst and Kiduna makes its Ranger.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/update_world"><code>update_world</code></a></td><td>Changes a Realm’s name, description or ground. Its Catalyst only.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/update_world_tile"><code>update_world_tile</code></a></td><td>Sets one tile of a Realm’s board: its ground, the thing on it, or both.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/move_place_to_world"><code>move_place_to_world</code></a></td><td>Moves an Organization or a Field you run into a Realm you run.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/take_place_out_of_world"><code>take_place_out_of_world</code></a></td><td>Takes an Organization or a Field out of a Realm: it goes back to the Genesis Realm.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_world"><code>get_world</code></a></td><td>One Realm: its words, its Ranger and its welcome, its Organizations, its portals and its world JSON’s version.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_world_map"><code>get_world_map</code></a></td><td>A Realm’s own map: the Realms its open portals connect it with. Without a Realm, the whole Map.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/get_world_json"><code>get_world_json</code></a></td><td>A Realm’s world JSON: the Flame world document, with its version.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/create_world"><code>create_world</code></a></td><td>Makes a new Realm with its first Organization and its Ranger. You become its Catalyst.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/update_world"><code>update_world</code></a></td><td>Changes a Realm’s name or description, or its Ranger’s name, greeting or questions. Its Catalyst only.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/update_world_json"><code>update_world_json</code></a></td><td>Saves a Realm’s world JSON as a whole. Its Catalyst only.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/move_organization_to_world"><code>move_organization_to_world</code></a></td><td>Moves an Organization you run into a Realm you run.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/take_organization_out_of_world"><code>take_organization_out_of_world</code></a></td><td>Takes an Organization out of a Realm: it goes back to the Genesis Realm.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/create_world_portal"><code>create_world_portal</code></a></td><td>Asks for a portal from your Realm to another. Its Catalyst says yes or no.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/answer_world_portal"><code>answer_world_portal</code></a></td><td>Says yes or no to a portal another Realm asked for.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/close_world_portal"><code>close_world_portal</code></a></td><td>Closes an open portal of your Realm.</td><td>Yes, after a yes</td></tr>
           </tbody></table></div>
         <p>Its tools answer <code>Failed:</code> and Kiduna’s own words when, for example:</p>
-        <ul><li>You do not run it: “Only this Realm’s Catalyst can change it.”</li><li>Genesis: “The Genesis Realm is where everyone starts, so it stays public.”</li><li>A tile: “Nothing can stand on water. Choose another ground or tile.”</li><li>A portal twice: “These two Realms already have a portal, open or asked.”</li><li>The key is limited to some Organizations: “This API key is limited to some Organizations, so it cannot change Realms. Use a key without an Organization limit.”</li></ul></section>
-      <section class="api-endpoint" data-anchor="list_worlds" data-module="realms"><h3><span class="method mcp">MCP</span> list_worlds</h3><p>The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations and Fields it holds. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every place not moved elsewhere.</p>
+        <ul><li>You do not run it: “Only this Realm’s Catalyst can change it.”</li><li>Genesis: “The Genesis Realm is where everyone starts, so it stays public.”</li><li>The last Organization: “It is the last Organization in the Realm “Sun Valley”, and a Realm keeps at least one. Move another Organization into that Realm first, or delete that Realm.”</li><li>The world JSON changed since you read it: “The world JSON is at version 4 now, not 3. Read it again and make the change on that version.”</li><li>A portal twice: “These two Realms already have a portal, open or asked.”</li><li>The key is limited to some Organizations: “This API key is limited to some Organizations, so it cannot change Realms. Use a key without an Organization limit.”</li></ul></section>
+      <section class="api-endpoint" data-anchor="list_worlds" data-module="realms"><h3><span class="method mcp">MCP</span> list_worlds</h3><p>The Realms on your Map, yours first: each with its id, name, whether it is yours and yours to change, its Ranger, and how many Organizations it holds. Every Realm is public for now. The Genesis Realm, The Big Kiduna — Welcome Center, is where everyone starts and holds every Organization not in another Realm.</p>
         <h4>Input</h4>
         <p>None.</p>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_world" data-module="realms"><h3><span class="method mcp">MCP</span> get_world</h3><p>One Realm: its words, its Ranger, its 8×8 board (64 tiles, each with a ground and at most one thing: an Organization, a Field, a portal, a landmark or the arrival), its Organizations and Fields, and its portals.</p>
+      <section class="api-endpoint" data-anchor="get_world" data-module="realms"><h3><span class="method mcp">MCP</span> get_world</h3><p>One Realm: its words, its Ranger (its name, how it greets and what it asks newcomers; read its six parts with get_agent_parts and its id), its Organizations, its portals (the open ones; the asked ones too for its Catalyst) and its world JSON’s version. Read the document itself with get_world_json.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -1842,89 +1845,109 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_world_map" data-module="realms"><h3><span class="method mcp">MCP</span> get_world_map</h3><p>The Map: the Realms you can see and the open portals between them. Each portal goes both ways.</p>
+      <section class="api-endpoint" data-anchor="get_world_map" data-module="realms"><h3><span class="method mcp">MCP</span> get_world_map</h3><p>A Realm’s own map: the Realm and the Realms its open portals connect it with. Each portal goes both ways. Without a Realm: the whole Map, every Realm you can see and the open portals between them.</p>
         <h4>Input</h4>
-        <p>None.</p>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>world</code></td><td>string</td><td>No</td><td>The Realm’s id. Leave it out for the whole Map.</td></tr>
+          </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_world" data-module="realms"><h3><span class="method mcp">MCP</span> create_world</h3><p>Makes a new Realm, a new world in Kipp. Every Realm is public for now. You become its Catalyst, Kiduna makes its Ranger, and its board starts with the arrival on tile (3, 4). It needs the same stake as making an Organization.</p>
+      <section class="api-endpoint" data-anchor="get_world_json" data-module="realms"><h3><span class="method mcp">MCP</span> get_world_json</h3><p>A Realm’s world JSON: the Flame world document the Kipp app draws (its scenes, entry and the sprites it names), with its version. world is null and version 0 until it is first saved. Read it before update_world_json.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
+      <section class="api-endpoint" data-anchor="create_world" data-module="realms"><h3><span class="method mcp">MCP</span> create_world</h3><p>Makes a new Realm with its first Organization and its Ranger, in one step: nothing is kept if a part fails. A Realm is one Ranger with one or more Organizations. Give organization_id (one you are Catalyst of: it moves in, unless it is the last one of another Realm) or a new Organization’s details, made as create_duna makes one. Its Ranger greets newcomers and asks them what you wrote: give its name, how it greets and what it asks, or leave them out and it is called “&lt;Realm&gt; Ranger” and greets in its own words. Every Realm is public for now. You become its Catalyst and Kiduna makes its Ranger. It needs the same stake as making an Organization.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>The Realm’s name as people see it: 2 to 80 characters.</td></tr>
             <tr><td><code>description</code></td><td>string</td><td>No</td><td>What the Realm is for.</td></tr>
-            <tr><td><code>ground</code></td><td>string</td><td>No</td><td>The board’s ground: grass (the default), soil, stone, sand, snow, water or road.</td></tr>
-            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
+            <tr><td><code>organization_id</code></td><td>string</td><td>No</td><td>An Organization you are Catalyst of, to move in as the first one. Give this or the new Organization’s details.</td></tr>
+            <tr><td><code>new_organization_name</code></td><td>string</td><td>No</td><td>A new first Organization’s name (as create_duna’s name).</td></tr>
+            <tr><td><code>new_organization_mission</code></td><td>string</td><td>No</td><td>Its mission: 10 to 4,000 characters.</td></tr>
+            <tr><td><code>new_organization_domains</code></td><td>list of strings</td><td>No</td><td>At least one, from the domains of list_dunas.</td></tr>
+            <tr><td><code>new_organization_slogan</code></td><td>string</td><td>No</td><td>Up to 500 characters.</td></tr>
+            <tr><td><code>chapter_state</code></td><td>string</td><td>No</td><td>Where its first chapter meets: a two-letter US state, for example WV.</td></tr>
+            <tr><td><code>chapter_county</code></td><td>string</td><td>No</td><td>The county it meets in. Give this or chapter_city.</td></tr>
+            <tr><td><code>chapter_city</code></td><td>string</td><td>No</td><td>Or the town it meets in.</td></tr>
+            <tr><td><code>why</code></td><td>string</td><td>No</td><td>For a new Organization: 3 to 500 characters. Kept in the audit.</td></tr>
+            <tr><td><code>ranger_name</code></td><td>string</td><td>No</td><td>Its Ranger’s name: 2 to 80 characters. Left out, it is “&lt;Realm&gt; Ranger”.</td></tr>
+            <tr><td><code>ranger_greeting</code></td><td>string</td><td>No</td><td>How its Ranger greets a newcomer, in your words: up to 500 characters.</td></tr>
+            <tr><td><code>ranger_questions</code></td><td>list of strings</td><td>No</td><td>What its Ranger asks a newcomer, in order: up to six questions of 2 to 200 characters.</td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact Realm, Organization and Ranger.</td></tr>
             <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_world" data-module="realms"><h3><span class="method mcp">MCP</span> update_world</h3><p>Changes a Realm’s name, description or ground. Only its Catalyst can. Every Realm stays public for now. When its name or description changes, Kiduna renews its Ranger’s words.</p>
+      <section class="api-endpoint" data-anchor="update_world" data-module="realms"><h3><span class="method mcp">MCP</span> update_world</h3><p>Changes a Realm’s name or description, or its Ranger’s name, greeting or questions. Only its Catalyst can. Give only what changes. Every Realm stays public for now. The Genesis Ranger’s words stay as they are. When its words change, Kiduna renews its Ranger’s words.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
-            <tr><td><code>name</code></td><td>string</td><td>No</td><td>A new name: give only what changes.</td></tr>
-            <tr><td><code>description</code></td><td>string</td><td>No</td><td>A new description.</td></tr>
-            <tr><td><code>ground</code></td><td>string</td><td>No</td><td>grass, soil, stone, sand, snow, water or road.</td></tr>
+            <tr><td><code>name</code></td><td>string</td><td>No</td><td>The new name: 2 to 80 characters.</td></tr>
+            <tr><td><code>description</code></td><td>string</td><td>No</td><td>The new description.</td></tr>
+            <tr><td><code>ranger_name</code></td><td>string</td><td>No</td><td>Its Ranger’s new name: 2 to 80 characters. “&lt;Realm&gt; Ranger” makes it follow the Realm’s name again.</td></tr>
+            <tr><td><code>ranger_greeting</code></td><td>string</td><td>No</td><td>How its Ranger greets a newcomer: up to 500 characters. An empty one takes the greeting away.</td></tr>
+            <tr><td><code>ranger_questions</code></td><td>list of strings</td><td>No</td><td>What its Ranger asks a newcomer, in order, in place of the ones it has: up to six. An empty list takes them away.</td></tr>
             <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
             <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_world_tile" data-module="realms"><h3><span class="method mcp">MCP</span> update_world_tile</h3><p>Sets one tile of a Realm’s 8×8 board: its ground, the thing on it, or both. A tile holds at most one thing; a place, a portal or the arrival put on a new tile moves there. Nothing stands on water. Only the Realm’s Catalyst can.</p>
+      <section class="api-endpoint" data-anchor="update_world_json" data-module="realms"><h3><span class="method mcp">MCP</span> update_world_json</h3><p>Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites and pictures are files of their own that it names.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
-            <tr><td><code>x</code></td><td>integer</td><td>Yes</td><td>The tile’s column, 0 to 7.</td></tr>
-            <tr><td><code>y</code></td><td>integer</td><td>Yes</td><td>The tile’s row, 0 to 7.</td></tr>
-            <tr><td><code>ground</code></td><td>string</td><td>No</td><td>grass, soil, stone, sand, snow, water or road.</td></tr>
-            <tr><td><code>thing_kind</code></td><td>string</td><td>No</td><td>organization, field, portal (an open portal), landmark or arrival (where visitors arrive).</td></tr>
-            <tr><td><code>thing_ref</code></td><td>string</td><td>No</td><td>The Organization’s id, the Field’s slug or the portal’s id.</td></tr>
-            <tr><td><code>thing_label</code></td><td>string</td><td>No</td><td>A landmark’s name, for example Old Oak, or the words shown for the thing.</td></tr>
-            <tr><td><code>clear_thing</code></td><td>boolean</td><td>No</td><td>True to take the thing off this tile.</td></tr>
+            <tr><td><code>version</code></td><td>integer</td><td>Yes</td><td>The version that was read.</td></tr>
+            <tr><td><code>world_json</code></td><td>object</td><td>Yes</td><td>The whole document, a JSON object.</td></tr>
             <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
             <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="move_place_to_world" data-module="realms"><h3><span class="method mcp">MCP</span> move_place_to_world</h3><p>Moves an Organization or a Field into a Realm. You must run that Realm and be the Organization’s Catalyst, or the person who made the Field. Its tile on its old Realm’s board is cleared. The Big Kiduna stays in the Genesis Realm.</p>
+      <section class="api-endpoint" data-anchor="move_organization_to_world" data-module="realms"><h3><span class="method mcp">MCP</span> move_organization_to_world</h3><p>Moves an Organization (with its Guide and Scouts) into a Realm. You must run that Realm and be the Organization’s Catalyst. The last Organization of another Realm stays there, and The Big Kiduna stays in the Genesis Realm.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
-            <tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>organization or field.</td></tr>
-            <tr><td><code>ref</code></td><td>string</td><td>Yes</td><td>The Organization’s id or the Field’s slug.</td></tr>
+            <tr><td><code>organization_id</code></td><td>string</td><td>Yes</td><td>The Organization’s id.</td></tr>
             <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
             <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="take_place_out_of_world" data-module="realms"><h3><span class="method mcp">MCP</span> take_place_out_of_world</h3><p>Takes an Organization (with its Guide and Scouts) or a Field (with its Sage) out of a Realm. It goes back to the Genesis Realm, which holds every place not in another Realm, and its tile on this board is cleared. The Realm’s Catalyst can, and so can the Organization’s own Catalyst or the person who made the Field. To make a new Organization straight in a Realm, use create_duna with realm.</p>
+      <section class="api-endpoint" data-anchor="take_organization_out_of_world" data-module="realms"><h3><span class="method mcp">MCP</span> take_organization_out_of_world</h3><p>Takes an Organization (with its Guide and Scouts) out of a Realm. It goes back to the Genesis Realm, which holds every Organization not in another Realm. A Realm keeps at least one Organization, so its last one stays. The Realm’s Catalyst can, and so can the Organization’s own Catalyst. To make a new Organization straight in a Realm, use create_duna with realm.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id. Not the Genesis Realm.</td></tr>
-            <tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>organization or field.</td></tr>
-            <tr><td><code>ref</code></td><td>string</td><td>Yes</td><td>The Organization’s id or the Field’s slug.</td></tr>
+            <tr><td><code>organization_id</code></td><td>string</td><td>Yes</td><td>The Organization’s id.</td></tr>
             <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
             <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="create_world_portal" data-module="realms"><h3><span class="method mcp">MCP</span> create_world_portal</h3><p>Asks for a portal from your Realm to another Realm. The other Realm’s Catalyst says yes or no; once yes, it opens both ways and shows on the Map. Someone who runs both Realms opens it at once.</p>
+      <section class="api-endpoint" data-anchor="create_world_portal" data-module="realms"><h3><span class="method mcp">MCP</span> create_world_portal</h3><p>Asks for a portal from your Realm to another Realm. The other Realm’s Catalyst says yes or no; once yes, it opens both ways and shows on both Realms’ maps. Someone who runs both Realms opens it at once.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -1951,7 +1974,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="close_world_portal" data-module="realms"><h3><span class="method mcp">MCP</span> close_world_portal</h3><p>Closes an open portal of your Realm; it leaves both boards. Either Realm’s Catalyst can.</p>
+      <section class="api-endpoint" data-anchor="close_world_portal" data-module="realms"><h3><span class="method mcp">MCP</span> close_world_portal</h3><p>Closes a portal of your Realm; it leaves both Realms’ maps. Either Realm’s Catalyst can.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -4073,7 +4096,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>The same JSON as <a href="#http-chat/agent-history"><code>GET /v1/agents/{agent_id}/history</code></a>: <code>agent_id</code>, <code>messages</code>, <code>before</code> and <code>total</code>. A key limited to some Organizations gets <code>Failed:</code>.</p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="get_agent_parts" data-module="agents"><h3><span class="method mcp">MCP</span> get_agent_parts</h3><p>What one agent uses in each of its six parts: each item, where it comes from, whether it is on, and the actions each part takes. Name one part to see what may be assigned to it. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only.</p>
+      <section class="api-endpoint" data-anchor="get_agent_parts" data-module="agents"><h3><span class="method mcp">MCP</span> get_agent_parts</h3><p>What one agent uses in each of its six parts: each item, where it comes from, whether it is on, and the actions each part takes. Name one part to see what may be assigned to it. Your own agents and your Envoy; an Organization’s Guide or Scout, or a Realm’s Ranger, for its Catalyst only.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -4084,7 +4107,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>The same JSON as <a href="#http-chat/parts"><code>GET /v1/agents/{agent_id}/parts</code></a>. A refusal is one line that starts <code>Failed:</code>.</p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="change_agent_part" data-module="agents"><h3><span class="method mcp">MCP</span> change_agent_part</h3><p>One change to one agent’s part: write it, assign an item, remove one, or switch one on or off. The agent works with the change from its next answer, and the change is kept in Kiduna Cloud’s audit with its reason. Your own agents and your Envoy; an Organization’s Guide or Scout for its Catalyst only.</p>
+      <section class="api-endpoint" data-anchor="change_agent_part" data-module="agents"><h3><span class="method mcp">MCP</span> change_agent_part</h3><p>One change to one agent’s part: write it, assign an item, remove one, or switch one on or off. The agent works with the change from its next answer, and the change is kept in Kiduna Cloud’s audit with its reason. Your own agents and your Envoy; an Organization’s Guide or Scout, or a Realm’s Ranger, for its Catalyst only.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -4984,7 +5007,7 @@ Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Cod
       <section><h3>Bring Kipp into your coding agent</h3><ol class="steps"><li><b>1</b><div><h3>Make your prompt</h3><p>Press <strong>Make my prompt</strong>, then copy it or download it as a file. It holds a one-time activation code that works once, for 15 minutes, never a key. If you already have a key, you are asked first: <strong>Replace my key</strong> or <strong>Keep my key</strong>.</p></div></li>
 <li><b>2</b><div><h3>Paste it into Claude Code or Codex</h3><p>The agent trades the code for your key and adds the <code>kiduna</code> MCP server to its own settings in the same step, so the key is never shown. Claude Code keeps it in its user MCP settings; Codex reads it from <code>KIDUNA_API_KEY</code> through <code>~/.codex/config.toml</code>.</p></div></li>
 <li><b>3</b><div><h3>Get the Kipp kit</h3><p>The prompt also downloads the Kipp kit into <code>~/kipp-kit</code>. The agent reads <code>START_HERE.md</code>, adds the kit's skills, and checks for a newer kit each time it starts.</p></div></li>
-<li><b>4</b><div><h3>Make your Realm</h3><p>Ask, for example, “Make a Realm called Running Club.” Making a Realm needs the member stake. Your Realm is a new world in Kipp, with its own Ranger. Then shape it from your agent: its words, its board, its Organizations and Fields. Before any change, the agent asks for your yes.</p></div></li>
+<li><b>4</b><div><h3>Make your Realm</h3><p>Ask, for example, “Make a Realm called Running Club.” Making a Realm needs the member stake, and a Realm starts with one of your Organizations or a new one made with it. Your Realm is a new world in Kipp, with its own Ranger. Then shape it from your agent: its words, its Organizations, its portals and its world JSON. Before any change, the agent asks for your yes.</p></div></li>
 </ol></section>
       <section><h3>Realms, portals and entering</h3><ul>
         <li><strong>One app, many worlds.</strong> People install Kipp once and keep it on their device. Each Realm is one world in it, and the Map shows every Realm and every portal, so people switch worlds from the Map.</li>
@@ -4995,7 +5018,7 @@ Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Cod
 
       <section><h3>The Kipp kit</h3><p>Download it yourself if you want to look inside: <a href="kit/kipp-kit.zip">kipp-kit.zip</a>. Agents check <a href="kit/version.json">version.json</a> for updates.</p><div class="rate-counts"><div><span class="method mcp">MD</span><p><code>START_HERE.md</code>: the agent's first steps.</p></div><div><span class="method mcp">MD</span><p><code>AGENTS.md</code> and <code>CLAUDE.md</code>: the rules for Kiduna's tools. A change needs your yes and the tool's confirm code.</p></div><div><span class="method mcp">SKILL</span><p><code>kipp-kit</code>, <code>kiduna-realm</code> and <code>kiduna-organization</code>: the version check, your Realm, and your Organizations with their Guides and Scouts.</p></div></div></section>
 
-      <section><h3>Try these first</h3><div class="prompt-list"><div><strong>1</strong><p>Make a Realm called Running Club.</p></div><div><strong>2</strong><p>Show my Realm and what is on its board.</p></div><div><strong>3</strong><p>Make an Organization in my Realm.</p></div></div></section>
+      <section><h3>Try these first</h3><div class="prompt-list"><div><strong>1</strong><p>Make a Realm called Running Club.</p></div><div><strong>2</strong><p>Show my Realm and the Realms it is connected with.</p></div><div><strong>3</strong><p>Make an Organization in my Realm.</p></div></div></section>
 
       <div class="notice"><strong>Keep the key out of sight.</strong><span>If the agent ever shows your key, or it appears in a file or a chat, make a new prompt and choose Replace my key: the old key stops working at once.</span></div>
     </template>
@@ -5012,7 +5035,7 @@ Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Cod
 </ol></section>
       <section><h3>4. Make your first Realm</h3><ol class="steps"><li><b>1</b><div><h3>Paste the prompt into Claude Code or Codex</h3><p>Your agent trades the code for your key, keeps the key in its own settings, downloads the Kipp kit and says when it is ready.</p></div></li>
 <li><b>2</b><div><h3>Ask for your Realm</h3><p>Say, for example, “Make a Realm called Running Club.” It needs the member stake. Your Realm is a new world in Kipp, and every Realm is public for now.</p></div></li>
-<li><b>3</b><div><h3>Shape it</h3><p>Ask your agent to change its words and its board, and to make Organizations and Fields in it. Before any change, it asks for your yes.</p></div></li>
+<li><b>3</b><div><h3>Shape it</h3><p>Ask your agent to change its words and its world JSON, and to move Organizations in or make new ones in it. Before any change, it asks for your yes.</p></div></li>
 </ol></section>
     </template>
 

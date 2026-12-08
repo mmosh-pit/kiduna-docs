@@ -53,6 +53,7 @@
             <!-- tools-nav:start -->
             <a class="sub" href="#tools/modules" data-page="tools" data-part="modules">Rules</a>
             <a class="sub" href="#tools/realms" data-page="tools" data-part="realms">Realms &amp; Rangers</a>
+            <a class="sub" href="#tools/uploads" data-page="tools" data-part="uploads">Pictures &amp; assets</a>
             <a class="sub" href="#tools/dunas" data-page="tools" data-part="dunas">Organizations</a>
             <a class="sub" href="#tools/guides-scouts" data-page="tools" data-part="guides-scouts">Guides &amp; Scouts</a>
             <a class="sub" href="#tools/realms-sparks" data-page="tools" data-part="realms-sparks">Fields &amp; Sparks</a>
@@ -1798,8 +1799,8 @@ socket.onmessage = (event) =&gt; {
     <template id="page-tools">
       <div class="article-head"><p class="eyebrow">MCP</p><h2>MCP Tools</h2><p class="lead">Every Kiduna tool an API key opens, sorted into modules: what it is for, what it takes, and whether it changes anything. Your account’s rights decide what each call may do.</p><p class="lead">Names in code: the API keeps its first names. An Organization is <code>duna</code> (for example <code>duna_id</code>), a Field is <code>realm</code> in the map tools, and Kipp is <code>ki</code> (for example <code>"kind": "ki"</code>).</p></div>
       <!-- tools-by-module:start -->
-      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/realms">Realms &amp; Rangers <span>12</span></a><a href="#tools/dunas">Organizations <span>22</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Fields &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Kipp learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>10</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
-      <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 20 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the Organizations, Guides &amp; Scouts, Fields &amp; Sparks, What Kipp learned and Your logs modules also show what they answer.</p>
+      <nav class="module-jump" aria-label="MCP tool modules"><a href="#tools/modules">Rules for every tool</a><a href="#tools/realms">Realms &amp; Rangers <span>12</span></a><a href="#tools/uploads">Pictures &amp; assets <span>5</span></a><a href="#tools/dunas">Organizations <span>22</span></a><a href="#tools/guides-scouts">Guides &amp; Scouts <span>9</span></a><a href="#tools/realms-sparks">Fields &amp; Sparks <span>15</span></a><a href="#tools/graph">Graph <span>10</span></a><a href="#tools/alliances">Alliances <span>26</span></a><a href="#tools/initiatives">Initiatives <span>9</span></a><a href="#tools/activities">Activities &amp; Actions <span>14</span></a><a href="#tools/you">You &amp; your Envoy <span>15</span></a><a href="#tools/learned">What Kipp learned <span>7</span></a><a href="#tools/logs">Your logs <span>1</span></a><a href="#tools/kinship-codes">Kinship Codes <span>13</span></a><a href="#tools/agents">Your agents <span>9</span></a><a href="#tools/automations">Your automations <span>5</span></a><a href="#tools/knowledge">Knowledge <span>10</span></a><a href="#tools/projects">Projects <span>11</span></a><a href="#tools/realm-groups">Realm groups <span>20</span></a><a href="#tools/field">Your Field <span>8</span></a><a href="#tools/places">Places <span>5</span></a><a href="#tools/web">Web &amp; images <span>2</span></a><a href="#tools/all-tools">Search all tools</a></nav>
+      <section data-anchor="modules"><h3>Tools by module</h3><p>Every tool an API key opens over MCP, in 21 modules: what each does, what it takes, and whether it changes anything. A key needs <code>mcp.use</code> and <code>common-tools.use</code>; every key made in Settings has both. The tools of the Organizations, Guides &amp; Scouts, Fields &amp; Sparks, What Kipp learned and Your logs modules also show what they answer.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Rule</th><th>Details</th></tr></thead>
           <tbody>
@@ -1811,7 +1812,7 @@ socket.onmessage = (event) =&gt; {
             <tr><td>Never over a key</td><td>Tools that move the Kiduna app’s own screen, the one that keeps a newcomer’s answers to their Ranger, and the tools of accounts you connected (Gmail, Bluesky, Telegram and others), are not opened to an API key.</td></tr>
             <tr><td>Who may</td><td>Every tool acts as the key’s account. Kiduna checks that account’s rights on each call, as in the app.</td></tr>
           </tbody></table></div></section>
-      <section data-anchor="realms"><h3>Realms &amp; Rangers</h3><p>A Realm is one world in Kipp, the app people install once: one Ranger with one or more Organizations. Its Ranger is the agent that greets people there. Everyone starts in the Genesis Realm, The Big Kiduna — Welcome Center: when someone signs up, Kiduna makes their Envoy, and the Genesis Ranger says hello once in Kipp’s chat and asks four short questions in place of the onboarding forms. Anyone may make a Realm with the same stake as an Organization, together with its first Organization (one of theirs, or a new one made with it): they become its Catalyst and Kiduna makes its Ranger. Its Catalyst names the Ranger and writes how it greets newcomers and what it asks them (up to six questions); left out, it is called “&lt;Realm&gt; Ranger” and greets in its own words. Its Catalyst gives it their own Instructions, Wisdom, Skills, Tools, Automations and Vibes as for a Guide (see get_agent_parts); the Genesis Ranger’s words stay Kiduna’s. A Realm keeps at least one Organization. Its Catalyst moves Organizations in and out, or makes a new Organization in it. In a chat with a Ranger, the Ranger leads, and brings in the Guide or a Scout of an Organization in its Realm for the message that needs one. Portals join two Realms once both Catalysts said yes: each Realm’s own map shows the Realms its open portals connect it with, and people switch worlds from the Map. Each Realm keeps its world JSON, the Flame world document the Kipp app draws; your coding agent reads it with get_world_json and saves it with update_world_json. Every Realm is public for now. A key limited to some Organizations reads Realms but changes none. Fields are not Realms (see <a href="#tools/realms-sparks">Fields &amp; Sparks</a>), and neither are Kiduna’s older <a href="#tools/realm-groups">Realm groups</a>.</p>
+      <section data-anchor="realms"><h3>Realms &amp; Rangers</h3><p>A Realm is one world in Kipp, the app people install once: one Ranger with one or more Organizations. Its Ranger is the agent that greets people there. Everyone starts in the Genesis Realm, The Big Kiduna — Welcome Center: when someone signs up, Kiduna makes their Envoy, and the Genesis Ranger says hello once in Kipp’s chat and asks four short questions in place of the onboarding forms. Anyone may make a Realm with the same stake as an Organization, together with its first Organization (one of theirs, or a new one made with it): they become its Catalyst and Kiduna makes its Ranger. Its Catalyst names the Ranger and writes how it greets newcomers and what it asks them (up to six questions); left out, it is called “&lt;Realm&gt; Ranger” and greets in its own words. Its Catalyst gives it their own Instructions, Wisdom, Skills, Tools, Automations and Vibes as for a Guide (see get_agent_parts); the Genesis Ranger’s words stay Kiduna’s. A Realm keeps at least one Organization. Its Catalyst moves Organizations in and out, or makes a new Organization in it. In a chat with a Ranger, the Ranger leads, and brings in the Guide or a Scout of an Organization in its Realm for the message that needs one. Portals join two Realms once both Catalysts said yes: each Realm’s own map shows the Realms its open portals connect it with, and people switch worlds from the Map. Each Realm keeps its world JSON, the Flame world document the Kipp app draws; your coding agent reads it with get_world_json and saves it with update_world_json. Its Catalyst uploads the Realm’s assets, the game files its world JSON names, and its Ranger’s picture (see <a href="#tools/uploads">Pictures &amp; assets</a>). Every Realm is public for now. A key limited to some Organizations reads Realms but changes none. Fields are not Realms (see <a href="#tools/realms-sparks">Fields &amp; Sparks</a>), and neither are Kiduna’s older <a href="#tools/realm-groups">Realm groups</a>.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
@@ -1908,7 +1909,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_world_json" data-module="realms"><h3><span class="method mcp">MCP</span> update_world_json</h3><p>Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites and pictures are files of their own that it names.</p>
+      <section class="api-endpoint" data-anchor="update_world_json" data-module="realms"><h3><span class="method mcp">MCP</span> update_world_json</h3><p>Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites, sounds and other game files are files of their own that it names by their full address: upload them with get_upload_link and save_upload.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -1987,6 +1988,81 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/realms">↑ All Realms &amp; Rangers tools</a></p></section>
+      <section data-anchor="uploads"><h3>Pictures &amp; assets</h3><p>Upload a file from your computer as one of a Realm’s assets or as a picture. An asset is a game file for a Realm’s Flame world: a sprite or picture (png, jpg, webp, gif), a sound (mp3, ogg, wav, m4a), a font (ttf, otf), a map or data file (json, tmx, tsx, atlas, fnt) or an animation (riv), with no size limit for now. A picture is the picture of a Realm’s Ranger, of an Organization (its cover in Kipp) or of an Alliance: a png, jpg or webp file of at most 5 MB. Every saved file gets its own full address (url), new on every upload: put an asset’s address into the Realm’s world JSON with update_world_json. Only a Realm’s Catalyst uploads its assets and its Ranger’s picture, only an Organization’s Catalyst or Mages its picture, and only an Alliance’s Catalyst, Mages or Builders its picture. A key limited to some Organizations changes only those Organizations’ pictures. In the Console, a Realm’s page has its Assets and its Ranger’s picture, and an Organization’s page has its picture.</p>
+        <p>An upload takes three steps:</p>
+        <ol><li><strong>Ask for a link.</strong> get_upload_link with what the file is for and its name. The link works for 15 minutes.</li><li><strong>Send the file.</strong> Your coding agent sends the file’s bytes to uploadUrl with one HTTP PUT and exactly the headers given, with no sign-in.</li><li><strong>Save it.</strong> save_upload with the ticket checks the file and saves it. Like every change, it asks for the person’s yes first.</li></ol>
+        <pre class="code-panel response-code">curl -sS --fail -X PUT -H "Content-Type: image/png" --data-binary @hero-walk.png "&lt;uploadUrl&gt;"</pre>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
+          <tbody>
+            <tr><td><a class="api-link" href="#tools/get_upload_link"><code>get_upload_link</code></a></td><td>Step 1 of an upload: a link that takes the file for 15 minutes.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/save_upload"><code>save_upload</code></a></td><td>Step 3: checks the file that was sent and saves it at its own full address.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/list_world_assets"><code>list_world_assets</code></a></td><td>A Realm’s assets, newest first, each with its full address.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/remove_world_asset"><code>remove_world_asset</code></a></td><td>Takes one of a Realm’s assets away. Its Catalyst only.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/remove_picture"><code>remove_picture</code></a></td><td>Takes the picture of a Ranger, an Organization or an Alliance away.</td><td>Yes, after a yes</td></tr>
+          </tbody></table></div>
+        <p>Its tools answer <code>Failed:</code> and Kiduna’s own words when, for example:</p>
+        <ul><li>You do not run the Realm: “Only this Realm’s Catalyst can change it.”</li><li>A file it does not take: “A picture is one of these files: png, jpg, jpeg, webp.”</li><li>Saved before the file arrived: “The file has not arrived yet. Send it to the upload link with the headers given, then save it.”</li><li>A picture too big: “A picture is at most 5 MB.”</li><li>A file that is not what its name says: “That file is not a real .png file.”</li><li>The key is limited to some Organizations: “This API key is limited to some Organizations, so it changes only their pictures. Use a key without an Organization limit.”</li></ul></section>
+      <section class="api-endpoint" data-anchor="get_upload_link" data-module="uploads"><h3><span class="method mcp">MCP</span> get_upload_link</h3><p>Step 1 of uploading a file from your computer: a short-lived upload link for it. It answers uploadUrl, method (PUT), headers, ticket, expiresAt (when the link stops working, 15 minutes on) and maxBytes (5 MB for a picture, null for an asset), with what the file is for. Then send the file’s bytes to uploadUrl with one HTTP PUT and exactly those headers, with no sign-in, and call save_upload with the ticket. Nothing changes until then. A file whose extension it does not take is refused at once.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>What the file is for: world_asset (a game file for a Realm), ranger_picture, organization_picture or alliance_picture.</td></tr>
+            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The Realm’s id for world_asset and ranger_picture, the Organization’s id for organization_picture, or the Alliance’s id for alliance_picture.</td></tr>
+            <tr><td><code>file_name</code></td><td>string</td><td>Yes</td><td>The file’s name with its extension, for example hero-walk.png or theme.ogg.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/uploads">↑ All Pictures &amp; assets tools</a></p></section>
+      <section class="api-endpoint" data-anchor="save_upload" data-module="uploads"><h3><span class="method mcp">MCP</span> save_upload</h3><p>Step 3 of an upload, after the file was sent to the upload link: checks it and saves it at its own full address (url), new on every upload. A picture takes the old picture’s place. An asset joins the Realm’s assets. It answers what the file is for, its id and its url, and for an asset the asset as list_world_assets gives it. A file that is empty, bigger than 5 MB for a picture, sent with another Content-Type, or not really the kind its name says is refused and taken away: upload it again.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>ticket</code></td><td>string</td><td>Yes</td><td>The ticket get_upload_link gave.</td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/uploads">↑ All Pictures &amp; assets tools</a></p></section>
+      <section class="api-endpoint" data-anchor="list_world_assets" data-module="uploads"><h3><span class="method mcp">MCP</span> list_world_assets</h3><p>A Realm’s assets, newest first: each game file’s id, name, full address (url), kind (image, audio, font, data or animation), contentType, size in bytes and when it was uploaded. mayChange says whether you run the Realm.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/uploads">↑ All Pictures &amp; assets tools</a></p></section>
+      <section class="api-endpoint" data-anchor="remove_world_asset" data-module="uploads"><h3><span class="method mcp">MCP</span> remove_world_asset</h3><p>Takes one of a Realm’s assets away: its address stops working, so anything in the world JSON that names it breaks. Only the Realm’s Catalyst can.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>world</code></td><td>string</td><td>Yes</td><td>The Realm’s id, for example genesis or sun-valley.</td></tr>
+            <tr><td><code>asset_id</code></td><td>string</td><td>Yes</td><td>The asset’s id, from list_world_assets.</td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/uploads">↑ All Pictures &amp; assets tools</a></p></section>
+      <section class="api-endpoint" data-anchor="remove_picture" data-module="uploads"><h3><span class="method mcp">MCP</span> remove_picture</h3><p>Takes a picture away: the Ranger, the Organization or the Alliance then shows none. Whoever may upload that picture can.</p>
+        <h4>Input</h4>
+        <div class="api-table-wrap"><table class="api-table">
+          <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td><code>kind</code></td><td>string</td><td>Yes</td><td>ranger_picture, organization_picture or alliance_picture.</td></tr>
+            <tr><td><code>id</code></td><td>string</td><td>Yes</td><td>The Realm’s id for ranger_picture, the Organization’s id, or the Alliance’s id.</td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person said yes to this exact change.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Only over an API key: the code the first call gave. See the rules at the top.</td></tr>
+          </tbody></table></div>
+        <h4>Output</h4>
+        <p>Text, as the rules at the top say.</p>
+        <p class="tool-back"><a href="#tools/uploads">↑ All Pictures &amp; assets tools</a></p></section>
       <section data-anchor="dunas"><h3>Organizations</h3><p>An Organization is a community in Kiduna, with its own members, rules and Initiatives. Every Organization sits under The Big Kiduna. Anyone who opens every Organization can make one and becomes its Catalyst. A new Organization starts with its Guide and its first chapter, and the chapter has its Scout.</p>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
@@ -5008,7 +5084,7 @@ Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Cod
       <section><h3>Bring Kipp into your coding agent</h3><ol class="steps"><li><b>1</b><div><h3>Make your prompt</h3><p>Press <strong>Make my prompt</strong>, then copy it or download it as a file. It holds a one-time activation code that works once, for 15 minutes, never a key. If you already have a key, you are asked first: <strong>Replace my key</strong> or <strong>Keep my key</strong>.</p></div></li>
 <li><b>2</b><div><h3>Paste it into Claude Code or Codex</h3><p>The agent trades the code for your key and adds the <code>kiduna</code> MCP server to its own settings in the same step, so the key is never shown. Claude Code keeps it in its user MCP settings; Codex reads it from <code>KIDUNA_API_KEY</code> through <code>~/.codex/config.toml</code>.</p></div></li>
 <li><b>3</b><div><h3>Get the Kipp kit</h3><p>The prompt also downloads the Kipp kit into <code>~/kipp-kit</code>. The agent reads <code>START_HERE.md</code>, adds the kit's skills, and checks for a newer kit each time it starts.</p></div></li>
-<li><b>4</b><div><h3>Make your Realm</h3><p>Ask, for example, “Make a Realm called Running Club.” Making a Realm needs the member stake, and a Realm starts with one of your Organizations or a new one made with it. Your Realm is a new world in Kipp, with its own Ranger. Then shape it from your agent: its words, its Organizations, its portals and its world JSON. Before any change, the agent asks for your yes.</p></div></li>
+<li><b>4</b><div><h3>Make your Realm</h3><p>Ask, for example, “Make a Realm called Running Club.” Making a Realm needs the member stake, and a Realm starts with one of your Organizations or a new one made with it. Your Realm is a new world in Kipp, with its own Ranger. Then shape it from your agent: its words, its Ranger’s picture, its Organizations, its portals, its world JSON and its game files. Before any change, the agent asks for your yes.</p></div></li>
 </ol></section>
       <section><h3>Realms, portals and entering</h3><ul>
         <li><strong>One app, many worlds.</strong> People install Kipp once and keep it on their device. Each Realm is one world in it, and the Map shows every Realm and every portal, so people switch worlds from the Map.</li>
@@ -5036,7 +5112,7 @@ Authorization: Bearer kiduna_ik_&lt;your-secret&gt;</pre><p>Start or restart Cod
 </ol></section>
       <section><h3>4. Make your first Realm</h3><ol class="steps"><li><b>1</b><div><h3>Paste the prompt into Claude Code or Codex</h3><p>Your agent trades the code for your key, keeps the key in its own settings, downloads the Kipp kit and says when it is ready.</p></div></li>
 <li><b>2</b><div><h3>Ask for your Realm</h3><p>Say, for example, “Make a Realm called Running Club.” It needs the member stake. Your Realm is a new world in Kipp, and every Realm is public for now.</p></div></li>
-<li><b>3</b><div><h3>Shape it</h3><p>Ask your agent to change its words and its world JSON, and to move Organizations in or make new ones in it. Before any change, it asks for your yes.</p></div></li>
+<li><b>3</b><div><h3>Shape it</h3><p>Ask your agent to change its words and its world JSON, to upload its Ranger’s picture and its game files, and to move Organizations in or make new ones in it. Before any change, it asks for your yes.</p></div></li>
 </ol></section>
     </template>
 
@@ -5137,6 +5213,6 @@ MCP:             an MCP tool error in the MCP client’s own format</pre><p>For 
       <section><h3>Keep requests and logs safe</h3><div class="security-grid"><div><h3>Never log credentials</h3><p>Redact the Authorization header, API key, payment-provider client secret, and any wallet/session tokens before saving request logs or error reports.</p></div><div><h3>Use idempotency for chat</h3><p>Generate one idempotency key per logical chat action. Reuse it only to safely retry the same request; do not reuse it for a different message.</p></div><div><h3>Minimize personal data</h3><p>Send only information needed for the task. Treat chat text, tool arguments, and external-service results as potentially sensitive operational data.</p></div><div><h3>Validate tool inputs</h3><p>For MCP, read the current <code>inputSchema</code> from <code>tools/list</code> and validate data in your service before calling a tool. Do not trust tool names or arguments supplied by untrusted users.</p></div></div></section>
       <section><h3>Purchase and account safety</h3><p>Only make a purchase from the signed-in Kiduna flow. Before confirming payment, check the displayed USDC amount, KC allocation, Kinship Code, unlock and vesting terms, and the payment destination shown by the app. Stripe controls its own identity checks, payment methods, fee quote, and payment screen; do not share your API key with Stripe or use it as a payment credential.</p><div class="notice"><strong>If something looks wrong.</strong><span>Close the payment step before approving it, then contact the account or deployment administrator through the official support route. For a suspected API-key leak, recreate the key immediately; for a payment question, retain only the purchase reference—not secret credentials.</span></div></section>
     </template>
-  <script src="app.js?v=20261208-public"></script>
+  <script src="app.js?v=20261208-uploads"></script>
   </body>
 </html>

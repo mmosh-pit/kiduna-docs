@@ -5,7 +5,7 @@ description: Explain adopted rules and prepare an exact policy proposal within t
 # Prepare a scoped governance proposal
 
 ## Purpose
-Explain adopted rules and prepare an exact policy proposal within the current DUNA or Alliance authority. Adapt the original Ki Kit method to the host's actual tools and authority.
+Explain adopted rules and prepare an exact policy proposal within the current DUNA or Alliance authority. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - wonk governance

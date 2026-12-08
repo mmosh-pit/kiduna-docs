@@ -11,7 +11,7 @@ Use when Repair specialist and measurement contributor requests this specific re
 2. Apply the method: Triage repairability using category-approved instructions and qualified technicians. Distinguish reuse sold, rental use-days, items repaired and weighed material; avoid double-counting an item rented repeatedly as newly diverted waste. Keep uncertain counterfactual displacement separate from observed mass. Report methods, boundaries and missingness, and publish carbon claims only with an approved lifecycle method and evidence.
 3. Produce prepare repair or reuse referral record with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record reviewed circularity measurement to Repair specialist and methods reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Listing a reused item does not prove avoided waste or carbon savings. Unsafe repair advice is excluded.
 

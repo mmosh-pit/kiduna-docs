@@ -11,7 +11,7 @@ Use when Seller and fulfillment coordinator requests this specific result; do no
 2. Apply the method: Choose pickup or shipping using a quote with expiry and custody terms. Share only the minimum destination with the contracted carrier. Use public safe pickup instructions and a handoff receipt, avoid exposing home addresses to public search. Distinguish label-created, carrier-accepted, delivered and buyer-acknowledged states. A lost package opens an exception case; preserve carrier tracking and buyer communications before remedy review.
 3. Produce prepare shipment or pickup plan with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record delivery exception disposition to Logistics reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No carrier booking, label purchase, address disclosure or unsupervised physical pickup follows from drafting.
 

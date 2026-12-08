@@ -5,7 +5,7 @@ description: Turn a supplied reusable method into a reviewable Markdown Skill re
 # Prepare a Skill revision
 
 ## Purpose
-Turn a supplied reusable method into a reviewable Markdown Skill revision with dependencies and offline test cases. Adapt the original Ki Kit method to the host's actual tools and authority.
+Turn a supplied reusable method into a reviewable Markdown Skill revision with dependencies and offline test cases. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - maintain a skill

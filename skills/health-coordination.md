@@ -5,7 +5,7 @@ description: Find reviewed nonclinical support and existing health Activities wh
 # Coordinate nonclinical health participation
 
 ## Purpose
-Find reviewed nonclinical support and existing health Activities while keeping clinical decisions with qualified people. Adapt the original Ki Kit method to the host's actual tools and authority.
+Find reviewed nonclinical support and existing health Activities while keeping clinical decisions with qualified people. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - health coordination

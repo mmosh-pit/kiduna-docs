@@ -5,7 +5,7 @@ description: Find permitted availability, prepare meeting details and use existi
 # Prepare and coordinate a meeting
 
 ## Purpose
-Find permitted availability, prepare meeting details and use existing connected calendar tools only within confirmed scope. Adapt the original Ki Kit method to the host's actual tools and authority.
+Find permitted availability, prepare meeting details and use existing connected calendar tools only within confirmed scope. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - meeting lifecycle

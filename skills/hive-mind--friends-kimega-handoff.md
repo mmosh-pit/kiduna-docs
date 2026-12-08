@@ -20,7 +20,7 @@ Actual question, evidence refs, authorized work context, intended output, memory
 ## Steps
 
 1. Use Kimega for explicit Omega requests or bounded reasoning that needs it. Preserve the question, separate evidence for each subject, constraints and uncertainty. Use only information the person authorized for this chat.
-2. Call `start_actor_job` with `actor="kimega"`, a concise `task`, and the supplied facts in `details`. Let the host bind the requesting member’s personal notebook to this Alliance; do not choose a notebook or memory namespace. The host binds the real Scout, Alliance and person; never invent IDs, credentials or a return route. Do not call Ki or omega_run directly.
+2. Call `start_actor_job` with `actor="kimega"`, a concise `task`, and the supplied facts in `details`. Let the host bind the requesting member’s personal notebook to this Alliance; do not choose a notebook or memory namespace. The host binds the real Scout, Alliance and person; never invent IDs, credentials or a return route. Do not call Kipp or omega_run directly.
 3. Read the returned Actor result and Omega receipt. Report Omega success only when its status is completed. If failed, unavailable or unknown, say so clearly. Do not retry a paid run automatically or claim durable cancellation/status capabilities.
 4. Return the useful result, evidence limits and next step in this same Scout conversation. Do not create work, send invitations or publish results unless separately requested and supported by the host.
 

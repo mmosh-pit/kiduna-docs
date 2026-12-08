@@ -11,7 +11,7 @@ Use when Platform steward and security engineer requests this specific result; d
 2. Apply the method: Keep canonical orders, grants, memberships and balances in service-owned records. Publish minimal events transactionally with state changes, derive graph/vector views and recheck ACLs at answer time. Enforce exact template/payload confirmation, idempotency and unknown-outcome reconciliation. Test source injection, revoked grants and stale snapshots. Deploy only pinned reviewed bundles, preserve manual edits on revision, and stop autonomous effects on owner departure.
 3. Produce prepare staged integration acceptance trace with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record incident recovery and correction evidence to Security engineer independent of implementer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Documented Kiduna capabilities are not proof of live services. Graph links and Skills confer no permission.
 

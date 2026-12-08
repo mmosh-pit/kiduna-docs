@@ -5,7 +5,7 @@ description: Prepare a six-component Ally configuration and dependency report fo
 # Prepare an Ally configuration
 
 ## Purpose
-Prepare a six-component Ally configuration and dependency report for the authorized provisioning workflow. Adapt the original Ki Kit method to the host's actual tools and authority.
+Prepare a six-component Ally configuration and dependency report for the authorized provisioning workflow. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - provision an ally

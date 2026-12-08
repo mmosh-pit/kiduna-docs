@@ -16,6 +16,13 @@ For a shared activity or project, prepare a useful draft plan alongside the requ
 Resolve named participants with `search_alliance_invitees`. Clarify duplicate names and whether the count includes the creator; never fill places with arbitrary users. The service adds the creator; others receive invitations and join only after accepting.
 Use `list_alliance_creation_dunas` to verify eligibility. Preserve the plan across missing-field questions. Show a complete summary of name, purpose/plan, DUNA, privacy, policy, participants and invitation roles, with authoritative target identifiers required by the Alliance contract. Proposed defaults must be visible. Only a subsequent explicit yes to that unchanged summary permits `create_alliance`. Cancellation creates nothing; revisions need a fresh summary. Report the actual receipt and distinguish invitations from accepted membership. A repeated yes to a completion receipt authorizes no new group.
 
+## Only connected people
+An invitation goes only to someone the inviter is connected with: an Alliance both are in, or allies both ways. Anyone else is not invited: the inviter's Envoy asks them to connect instead, and the tool's answer says so. Say that plainly; offer no code, email or other way around it.
+
+## In an Alliance's room
+The room's Scout invites with `invite_to_alliance`, for the member who wrote the latest message, in their name. Call it when the member asks, and ask the one short question it gives, naming the person. Call it again when that member answers: it invites only after their own plain yes, which it checks in the room itself. When several people fit, ask which one. Say only what the tool returned; invited is not joined.
+When someone joins from an invitation (alliance.member_joined), tell the room once who joined and who invited them, with a short welcome.
+
 ## Inputs
 - The kind: DUNA or Alliance. If the request does not say and the conversation does not settle it, ask. Never fall back to the active Realm. Use a legacy Realm invite only when the person asks for that Realm workflow by name.
 - The target id from a successful read this turn (DUNA listing or membership tools, `list_my_alliances`, `get_alliance`); the recipient; the usage limit; the expiry.

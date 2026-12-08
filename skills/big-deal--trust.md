@@ -11,7 +11,7 @@ Use when Trust operator requests this specific result; do not use for unrelated 
 2. Apply the method: Block eligibility on a confirmed recall; unresolved manufacturer/model is a qualified review gap, not a clean result. Preserve evidence privately, use tiered holds and due process for suspected fraud, and route credible immediate safety concerns to the designated human. Limit analyst views to case-relevant fields and log access. A reinstatement references corrected evidence, reviewer identity and exact listing revision; rollback cannot revive unsafe recalled listings.
 3. Produce prepare restricted safety or fraud triage with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record supervised hold or release recommendation to Product safety reviewer or security responder; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No autonomous bans, accusation publication or raw identity-vector ingestion. An incident response needs an existing mandate.
 

@@ -11,7 +11,7 @@ Use when Merchant or maker requests this specific result; do not use for unrelat
 2. Apply the method: Distinguish maker goods, ordinary resale and commercial stock. Capture defects and repair history, original photos with rights, dimensions and honest handmade/vintage claims. Check applicable recalls and prohibited categories before a publication proposal. Flag counterfeit suspicion for a trained investigator; do not move a fake bag into another category. Snapshot the approved listing revision so later edits cannot change a confirmed purchase.
 3. Produce prepare condition and rights listing record with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record independent listing review to Category quality reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: A recalled or unidentifiable high-risk item stays on hold. Curator role supplies topic knowledge; moderation is a scoped operator capability.
 

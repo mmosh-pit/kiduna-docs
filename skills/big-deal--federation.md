@@ -11,7 +11,7 @@ Use when Alliance coordinator and affected members requests this specific result
 2. Apply the method: Discover permitted groups before forming local town/county/city chapters or temporary cells. Regional groups coordinate capacity; national groups maintain jurisdiction and carrier expertise; global groups compare interoperability and languages. Category and professional groups can cross places without claiming authority over local transactions. Cross-Alliance agreements pin deliverables, data boundaries, cost allocation, dispute route, succession and exit; each party accepts independently.
 3. Produce prepare federated alliance charter with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record cross-alliance service agreement draft to Governance and local jurisdiction reviewers; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Alliance is a scoped collaboration, not a separate DUNA or Realm. Geography hierarchy conveys no inherited private access.
 

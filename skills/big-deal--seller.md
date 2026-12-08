@@ -11,7 +11,7 @@ Use when Seller applicant requests this specific result; do not use for unrelate
 2. Apply the method: Separate ordinary contact verification from high-volume seller obligations. Identify new/unused goods volumes without collecting unnecessary identity images. Use the restricted compliance channel for statutory identifiers, keep public disclosures limited to applicable law, obtain attestation to prohibited-goods and rights rules, and offer orientation. A rejected admission receives reasons, response route and appeal; buying access does not require agreeing to unrelated marketing.
 3. Produce prepare seller eligibility packet with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record reviewed admission recommendation to Membership steward; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Listing agreement, membership, voting eligibility and tool grants are separate. No automatic seller vote.
 

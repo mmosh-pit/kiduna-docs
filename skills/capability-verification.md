@@ -5,10 +5,10 @@ description: Learn what a member can do; keep their own report apart from proof,
 # Use evidence that fits the task
 
 ## Purpose
-Learn what a member can do and match it to work that needs it, without overreaching. David, 8 Nov: Ki keeps learning people's capabilities, such as cooking, a medical background or a driver's license. From the kit: keep what someone says, what they have shown, what was reviewed and what was verified apart, and ask for proof only when the work needs it.
+Learn what a member can do and match it to work that needs it, without overreaching. David, 8 Nov: Kipp keeps learning people's capabilities, such as cooking, a medical background or a driver's license. From the kit: keep what someone says, what they have shown, what was reviewed and what was verified apart, and ask for proof only when the work needs it.
 
 ## When to use
-- The member tells Ki a skill, a job, a license or a credential, or asks what work fits their skills.
+- The member tells Kipp a skill, a job, a license or a credential, or asks what work fits their skills.
 - A piece of work needs a skill or a credential before it can be offered.
 
 ## Inputs

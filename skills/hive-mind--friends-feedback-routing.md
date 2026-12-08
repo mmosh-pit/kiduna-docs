@@ -23,7 +23,7 @@ Member’s request, authorized diagnostic references, selected destination and c
 
 2. Prepare a minimal reproducible report when relevant: expected/actual behavior, conditions, permitted evidence and actual job reference. Exclude credentials and private logs.
 
-3. Resolve a real destination: runtime owner for unknown/broken jobs; Hive Mind Guide for community; Hypersprint 3 Scout/Dunathon Guide for sprint work; Machine Elves Local 404 Sage for learning; Ki for broader navigation.
+3. Resolve a real destination: runtime owner for unknown/broken jobs; Hive Mind Guide for community; Hypersprint 3 Scout/Dunathon Guide for sprint work; Machine Elves Local 404 Sage for learning; Kipp for broader navigation.
 
 4. For cross-Alliance work, prepare an explicitly permitted summary and new scope; do not forward private memory or infer membership. Retain original work ownership and return context.
 

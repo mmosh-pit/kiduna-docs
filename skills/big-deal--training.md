@@ -11,7 +11,7 @@ Use when Maker, occasional seller or business requests this specific result; do 
 2. Apply the method: Offer a short listing exercise using synthetic goods and a total-cost worksheet. Explain photography rights, condition grading, safe pickup, returns, tax referral and privacy in plain language. A learner can pass or leave without penalty. Completion means the chosen exercise was offered and participant may self-report learning; instructor records aggregate feedback without inferring satisfaction or profiling human worth.
 3. Produce prepare practical seller workshop materials with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record optional learner feedback and completion to Training facilitator; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No compulsory proof of enjoyment, enrollment or marketing consent. Voluntary learning is 0 USDC unless a funded offer says otherwise.
 

@@ -5,7 +5,7 @@ description: Pick the member's next step from the DUNA's own ready-made Actions;
 # Choose the next step
 
 ## Purpose
-Answer "what should this person do next?" with real, ready-made work. David, 4 Nov: every Initiative, Activity and Action is predefined in the DUNA's package, and the AI only picks which one to show. David, 8 Nov: Ki is always working out what each person should do next.
+Answer "what should this person do next?" with real, ready-made work. David, 4 Nov: every Initiative, Activity and Action is predefined in the DUNA's package, and the AI only picks which one to show. David, 8 Nov: Kipp is always working out what each person should do next.
 
 ## When to use
 - They just joined a DUNA: what fits them there comes first.

@@ -11,7 +11,7 @@ Use when Founding decision group and finance steward requests this specific resu
 2. Apply the method: Establish founding authority and jurisdiction before claiming an adopted voting mechanism. Propose one-member-one-vote subject to identity, conflicts and appeal rules; quorum and thresholds remain explicit ratification inputs. Separate policy adoption, mandate, resource reservation and payment. Keep customer funds, provider deposits, restricted grants and operating treasury separate. Reasonable compensation requires documented work and funding; surplus supports purpose, no investor distributions or presumed patronage.
 3. Produce prepare typed governance proposal packet with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record policy compatibility and obligation review to Independent governance reviewer and accountant; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: No self-adoption, distributions, tax exemption or legal filing inferred from authorship. KI is compute, not fundraising or wages.
 

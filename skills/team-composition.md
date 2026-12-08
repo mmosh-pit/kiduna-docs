@@ -33,5 +33,5 @@ A team plan with roles, gaps and alternatives.
 `collaboration_matches`, `list_my_alliances`, `allies_for_alliance`, `get_duna_details`. The member's levels still decide each use.
 
 ## Limits
-- Without a shared agreement this is a proposal only; no member and not Ki can bind a DUNA.
+- Without a shared agreement this is a proposal only; no member and not Kipp can bind a DUNA.
 - A draft or estimate stays labeled as one; nothing here is sent, adopted, paid or booked.

@@ -8,7 +8,7 @@ description: Give one Action of an Activity to the right system Actor, or propos
 Give one Action of a person's Activity (a row of `activity_actions`, such as "Collect this month's menus") to the system Actor that does that kind of work, or propose it to a person, with its bounds stated, so nobody is given work they did not say yes to.
 
 ## When to use
-- The person asks who can do a step, or asks Ki or the Guide to hand a step to a helper ("send it to Health Nut").
+- The person asks who can do a step, or asks Kipp or the Guide to hand a step to a helper ("send it to Health Nut").
 - An Action is open on their copy of an Activity and it is not theirs to do by hand.
 - Not for picking up an Activity (work-lifecycle) or for checking proof (evidence-review).
 

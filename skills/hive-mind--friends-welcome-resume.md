@@ -21,7 +21,7 @@ Permitted arrival context, membership/admission receipt, welcome ledger, selecte
 
 1. Resolve actual Friends membership, audience, prior welcome step and current purpose. Keep Kinship/source/Alliance code meanings separate; no admission inferred from code.
 
-2. If pending, explain status using public context only. If returning, resume current authorized work without repeating onboarding. If already greeted by Ki, continue the selected purpose as the Scout.
+2. If pending, explain status using public context only. If returning, resume current authorized work without repeating onboarding. If already greeted by Kipp, continue the selected purpose as the Scout.
 
 3. Read relevant visible experiments and interests. Offer one suitable next step or prepare a small starter question when nothing fits; never invent availability.
 

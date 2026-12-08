@@ -5,7 +5,7 @@ description: Prepare a meal-service workflow from published Activities, actual c
 # Coordinate a meal-service plan
 
 ## Purpose
-Prepare a meal-service workflow from published Activities, actual capacity and reviewed food-safety prerequisites. Adapt the original Ki Kit method to the host's actual tools and authority.
+Prepare a meal-service workflow from published Activities, actual capacity and reviewed food-safety prerequisites. Adapt the original Kipp Kit method to the host's actual tools and authority.
 
 ## When to use
 - meal service

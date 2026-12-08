@@ -11,7 +11,7 @@ Use when Support lead and prospective worker requests this specific result; do n
 2. Apply the method: Triage order problems ahead of general coaching; separate safety, privacy and payment queues with named owner slots. Model contacts per order and minutes per case, maintain a backup and accessible asynchronous channel. Publish realistic service windows only when staffed. Compensation, employment classification, training and conflicts are checked before hiring; paid offer acceptance, work review and settlement remain separate records.
 3. Produce prepare staffed support capacity plan with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record bounded support handoff to Support lead independent for complaints about staff; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: An agent cannot replace qualified human judgment or invent staffing availability. Fair pay is proposed, not a funded job.
 

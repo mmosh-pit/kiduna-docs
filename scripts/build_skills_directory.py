@@ -9,7 +9,7 @@ It writes into the docs folder:
   skills-catalog.json  the list: every skill with its title, summary, version and the agents that use it
   skills/<id>.md       each skill's SKILL.md, read only when someone opens that skill
 
-Which agents: only the ones Kiduna makes and runs (Ki, System Actors, Guides, Scouts and Sages), and only live ones.
+Which agents: only the ones Kiduna makes and runs (Ki, System Actors, Guides, Scouts, Sages and Rangers), and only live ones.
 People's own agents (Envoys, their own Actors) are left out. Scouts are listed once per DUNA, so no Alliance's name
 is shown. Each agent's skills are the versions it runs: a skill package's live version (or the version the agents
 pin when none is live), and for a Sage the skill files of its Realm's kit.
@@ -35,12 +35,14 @@ logging.disable(logging.INFO)
 from sqlalchemy import text  # noqa: E402
 
 from app.db.database import async_session_factory, engine  # noqa: E402
+from app.agents.core_prompt import fill_ki_name  # noqa: E402
+from app.core.ally_kinds import label  # noqa: E402
 from app.services import cloud_agents, skill_file_catalog  # noqa: E402
 
 engine.echo = False
 
-TYPES = "ki,system_actor,guide,scout,sage"
-TYPE_ORDER = {"ki": 0, "actor": 1, "guide": 2, "scout": 3, "sage": 4}
+TYPES = "ki,system_actor,guide,scout,sage,ranger"
+TYPE_ORDER = {"ki": 0, "actor": 1, "guide": 2, "scout": 3, "sage": 4, "ranger": 5}
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9._-]{0,150}$")
 SUMMARY_MAX = 280
 # Never on a public page. Only the kind of match is printed.
@@ -90,7 +92,7 @@ def public_agent(agent: dict, duna_names: dict[str, str]) -> dict | None:
     """The agent as the docs show it: a readable id, its name and type. None for one the docs leave out."""
     kind, scope = agent["type"], agent.get("scope") or {}
     if kind == "ki":
-        return {"id": "ki", "name": "Ki", "type": "ki"}
+        return {"id": "ki", "name": label("ki"), "type": "ki"}
     if kind == "system_actor":
         actor = str(agent["id"]).split(":", 1)[-1].replace("_", "-")
         return {"id": f"actor-{actor}", "name": agent["name"], "type": "actor"}
@@ -105,6 +107,9 @@ def public_agent(agent: dict, duna_names: dict[str, str]) -> dict | None:
     if kind == "sage":
         realm = str(scope.get("id") or "")
         return {"id": f"sage-{realm or agent['id']}", "name": agent["name"], "type": "sage", **({"realm": realm} if realm else {})}
+    if kind == "ranger":  # item 3: a Realm's Ranger (its Realm: the backend's world)
+        world = str(scope.get("id") or "") if scope.get("type") == "world" else ""
+        return {"id": f"ranger-{world or agent['id']}", "name": agent["name"], "type": "ranger", **({"world": world} if world else {})}
     return None
 
 
@@ -205,6 +210,13 @@ async def build(out: Path) -> int:
             entry["agents"] = sorted(users[key])
             skills.append(entry)
             texts[key] = text_md
+
+    # Kipp's name where a kit text still says "Ki", as Kipp reads it (8 Dec rename; kit files stay as written).
+    texts = {key: fill_ki_name(body) for key, body in texts.items()}
+    for entry in skills:
+        for field in ("title", "summary"):
+            if isinstance(entry.get(field), str):
+                entry[field] = fill_ki_name(entry[field])
 
     # Stop before writing anything when a text looks like it holds a secret.
     stops = [(kind, key) for key, body in texts.items() for kind, rx in STOP.items() if rx.search(body)]

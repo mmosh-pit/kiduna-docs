@@ -11,7 +11,7 @@ Use when Two exchanging parties requests this specific result; do not use for un
 2. Apply the method: Verify each party can offer its item and state any cash adjustment explicitly. Agree comparable condition and valuation without claiming tax advice. Reserve both items with a bounded expiry, stage a simultaneous or documented escrow-free handoff when safe, and define unwind if one side fails. Keep each party’s acknowledgment and referral to tax guidance; cross-border barter remains blocked until customs and reporting treatment is reviewed.
 3. Produce prepare bilateral exchange terms with source, record revisions, unknowns and exact next approval. Do not combine independent external effects.
 4. Route record matched exchange evidence to Exchange reviewer; require independence and role qualification for consequential evidence. Keep resubmission scoped to failed criteria, preserving unaffected approvals.
-5. Return safe artifact IDs, status, blockers and permitted next choices to Ki. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
+5. Return safe artifact IDs, status, blockers and permitted next choices to Kipp. Stop on revoked consent, scope expansion, stale terms, resource conflict or unknown outcome. Decline creates no obligation.
 
 Boundary: Both parties separately consent; a one-sided acceptance cannot transfer the other’s item. Barter is not assumed tax free.
 

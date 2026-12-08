@@ -19,8 +19,8 @@ download it, and paste it into Claude Code or Codex. The prompt:
 - `AGENTS.md`: how to work with Kiduna (Codex reads this name).
 - `CLAUDE.md`: the same for Claude Code.
 - `kit.json`: the kit's name, version and where updates come from.
-- `skills/`: three skills. `kipp-kit` runs when a session starts; `kiduna-realm` is for your Realm;
-  `kiduna-organization` is for your Organizations, their Guides and Scouts.
+- `skills/`: three skills. `kipp-kit` runs when a session starts; `kiduna-realm` is for your Realm, its game files
+  and its Ranger's picture; `kiduna-organization` is for your Organizations, their pictures, Guides and Scouts.
 
 ## Updates
 

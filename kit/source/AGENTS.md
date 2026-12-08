@@ -35,6 +35,12 @@ At the start of each session, fetch the version file named by `version_url` in `
 `version` is newer than `kit.json`'s, download its `zip` (an address next to the version file), replace `~/kipp-kit`
 with it, keep `version_url`, and copy the skills again.
 
+## Files from the person's computer
+
+Pictures and a Realm's game files are uploaded, never pasted into a tool: `get_upload_link`, then one PUT of the
+file to its `uploadUrl`, then `save_upload`. Use the full address `save_upload` gives; never put a path on the
+person's computer into Kiduna.
+
 ## Plain words
 
 Talk to the person in plain words: Kipp, Realm, Organization, Field, Spark. Tool names and ids use older code names

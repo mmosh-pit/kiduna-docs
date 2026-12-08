@@ -229,7 +229,7 @@
    "module": "Realms & Rangers",
    "module_key": "realms",
    "changes": "Yes, after a yes",
-   "description": "Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites and pictures are files of their own that it names.",
+   "description": "Saves a Realm’s world JSON (the Flame world document) as a whole. Give the version get_world_json gave (0 when none was saved yet): if someone saved since, it is refused and nothing changes, so read it again and make the change on that. Only the Realm’s Catalyst can. A JSON object of at most 512 KB: sprites, sounds and other game files are files of their own that it names by their full address: upload them with get_upload_link and save_upload.",
    "inputs": [
     {
      "name": "world",
@@ -418,6 +418,146 @@
      "type": "string",
      "required": true,
      "about": "The portal’s id."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "get_upload_link",
+   "title": "Step 1 of an upload: a link that takes the file for 15 minutes.",
+   "module": "Pictures & assets",
+   "module_key": "uploads",
+   "changes": "No",
+   "description": "Step 1 of uploading a file from your computer: a short-lived upload link for it. It answers uploadUrl, method (PUT), headers, ticket, expiresAt (when the link stops working, 15 minutes on) and maxBytes (5 MB for a picture, null for an asset), with what the file is for. Then send the file’s bytes to uploadUrl with one HTTP PUT and exactly those headers, with no sign-in, and call save_upload with the ticket. Nothing changes until then. A file whose extension it does not take is refused at once.",
+   "inputs": [
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true,
+     "about": "What the file is for: world_asset (a game file for a Realm), ranger_picture, organization_picture or alliance_picture."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id for world_asset and ranger_picture, the Organization’s id for organization_picture, or the Alliance’s id for alliance_picture."
+    },
+    {
+     "name": "file_name",
+     "type": "string",
+     "required": true,
+     "about": "The file’s name with its extension, for example hero-walk.png or theme.ogg."
+    }
+   ]
+  },
+  {
+   "name": "save_upload",
+   "title": "Step 3: checks the file that was sent and saves it at its own full address.",
+   "module": "Pictures & assets",
+   "module_key": "uploads",
+   "changes": "Yes, after a yes",
+   "description": "Step 3 of an upload, after the file was sent to the upload link: checks it and saves it at its own full address (url), new on every upload. A picture takes the old picture’s place. An asset joins the Realm’s assets. It answers what the file is for, its id and its url, and for an asset the asset as list_world_assets gives it. A file that is empty, bigger than 5 MB for a picture, sent with another Content-Type, or not really the kind its name says is refused and taken away: upload it again.",
+   "inputs": [
+    {
+     "name": "ticket",
+     "type": "string",
+     "required": true,
+     "about": "The ticket get_upload_link gave."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "list_world_assets",
+   "title": "A Realm’s assets, newest first, each with its full address.",
+   "module": "Pictures & assets",
+   "module_key": "uploads",
+   "changes": "No",
+   "description": "A Realm’s assets, newest first: each game file’s id, name, full address (url), kind (image, audio, font, data or animation), contentType, size in bytes and when it was uploaded. mayChange says whether you run the Realm.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    }
+   ]
+  },
+  {
+   "name": "remove_world_asset",
+   "title": "Takes one of a Realm’s assets away. Its Catalyst only.",
+   "module": "Pictures & assets",
+   "module_key": "uploads",
+   "changes": "Yes, after a yes",
+   "description": "Takes one of a Realm’s assets away: its address stops working, so anything in the world JSON that names it breaks. Only the Realm’s Catalyst can.",
+   "inputs": [
+    {
+     "name": "world",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id, for example genesis or sun-valley."
+    },
+    {
+     "name": "asset_id",
+     "type": "string",
+     "required": true,
+     "about": "The asset’s id, from list_world_assets."
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person said yes to this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Only over an API key: the code the first call gave. See the rules at the top."
+    }
+   ]
+  },
+  {
+   "name": "remove_picture",
+   "title": "Takes the picture of a Ranger, an Organization or an Alliance away.",
+   "module": "Pictures & assets",
+   "module_key": "uploads",
+   "changes": "Yes, after a yes",
+   "description": "Takes a picture away: the Ranger, the Organization or the Alliance then shows none. Whoever may upload that picture can.",
+   "inputs": [
+    {
+     "name": "kind",
+     "type": "string",
+     "required": true,
+     "about": "ranger_picture, organization_picture or alliance_picture."
+    },
+    {
+     "name": "id",
+     "type": "string",
+     "required": true,
+     "about": "The Realm’s id for ranger_picture, the Organization’s id, or the Alliance’s id."
     },
     {
      "name": "confirmed",

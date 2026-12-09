@@ -4055,26 +4055,28 @@ socket.onmessage = (event) =&gt; {
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Tool</th><th>What it does</th><th>Changes anything</th></tr></thead>
           <tbody>
-            <tr><td><a class="api-link" href="#tools/list_agents"><code>list_agents</code></a></td><td>The agents you made, or every agent you can talk to, each with its id and kind.</td><td>No</td></tr>
+            <tr><td><a class="api-link" href="#tools/list_agents"><code>list_agents</code></a></td><td>The agents you made, or every agent you can talk to, each with its id, kind and parent scope.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/get_agent_chat_history"><code>get_agent_chat_history</code></a></td><td>Your conversation with one agent, in the app and over the API.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/get_agent_parts"><code>get_agent_parts</code></a></td><td>What one agent uses, part by part, and what may be assigned.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/change_agent_part"><code>change_agent_part</code></a></td><td>Writes, assigns, removes, or switches on or off one item of one agent’s part.</td><td>Yes, after a yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/update_agent"><code>update_agent</code></a></td><td>Changes one of your agents: its name, tone, prompt, description or tagline.</td><td>Yes</td></tr>
-            <tr><td><a class="api-link" href="#tools/delete_agent"><code>delete_agent</code></a></td><td>Deletes one of your agents.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/update_agent"><code>update_agent</code></a></td><td>Changes a personal agent you own: its name, tone, prompt, description or tagline.</td><td>Yes, after a yes</td></tr>
+            <tr><td><a class="api-link" href="#tools/delete_agent"><code>delete_agent</code></a></td><td>Deletes a personal agent you own.</td><td>Yes, after a yes</td></tr>
             <tr><td><a class="api-link" href="#tools/create_worker"><code>create_worker</code></a></td><td>Makes a worker agent under one of your agents.</td><td>Yes</td></tr>
             <tr><td><a class="api-link" href="#tools/list_system_actors"><code>list_system_actors</code></a></td><td>Kiduna’s System Actors and what each one is for.</td><td>No</td></tr>
             <tr><td><a class="api-link" href="#tools/start_actor_job"><code>start_actor_job</code></a></td><td>Hands one job to a System Actor and gives back its result.</td><td>Yes</td></tr>
           </tbody></table></div></section>
-      <section class="api-endpoint" data-anchor="list_agents" data-module="agents"><h3><span class="method mcp">MCP</span> list_agents</h3><p>The agents you made, their helper agents too; or every agent you can talk to: Kipp, the Guides, Scouts and Sages, your Envoy, and agents others made public.</p>
+      <section class="api-endpoint" data-anchor="list_agents" data-module="agents"><h3><span class="method mcp">MCP</span> list_agents</h3><p>The agents you made, their helper agents too; or every agent you can talk to: Kipp, the Guides, Scouts and Sages, your Envoy, and agents others made public. Managed agents include their parent scope so MCP can choose the correct Organization, Alliance or Realm management tool.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>kind</code></td><td>string</td><td>No</td><td>Only this kind: <code>ki</code>, <code>guide</code>, <code>scout</code>, <code>sage</code>, <code>envoy</code>, <code>worker</code> (a helper agent under one of yours) or <code>other</code> (an agent a person made).</td></tr>
             <tr><td><code>only_yours</code></td><td>boolean</td><td>No</td><td><code>true</code> (the default): the agents you made. <code>false</code>: every agent you can talk to.</td></tr>
+            <tr><td><code>scope_type</code></td><td>string</td><td>No</td><td>With <code>scope_id</code>, restrict to one parent scope such as <code>alliance</code> or <code>world</code>.</td></tr>
+            <tr><td><code>scope_id</code></td><td>string</td><td>No</td><td>With <code>scope_type</code>, the parent scope id. Use <code>only_yours=false</code> for system-managed scoped agents.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
-        <p>JSON: <code>agents</code>, each with <code>id</code>, <code>name</code>, <code>kind</code>, <code>yours</code>, <code>duna_id</code>, <code>status</code> and <code>description</code>; and <code>count</code>. With <code>only_yours</code> false, the same agents as <a href="#http-chat/agents"><code>GET /v1/agents</code></a>.</p>
+        <p>JSON: <code>agents</code>, each with <code>id</code>, <code>name</code>, <code>kind</code>, <code>yours</code>, <code>duna_id</code>, <code>scope_type</code>, <code>scope_id</code>, <code>status</code> and <code>description</code>; and <code>count</code>. With <code>only_yours</code> false, the same agents as <a href="#http-chat/agents"><code>GET /v1/agents</code></a>.</p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
       <section class="api-endpoint" data-anchor="get_agent_chat_history" data-module="agents"><h3><span class="method mcp">MCP</span> get_agent_chat_history</h3><p>Your conversation with one agent, newest first: your messages and its answers, in the Kiduna app and over the API, each saying which. Only your own.</p>
         <h4>Input</h4>
@@ -4118,7 +4120,7 @@ socket.onmessage = (event) =&gt; {
         <h4>Output</h4>
         <p>The same JSON as <a href="#http-chat/part-change"><code>POST /v1/agents/{agent_id}/parts</code></a>: <code>changed</code> and <code>message</code>. A refusal is one line that starts <code>Failed:</code> and ends <code>Nothing was changed.</code></p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="update_agent" data-module="agents"><h3><span class="method mcp">MCP</span> update_agent</h3><p>Changes one of your agents: its name, tone, prompt, description or tagline.</p>
+      <section class="api-endpoint" data-anchor="update_agent" data-module="agents"><h3><span class="method mcp">MCP</span> update_agent</h3><p>Changes a personal agent you own: its name, tone, prompt, description or tagline. For an Organization Guide or Scout, use its Organization tools; for a Realm Ranger, use its Realm tools. Over MCP, the first call returns a confirm code and changes nothing.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
@@ -4129,17 +4131,20 @@ socket.onmessage = (event) =&gt; {
             <tr><td><code>system_prompt</code></td><td>string</td><td>No</td><td></td></tr>
             <tr><td><code>description</code></td><td>string</td><td>No</td><td></td></tr>
             <tr><td><code>tagline</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person approved this exact change.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Over MCP: the code the first call returned.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>
         <p class="tool-back"><a href="#tools/agents">↑ All Your agents tools</a></p></section>
-      <section class="api-endpoint" data-anchor="delete_agent" data-module="agents"><h3><span class="method mcp">MCP</span> delete_agent</h3><p>Deletes one of your agents.</p>
+      <section class="api-endpoint" data-anchor="delete_agent" data-module="agents"><h3><span class="method mcp">MCP</span> delete_agent</h3><p>Deletes a personal agent you own. Organization Guides/Scouts and Realm Rangers use their scoped lifecycle tools. Over MCP, the first call returns a confirm code and changes nothing.</p>
         <h4>Input</h4>
         <div class="api-table-wrap"><table class="api-table">
           <thead><tr><th>Name</th><th>Type</th><th>Required</th><th>What</th></tr></thead>
           <tbody>
             <tr><td><code>agent_id</code></td><td>string</td><td>Yes</td><td></td></tr>
-            <tr><td><code>confirmed</code></td><td>string</td><td>No</td><td></td></tr>
+            <tr><td><code>confirmed</code></td><td>boolean</td><td>No</td><td>True only after the person approved this exact deletion.</td></tr>
+            <tr><td><code>confirm_code</code></td><td>string</td><td>No</td><td>Over MCP: the code the first call returned.</td></tr>
           </tbody></table></div>
         <h4>Output</h4>
         <p>Text, as the rules at the top say.</p>

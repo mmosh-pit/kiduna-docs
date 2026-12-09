@@ -3982,11 +3982,11 @@
   },
   {
    "name": "list_agents",
-   "title": "The agents you made, or every agent you can talk to, each with its id and kind.",
+   "title": "The agents you made, or every agent you can talk to, each with its id, kind and parent scope.",
    "module": "Your agents",
    "module_key": "agents",
    "changes": "No",
-   "description": "The agents you made, their helper agents too; or every agent you can talk to: Kipp, the Guides, Scouts and Sages, your Envoy, and agents others made public.",
+   "description": "The agents you made, their helper agents too; or every agent you can talk to: Kipp, the Guides, Scouts and Sages, your Envoy, and agents others made public. Managed agents include their parent scope so MCP can choose the correct Organization, Alliance or Realm management tool.",
    "inputs": [
     {
      "name": "kind",
@@ -3999,6 +3999,18 @@
      "type": "boolean",
      "required": false,
      "about": "true (the default): the agents you made. false: every agent you can talk to."
+    },
+    {
+     "name": "scope_type",
+     "type": "string",
+     "required": false,
+     "about": "With scope_id, restrict to one parent scope such as alliance or world."
+    },
+    {
+     "name": "scope_id",
+     "type": "string",
+     "required": false,
+     "about": "With scope_type, the parent scope id. Use only_yours=false for system-managed scoped agents."
     }
    ]
   },
@@ -4124,11 +4136,11 @@
   },
   {
    "name": "update_agent",
-   "title": "Changes one of your agents: its name, tone, prompt, description or tagline.",
+   "title": "Changes a personal agent you own: its name, tone, prompt, description or tagline.",
    "module": "Your agents",
    "module_key": "agents",
-   "changes": "Yes",
-   "description": "Changes one of your agents: its name, tone, prompt, description or tagline.",
+   "changes": "Yes, after a yes",
+   "description": "Changes a personal agent you own: its name, tone, prompt, description or tagline. For an Organization Guide or Scout, use its Organization tools; for a Realm Ranger, use its Realm tools. Over MCP, the first call returns a confirm code and changes nothing.",
    "inputs": [
     {
      "name": "agent_id",
@@ -4165,16 +4177,28 @@
      "type": "string",
      "required": false,
      "about": ""
+    },
+    {
+     "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person approved this exact change."
+    },
+    {
+     "name": "confirm_code",
+     "type": "string",
+     "required": false,
+     "about": "Over MCP: the code the first call returned."
     }
    ]
   },
   {
    "name": "delete_agent",
-   "title": "Deletes one of your agents.",
+   "title": "Deletes a personal agent you own.",
    "module": "Your agents",
    "module_key": "agents",
    "changes": "Yes, after a yes",
-   "description": "Deletes one of your agents.",
+   "description": "Deletes a personal agent you own. Organization Guides/Scouts and Realm Rangers use their scoped lifecycle tools. Over MCP, the first call returns a confirm code and changes nothing.",
    "inputs": [
     {
      "name": "agent_id",
@@ -4184,9 +4208,15 @@
     },
     {
      "name": "confirmed",
+     "type": "boolean",
+     "required": false,
+     "about": "True only after the person approved this exact deletion."
+    },
+    {
+     "name": "confirm_code",
      "type": "string",
      "required": false,
-     "about": ""
+     "about": "Over MCP: the code the first call returned."
     }
    ]
   },
